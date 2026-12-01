@@ -16,8 +16,9 @@ Client applications, packages, and a public mixnet.
 
 |     | Title | Description |
 |-----|-------|-------------|
-| 🐈  | **Namenlos public mixnet** | A public Katzenpost mix network that anyone may use, without the burden of operating their own. `katzenqt` connects to it out of the box; live network health is on the [status page](https://status.namenlos.network/). |
-| 💬  | **katzenqt group chat** | A decentralised group chat application running over the Katzenpost mix network and the Pigeonhole storage services. Pre-built packages forthcoming. [Build and run from source](/docs/build_from_source/#katzenqt-qt-group-chat-client) in the meantime. |
+| 🐈  | **Namenlos public mixnet** | A Katzenpost mix network that anyone may use, freed from the complexity of setting one up. The [status page](https://status.namenlos.network/) shows real-time network health. |
+| 💬  | **Hushphone group chat client** | A decentralised group-chat application that communicates over a Katzenpost mmixnet. `Hushphone` connects to Namenlos out of the box. We provide [downloadable](/pages/download/) installers for Android and the Linux desktop.
+| 📖  | [**Hushphone chat user guide**](/docs/clients) | Installation and usage guide for `Hushphone`. [HTML](/docs/clients/) [PDF](/docs/clients/pdf/hushphone-guide.pdf) 
 
 ## For operators
 

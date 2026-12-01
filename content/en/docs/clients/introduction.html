@@ -1,0 +1,106 @@
+---
+title: 
+linkTitle: "Introduction" 
+description: 
+author:  
+url: "docs/clients/introduction.html" 
+date: "2026-11-29T17:55:11.107672658-08:00"
+draft: "false" 
+slug: "" 
+layout: "" 
+type: "" 
+weight: "10" 
+version: 
+---
+<!DOCTYPE HTML>
+<html xmlns:ng="http://docbook.org/docbook-ng">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+      <title>Introduction to Hushphone</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.2">
+   </head>
+   <body>
+      <div class="section">
+         <div class="titlepage">
+            <div>
+               <div>
+                  <h2 class="title" style="clear: both"><a name="introduction"></a>Introduction to Hushphone</h2>
+               </div>
+            </div>
+            <hr>
+         </div>
+         <p>This guide describes how to install and use Hushphone, a group chat client for text
+            and audio. Although Hushphone looks much like any chat client, it communicates over
+            the
+            Katzenpost mix network, using cutting-edge encryption at all levels, but with the
+            special goal of protecting your anonymity. While encryption protects the
+            <span class="emphasis"><em>content</em></span> of messages, anonymity protects
+            <span class="emphasis"><em>people</em></span>. </p>
+         <p>Hushphone can be installed on both Android mobile devices and the Linux
+            desktop.</p>
+         <p><span class="bold"><strong>What's different about Hushphone </strong></span></p>
+         <p>New users of Hushphone will notice that the experience is different from chatting
+            on
+            Signal, WhatsApp, and other common applications. The reasons  for this have to do
+            with how
+            the Katzenpost mixnet works.</p>
+         <div class="itemizedlist">
+            <ul class="itemizedlist" style="list-style-type: disc; ">
+               <li class="listitem">
+                  <p><span class="bold"><strong>Hushphone is slower.</strong></span></p>
+                  <p>Messages sent over Katzenpost are not delivered immediately. One way that a
+                     mixnet protects your identity is to add random delay to the data it handles, which
+                     stops eavesdroppers from observing who-sent-what-message-to-whom simply by watching
+                     the clock. </p>
+               </li>
+               <li class="listitem">
+                  <p><span class="bold"><strong>Setting up a contact on Hushphone requires an
+                           out-of-band step.</strong></span></p>
+                  <p>Conventional digital messaging exposes sensitive information about the people
+                     communicating (for example, your phone number that is stored on a WhatsApp server).
+                     To avoid this, Hushphone uses an out-of-band (OOB) <span class="emphasis"><em>voucher</em></span>
+                     system. OOB refers to passing information outside your primary conversation channel.
+                     Contacts must either meet in the physical world to share a voucher, or send it over
+                     a different but reasonably secure channel,  such as text or a sound file over
+                     Signal. This avoids leaving digital traces of your real-world identity inside the
+                     Katzenpost network. Because the network knows nothing about you, neither will
+                     hackers who break into it.</p>
+               </li>
+               <li class="listitem">
+                  <p><span class="bold"><strong>The name you give a group  in Hushphone has nothing to
+                           do with what your contact calls the group.</strong></span></p>
+                  <p>That's because they aren't the same group. The user who creates a group owns it,
+                     writes messages to it, and may grant permissions for other users to read it. A
+                     message between contacts never actually crosses the network, and the network never
+                     sends a message to a recipient. (In fact, the network doesn't know the recipient,
+                     or
+                     the sender.) Instead, users actively check the groups where they have permissions,
+                     and where a contact may have left a message for them. </p>
+                  <p>In other words, Katzenpost operates as a <a class="link" href="https://en.wikipedia.org/wiki/Dead_drop" target="_top"><span class="emphasis"><em>dead
+                              drop</em></span></a>. </p>
+                  <p>Phone numbers and email addresses are stable, real-world identifiers. Government
+                     authoritíes (among others) can track the physical connections, billing records, and
+                     electronic signals that connect one ID to another. But a dead drop is a place, not
+                     an ID. The dead drop holds no information about its users. No chain of clues leads
+                     from one dead-drop user to another. </p>
+                  <p>Max and Moritz, two Hushphone users we'll be seeing in this guide, illustrate
+                     below how the dead-drop idea applies to the Katzenpost mixnet. Max and Moritz
+                     each own a message "box" inside the mixnet. Max can write messages to his box, and
+                     read messages that are in it. Moritz can do the same with his box. But Max is also
+                     allowed to read Moritz's box, and Moritz can read Max's. The boxes receive and
+                     respond to read/write requests, but take no action on their own. Requests come into
+                     the network, but never go out from it, and therefore never cross the network from
+                     Max to Moritz or from Moritz to Max.</p>
+                  <p><span class="inlinemediaobject"><img src="pix/drop-box.png" width="405"></span></p>
+               </li>
+            </ul>
+         </div>
+         <p>To learn more about our reasons for protecting anonymity in such a rigorous manner,
+            see
+            <a class="link" href="http://192.168.193.10:1313/docs/clients/faq/" target="_top">Frequently asked questions</a>. For
+            technical information about Katzenpost and mixnets in general, see <a class="link" href="https://web.archive.org/web/20240813022824/https://github.com/katzenpost/docs/blob/master/mixnet_academy/syllabus.rst#mix-network-fundamentals" target="_top">Learn Mix Networks for Great Good</a> and the <a class="link" href="http://192.168.193.10:1313/docs/" target="_top">Katzenpost Documentation</a>. </p>
+         <p><span class="bold"><strong>Next: </strong></span><a class="link" href="http://192.168.193.10:1313/docs/clients/installing" target="_top"><span class="bold"><strong>Installing Hushphone and its
+                     dependencies</strong></span></a></p>
+      </div>
+   </body>
+</html>

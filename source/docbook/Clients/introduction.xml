@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://docbook.org/xml/5.1/rng/docbook.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://docbook.org/xml/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<!-- The XSL transform inserts these values as Hugo frontmatter. -->
+<!-- Additionally, a "date" timestamp is inserted by the stylesheet. -->
+<?title?> 
+<?linkTitle "Introduction" ?> <!--  Section menu link text -->
+<?url "docs/clients/introduction.html" ?> <!-- Required to make image links work -->
+<?description?> <!-- Optional -->
+<?draft "false" ?> <!-- Optional -->
+<?slug "" ?> <!-- Optional -->
+<?layout "" ?> <!-- Optional -->
+<?type "" ?> <!-- Optional -->
+<?weight "10" ?> <!-- Optional -->
+
+<!DOCTYPE article[
+    <!ENTITY % shared-content SYSTEM "../shared-content.ent">
+    %shared-content;
+    <!ELEMENT xi:include (xi:fallback?) > 
+    <!ATTLIST xi:include 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" 
+    href CDATA #REQUIRED 
+    parse (xml|text) "xml" 
+    xpointer CDATA #IMPLIED 
+    encoding CDATA #IMPLIED 
+    accept CDATA #IMPLIED 
+    accept-charset CDATA #IMPLIED 
+    accept-language CDATA #IMPLIED > 
+    <!ELEMENT xi:fallback ANY > 
+    <!ATTLIST xi:fallback 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" > 
+    <!ENTITY % local.preface.class "| xi:include"> 
+    <!ENTITY % local.part.class "| xi:include"> 
+    <!ENTITY % local.chapter.class "| xi:include"> 
+    <!ENTITY % local.divcomponent.mix "| xi:include"> 
+    <!ENTITY % local.para.char.mix "| xi:include"> 
+    <!ENTITY % local.info.class "| xi:include"> 
+    <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
+]>
+
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="introduction">
+    <info>
+        <title xml:id="introduction.title">Introduction to &chat_client;</title>
+        <!-- Match to "title" or "linkTitle" processing instruction above. -->
+    </info>
+    <para>This guide describes how to install and use &chat_client;, a group chat client for text
+        and audio. Although &chat_client; looks much like any chat client, it communicates over the
+        &program_name; mix network, using cutting-edge encryption at all levels, but with the
+        special goal of protecting your anonymity. While encryption protects the
+            <emphasis>content</emphasis> of messages, anonymity protects
+        <emphasis>people</emphasis>. </para>
+    <para>&chat_client; can be installed on both Android mobile devices and the Linux
+        desktop.</para>
+    <para><emphasis role="bold">What's different about &chat_client; </emphasis></para>
+    <para>New users of &chat_client; will notice that the experience is different from chatting on
+        Signal, WhatsApp, and other common applications. The reasons  for this have to do with how
+        the &program_name; mixnet works.</para>
+    <itemizedlist>
+        <listitem>
+            <para><emphasis role="bold">&chat_client; is slower.</emphasis></para>
+            <para>Messages sent over &program_name; are not delivered immediately. One way that a
+                mixnet protects your identity is to add random delay to the data it handles, which
+                stops eavesdroppers from observing who-sent-what-message-to-whom simply by watching
+                the clock. </para>
+        </listitem>
+        <listitem>
+            <para><emphasis role="bold">Setting up a contact on &chat_client; requires an
+                    out-of-band step.</emphasis></para>
+            <para>Conventional digital messaging exposes sensitive information about the people
+                communicating (for example, your phone number that is stored on a WhatsApp server).
+                To avoid this, &chat_client; uses an out-of-band (OOB) <emphasis>voucher</emphasis>
+                system. OOB refers to passing information outside your primary conversation channel.
+                Contacts must either meet in the physical world to share a voucher, or send it over
+                a different but reasonably secure channel,  such as text or a sound file over
+                Signal. This avoids leaving digital traces of your real-world identity inside the
+                &program_name; network. Because the network knows nothing about you, neither will
+                hackers who break into it.</para>
+        </listitem>
+        <listitem>
+            <para><emphasis role="bold">The name you give a group  in &chat_client; has nothing to
+                    do with what your contact calls the group.</emphasis></para>
+            <para>That's because they aren't the same group. The user who creates a group owns it,
+                writes messages to it, and may grant permissions for other users to read it. A
+                message between contacts never actually crosses the network, and the network never
+                sends a message to a recipient. (In fact, the network doesn't know the recipient, or
+                the sender.) Instead, users actively check the groups where they have permissions,
+                and where a contact may have left a message for them. </para>
+            <para>In other words, &program_name; operates as a <link
+                    xlink:href="https://en.wikipedia.org/wiki/Dead_drop"><emphasis>dead
+                        drop</emphasis></link>. </para>
+            <para>Phone numbers and email addresses are stable, real-world identifiers. Government
+                authoritíes (among others) can track the physical connections, billing records, and
+                electronic signals that connect one ID to another. But a dead drop is a place, not
+                an ID. The dead drop holds no information about its users. No chain of clues leads
+                from one dead-drop user to another. </para>
+            <para>Max and Moritz, two &chat_client; users we'll be seeing in this guide, illustrate
+                below how the dead-drop idea applies to the &program_name; mixnet. Max and Moritz
+                each own a message "box" inside the mixnet. Max can write messages to his box, and
+                read messages that are in it. Moritz can do the same with his box. But Max is also
+                allowed to read Moritz's box, and Moritz can read Max's. The boxes receive and
+                respond to read/write requests, but take no action on their own. Requests come into
+                the network, but never go out from it, and therefore never cross the network from
+                Max to Moritz or from Moritz to Max.</para>
+            <para><inlinemediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/drop-box.png" scale="75"/>
+                    </imageobject>
+                </inlinemediaobject></para>
+        </listitem>
+    </itemizedlist>
+    <para>To learn more about our reasons for protecting anonymity in such a rigorous manner, see
+            <link xlink:href="&baseURL;docs/clients/faq/">Frequently asked questions</link>. For
+        technical information about &program_name; and mixnets in general, see <link
+            xlink:href="https://web.archive.org/web/20240813022824/https://github.com/katzenpost/docs/blob/master/mixnet_academy/syllabus.rst#mix-network-fundamentals"
+            >Learn Mix Networks for Great Good</link> and the <link xlink:href="&baseURL;docs/"
+            >Katzenpost Documentation</link>. </para>
+    <para><emphasis role="bold">Next: </emphasis><link xlink:href="&baseURL;docs/clients/installing"
+                ><emphasis role="bold">Installing Hushphone and its
+        dependencies</emphasis></link></para>
+</section>
