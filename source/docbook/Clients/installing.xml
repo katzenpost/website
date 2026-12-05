@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://docbook.org/xml/5.1/rng/docbook.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://docbook.org/xml/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<!-- The XSL transform inserts these values as Hugo frontmatter. -->
+<!-- Additionally, a "date" timestamp is inserted by the stylesheet. -->
+<?title?> 
+<?linkTitle "Installing" ?> <!--  Section menu link text -->
+<?url "docs/clients/installing.html" ?> <!-- Required to make image links work -->
+<?description?> <!-- Optional -->
+<?draft "false" ?> <!-- Optional -->
+<?slug "" ?><!--  Optional -->
+<?layout "" ?> <!-- Optional -->
+<?type "" ?> <!-- Optional -->
+<?weight "20" ?> <!-- Optional -->
+
+<!DOCTYPE article[
+    <!ENTITY % shared-content SYSTEM "../shared-content.ent">
+    %shared-content;
+    <!ELEMENT xi:include (xi:fallback?) > 
+    <!ATTLIST xi:include 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" 
+    href CDATA #REQUIRED 
+    parse (xml|text) "xml" 
+    xpointer CDATA #IMPLIED 
+    encoding CDATA #IMPLIED 
+    accept CDATA #IMPLIED 
+    accept-charset CDATA #IMPLIED 
+    accept-language CDATA #IMPLIED > 
+    <!ELEMENT xi:fallback ANY > 
+    <!ATTLIST xi:fallback 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" > 
+    <!ENTITY % local.preface.class "| xi:include"> 
+    <!ENTITY % local.part.class "| xi:include"> 
+    <!ENTITY % local.chapter.class "| xi:include"> 
+    <!ENTITY % local.divcomponent.mix "| xi:include"> 
+    <!ENTITY % local.para.char.mix "| xi:include"> 
+    <!ENTITY % local.info.class "| xi:include"> 
+    <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
+]>
+
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="installing">
+    <info>
+        <title xml:id="installing.title">Installing &chat_client; and dependencies</title>
+        <!-- Match to "title" or "linkTitle" processing instruction above. -->
+    </info>
+    <para/>
+    <section>
+        <title>Prerequisites</title>
+        <para>For mobile clients, the software described in this guide requires a device running
+            Android or an Android derivative on arm64 hardware. We have tested the clients and
+            dependencies on the following operating systems.<itemizedlist>
+                <listitem>
+                    <para><link
+                            xlink:href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release"
+                            >Android 17</link></para>
+                </listitem>
+                <listitem>
+                    <para><link xlink:href="https://grapheneos.org/releases#2026111800"
+                            >GrapheneOS 2026111800</link></para>
+                </listitem>
+            </itemizedlist></para>
+        <para>For desktop clients, the software requires a computer that supports the Linux
+            operating system on amd64 hardware.We have tested the clients and dependencies on the
+            following Linux operating systems.<itemizedlist>
+                <listitem>
+                    <para><link xlink:href="https://www.debian.org/">Debian GNU/Linux 13.8</link>
+                    </para>
+                </listitem>
+                <listitem>
+                    <para><link xlink:href="https://ubuntu.com/">Ubuntu 26.04</link></para>
+                </listitem>
+            </itemizedlist></para>
+    </section>
+    <section>
+        <title>Getting ready: The &program_name; client daemon</title>
+        <para>All &program_name; chat clients require a local daemon to be running,
+                <filename>kpclientd</filename>. The daemon acts as a bridge between clients and the
+            mixnet, handling network connections, performing encryption and decryption, and
+            generating dummy network traffic to hide user activity from eavesdroppers. Any number of
+            clients can simultaneously connect to the daemon. </para>
+        <para>The client daemon currently runs against the demonstration
+                <emphasis>namenlos</emphasis>, a distributed, real-world implementation of
+            &program_name; mixnet. The packaged <filename>kpclientd</filename> binary embeds gateway
+            IP addresses needed to access the mixnet, allowing client users to connect
+            automatically.</para>
+        <para>Before installing your chat client, first download, install, and start the daemon
+            appropriate for your platform.</para>
+        <para><emphasis role="bold">To install on Android</emphasis></para>
+        <para>Complete the following procedure to get <filename>kpclientd</filename> running on your
+            Android device.<procedure>
+                <step>
+                    <para>Download the latest <filename>&kpclientd_binary;</filename>
+                        APK file. On the <link xlink:href="&baseURL;"
+                            >&program_name; website homepage</link>, choose <guilabel>Download a
+                            client</guilabel>, find the <guilabel>Android</guilabel> section, find
+                        the <guilabel>kpclientd-android </guilabel>section, and then choose
+                            <guilabel>Phone APK</guilabel>.</para>
+                </step>
+                <step>
+                    <para>Locate the downloaded file in <filename>Downloads</filename> and tap on it
+                        to install, granting Android system permissions as needed.</para>
+                </step>
+                <step>
+                    <para>After installation, start the KP Daemon app, granting Android system
+                        permissions as needed.</para>
+                </step>
+                <step>
+                    <para>The app initially displays <guilabel>Daemon is stopped</guilabel>. Tap on
+                        the white triangle to start the daemon.</para>
+                </step>
+            </procedure></para>
+        <para>The daemon should now be ready to receive connections. You can tap the expansion
+            widget at the bottom of the screen to observe live logs of the daemon's activity.</para>
+        <para><emphasis role="bold">To install on the Linux desktop</emphasis></para>
+        <para>Complete the following procedure to get <filename>kpclientd</filename> running on your
+            Linux desktop or laptop computer (either Ubuntu or Debian.)<procedure>
+                <step>
+                    <para>Download the latest <filename>&kpclientd_binary;</filename> DEB file. On
+                        the <link xlink:href="&baseURL;">&program_name; website homepage</link>,
+                        choose <guilabel>Download a client</guilabel>, find the <guilabel>Linux
+                            desktop</guilabel> section, find the <guilabel>kpclientd</guilabel>
+                        section, and then choose <guilabel>.deb</guilabel>.</para>
+                </step>
+                <step>
+                    <para>With root permissions, install the downloaded daemon
+                        file.<programlisting><prompt>#</prompt> <command>dpkg -i kpclientd_0.0.xxx_amd64.deb</command></programlisting></para>
+                </step>
+                <step>
+                    <para>After installation, enable and start the
+                        daemon.<programlisting><prompt>#</prompt> <command>systemctl enable kpclientd</command>
+<prompt>#</prompt> <command>systemctl start kpclientd</command></programlisting></para>
+                </step>
+            </procedure></para>
+        <para>You can observe the activity of the daemon as shown in the following example, which
+            displays a few lines of start-up
+            logging.<programlisting><prompt>#</prompt> <command>journalctl -f -u kpclientd</command>
+Nov 22 16:26:30 xxxx systemd[1]: Started kpclientd.service - Katzenpost thin client daemon.
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 NOTI katzenpost/client: Katzenpost client daemon version: 0.0.111
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 NOTI katzenpost/client: Katzenpost is still pre-alpha.  DO NOT DEPEND ON IT FOR STRONG SECURITY OR ANONYMITY.
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 INFO katzenpost/client: Pyroscope is disabled
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 INFO client/listener: Listening on: @katzenpost
+Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connected to gateway.</programlisting></para>
+    </section>
+    <section>
+        <title>Installing &chat_client;, a text and audio client</title>
+        <para>&chat_client; is &program_name;'s flagship chat client. It has the following features.<itemizedlist>
+                <listitem>
+                    <para>Text chat</para>
+                </listitem>
+                <listitem>
+                    <para>Audio chat</para>
+                </listitem>
+                <listitem>
+                    <para>Unlimited groups</para>
+                </listitem>
+                <listitem>
+                    <para>Group member polls</para>
+                </listitem>
+                <listitem>
+                    <para>Group member ping</para>
+                </listitem>
+                <listitem>
+                    <para>Desktop support on Linux</para>
+                </listitem>
+                <listitem>
+                    <para>Mobile support on Android </para>
+                </listitem>
+                <listitem>
+                    <para>Reticulum mesh support on mobile</para>
+                </listitem>
+            </itemizedlist></para>
+        <para><emphasis role="bold">To install on Android</emphasis></para>
+        <para>Complete the following procedure to install &chat_client; on your Android device.<procedure>
+                <step>
+                    <para>Download the latest <filename>&desktop_chat_client_binary;</filename> APK
+                        file. On the <link xlink:href="&baseURL;">&program_name;
+                            website homepage</link>, choose <guilabel>Download a client</guilabel>,
+                        find the <guilabel>Android</guilabel> section, find the <emphasis
+                            role="bold">hushphone</emphasis> section, and then choose
+                            <guilabel>Phone APK</guilabel>.</para>
+                </step>
+                <step>
+                    <para>Locate the downloaded file in <filename>Downloads</filename> and tap on it
+                        to install, granting Android system permissions as needed.</para>
+                </step>
+            </procedure></para>
+        <para><emphasis role="bold">To install on the Linux Desktop</emphasis></para>
+        <para>Complete the following procedure to install &chat_client; on your Linux system.</para>
+        <para>
+            <procedure>
+                <step>
+                    <para>Download the latest <filename>&desktop_chat_client_binary;</filename> DEB
+                        file for your Linux distribution. On the <link
+                            xlink:href="&baseURL;">&program_name; website
+                            homepage</link>, choose <guilabel>Download a client</guilabel>, find the
+                            <guilabel>Linux desktop</guilabel> section, find the
+                            <guilabel>&desktop_chat_client_binary;</guilabel> section, and then
+                        choose the appropriate <guilabel>.deb</guilabel>. button for your
+                        system.</para>
+                </step>
+                <step>
+                    <para>With root permissions, install the downloaded client file as in the
+                        following example for
+                        Debian.<programlisting><prompt>#</prompt> <command>dpkg -i hushphone-v0.xxx.xxx-debian-13-amd64.deb</command></programlisting></para>
+                </step>
+            </procedure>
+        </para>
+    </section>
+    <section>
+        <title>Using Hushphone</title>
+        <para>For illustrated instructions on using &chat_client; for chat and other activities,
+            proceed to the usage guide.</para>
+        
+
+        <para>
+            <link xlink:href="&baseURL;docs/clients/usage/"><emphasis role="bold">Using Hushphone
+                    on Android and Linux</emphasis>
+                <inlinemediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/android-head_flat.png" width="60px" scalefit="1"/>
+                    </imageobject>
+                </inlinemediaobject>
+                <inlinemediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/Tux.png" width="60px" scalefit="1"/>
+                    </imageobject>
+                </inlinemediaobject>
+            </link>
+        </para>
+    </section>
+</article>
+
+
+<!-- Logos
+            
+Android
+
+Required notice from source https://developer.android.com/distribute/marketing-tools/brand-guidelines:
+                                                 
+"The Android robot is reproduced or modified 
+from work created and shared by Google and used 
+according to terms described in the Creative 
+Commons 3.0 Attribution License."
+
+Linux/Tux
+                                                
+From https://en.wikipedia.org/wiki/Tux_%28mascot%29: 
+"Permission to use and/or modify this image is granted 
+provided you acknowledge me lewing@isc.tamu.edu and The 
+GIMP if someone asks."        
+-->
+            
