@@ -39,7 +39,7 @@
     <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
 ]>
 
-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="installing">
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="installing">
     <info>
         <title xml:id="installing.title">Installing &chat_client; and dependencies</title>
         <!-- Match to "title" or "linkTitle" processing instruction above. -->
@@ -47,17 +47,30 @@
     <para/>
     <section>
         <title>Prerequisites</title>
-        <para>For mobile clients, the software decribed in this guide requires a device running
+        <para>For mobile clients, the software described in this guide requires a device running
             Android or an Android derivative on arm64 hardware. We have tested the clients and
-            dependencies on <link
-                xlink:href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release"
-                >Android 17</link> and on GrapheneOS <link
-                xlink:href="https://grapheneos.org/releases#2026111800">2026111800</link>.</para>
-        <para>For desktop clients, the software decribed in this guide requires a computer that
-            supports the Linux operating system on amd64 hardware. We have tested the clients and
-            dependencies on the <link xlink:href="https://www.debian.org/">Debian GNU/Linux</link>
-            13.8 and <link xlink:href="https://ubuntu.com/">Ubuntu</link> 26.04 Linux
-            distributions.</para>
+            dependencies on the following operating systems.<itemizedlist>
+                <listitem>
+                    <para><link
+                            xlink:href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release"
+                            >Android 17</link></para>
+                </listitem>
+                <listitem>
+                    <para><link xlink:href="https://grapheneos.org/releases#2026111800"
+                            >GrapheneOS 2026111800</link></para>
+                </listitem>
+            </itemizedlist></para>
+        <para>For desktop clients, the software requires a computer that supports the Linux
+            operating system on amd64 hardware.We have tested the clients and dependencies on the
+            following Linux operating systems.<itemizedlist>
+                <listitem>
+                    <para><link xlink:href="https://www.debian.org/">Debian GNU/Linux 13.8</link>
+                    </para>
+                </listitem>
+                <listitem>
+                    <para><link xlink:href="https://ubuntu.com/">Ubuntu 26.04</link></para>
+                </listitem>
+            </itemizedlist></para>
     </section>
     <section>
         <title>Getting ready: The &program_name; client daemon</title>
@@ -68,12 +81,11 @@
             clients can simultaneously connect to the daemon. </para>
         <para>The client daemon currently runs against the demonstration
                 <emphasis>namenlos</emphasis>, a distributed, real-world implementation of
-            &program_name;mixnet. The packaged <filename>kpclientd</filename> binary embeds gateway
+            &program_name; mixnet. The packaged <filename>kpclientd</filename> binary embeds gateway
             IP addresses needed to access the mixnet, allowing client users to connect
-            automatically. For more information about namenlos, see <link xlink:href="dsddds"
-                >xxxx</link>.</para>
-        <para>Before installing an running any client, first download and install and start the
-            daemon appropriate for your platform.</para>
+            automatically.</para>
+        <para>Before installing your chat client, first download, install, and start the daemon
+            appropriate for your platform.</para>
         <para><emphasis role="bold">To install on Android</emphasis></para>
         <para>Complete the following procedure to get <filename>kpclientd</filename> running on your
             Android device.<procedure>
@@ -104,12 +116,11 @@
         <para>Complete the following procedure to get <filename>kpclientd</filename> running on your
             Linux desktop or laptop computer (either Ubuntu or Debian.)<procedure>
                 <step>
-                    <para>Download the latest <filename>&kpclientd_binary;</filename>
-                        DEB file. On the <link xlink:href="&baseURL;"
-                            >&program_name; website homepage</link>, choose <guilabel>Download a
-                            client</guilabel>, find the <guilabel>Linux desktop</guilabel> section,
-                        find the <guilabel>kpclientd</guilabel>section, and then choose
-                            <guilabel>.deb</guilabel>.</para>
+                    <para>Download the latest <filename>&kpclientd_binary;</filename> DEB file. On
+                        the <link xlink:href="&baseURL;">&program_name; website homepage</link>,
+                        choose <guilabel>Download a client</guilabel>, find the <guilabel>Linux
+                            desktop</guilabel> section, find the <guilabel>kpclientd</guilabel>
+                        section, and then choose <guilabel>.deb</guilabel>.</para>
                 </step>
                 <step>
                     <para>With root permissions, install the downloaded daemon
@@ -198,32 +209,27 @@ Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connecte
     </section>
     <section>
         <title>Using Hushphone</title>
-        <para>For illustrated instructions on using Hushphone, choose the guide for your
-            platform.</para>
+        <para>For illustrated instructions on using &chat_client; for chat and other activities,
+            proceed to the usage guide.</para>
         
 
         <para>
-            <link xlink:href="&baseURL;docs/clients/android/"><emphasis role="bold">Guide to Hushphone on Android</emphasis>
-            <inlinemediaobject>
-                <imageobject>
-                    <imagedata
-                        fileref="pix/android-head_flat.png" scale="20"/>
-                </imageobject>
-            </inlinemediaobject>    
-            </link>
-        </para>
-        <para>
-            <link xlink:href="&baseURL;docs/clients/linux/"><emphasis role="bold">Guide to Hushphone on
-                    Linux</emphasis>
+            <link xlink:href="&baseURL;docs/clients/usage/"><emphasis role="bold">Using Hushphone
+                    on Android and Linux</emphasis>
                 <inlinemediaobject>
                     <imageobject>
-                        <imagedata fileref="pix/Tux.png" scale="20"/>
+                        <imagedata fileref="pix/android-head_flat.png" width="60px" scalefit="1"/>
+                    </imageobject>
+                </inlinemediaobject>
+                <inlinemediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/Tux.png" width="60px" scalefit="1"/>
                     </imageobject>
                 </inlinemediaobject>
             </link>
         </para>
     </section>
-</section>
+</article>
 
 
 <!-- Logos

@@ -4,7 +4,7 @@ linkTitle: "Installing"
 description: 
 author:  
 url: "docs/clients/installing.html" 
-date: "2026-11-29T17:55:03.477210257-08:00"
+date: "2026-12-05T14:31:42.625395432-08:00"
 draft: "false" 
 slug: "" 
 layout: "" 
@@ -20,39 +20,68 @@ version:
       <meta name="generator" content="DocBook XSL Stylesheets V1.79.2">
    </head>
    <body>
-      <div class="section">
+      <div class="article">
          <div class="titlepage">
             <div>
                <div>
-                  <h2 class="title" style="clear: both"><a name="installing"></a>Installing Hushphone and dependencies</h2>
+                  <h1 class="title"><a name="installing"></a>Installing Hushphone and dependencies</h1>
                </div>
             </div>
             <hr>
+         </div>
+         <div class="toc">
+            <p><b>Table of Contents</b></p>
+            <dl class="toc">
+               <dt><span class="section"><a href="#d58e29">Prerequisites</a></span></dt>
+               <dt><span class="section"><a href="#d58e53">Getting ready: The Katzenpost client daemon</a></span></dt>
+               <dt><span class="section"><a href="#d58e149">Installing Hushphone, a text and audio client</a></span></dt>
+               <dt><span class="section"><a href="#d58e228">Using Hushphone</a></span></dt>
+            </dl>
          </div>
          <p></p>
          <div class="section">
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="d58e29"></a>Prerequisites</h3>
+                     <h2 class="title" style="clear: both"><a name="d58e29"></a>Prerequisites</h2>
                   </div>
                </div>
             </div>
-            <p>For mobile clients, the software decribed in this guide requires a device running
+            <p>For mobile clients, the software described in this guide requires a device running
                Android or an Android derivative on arm64 hardware. We have tested the clients and
-               dependencies on <a class="link" href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release" target="_top">Android 17</a> and on GrapheneOS <a class="link" href="https://grapheneos.org/releases#2026111800" target="_top">2026111800</a>.</p>
-            <p>For desktop clients, the software decribed in this guide requires a computer that
-               supports the Linux operating system on amd64 hardware. We have tested the clients
-               and
-               dependencies on the <a class="link" href="https://www.debian.org/" target="_top">Debian GNU/Linux</a>
-               13.8 and <a class="link" href="https://ubuntu.com/" target="_top">Ubuntu</a> 26.04 Linux
-               distributions.</p>
+               dependencies on the following operating systems.
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p><a class="link" href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release" target="_top">Android 17</a></p>
+                     </li>
+                     <li class="listitem">
+                        <p><a class="link" href="https://grapheneos.org/releases#2026111800" target="_top">GrapheneOS 2026111800</a></p>
+                     </li>
+                  </ul>
+               </div>
+            </p>
+            <p>For desktop clients, the software requires a computer that supports the Linux
+               operating system on amd64 hardware.We have tested the clients and dependencies on
+               the
+               following Linux operating systems.
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p><a class="link" href="https://www.debian.org/" target="_top">Debian GNU/Linux 13.8</a></p>
+                     </li>
+                     <li class="listitem">
+                        <p><a class="link" href="https://ubuntu.com/" target="_top">Ubuntu 26.04</a></p>
+                     </li>
+                  </ul>
+               </div>
+            </p>
          </div>
          <div class="section">
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="d58e47"></a>Getting ready: The Katzenpost client daemon</h3>
+                     <h2 class="title" style="clear: both"><a name="d58e53"></a>Getting ready: The Katzenpost client daemon</h2>
                   </div>
                </div>
             </div>
@@ -64,11 +93,11 @@ version:
                clients can simultaneously connect to the daemon. </p>
             <p>The client daemon currently runs against the demonstration
                <span class="emphasis"><em>namenlos</em></span>, a distributed, real-world implementation of
-               Katzenpostmixnet. The packaged <code class="filename">kpclientd</code> binary embeds gateway
+               Katzenpost mixnet. The packaged <code class="filename">kpclientd</code> binary embeds gateway
                IP addresses needed to access the mixnet, allowing client users to connect
-               automatically. For more information about namenlos, see <a class="link" href="dsddds" target="_top">xxxx</a>.</p>
-            <p>Before installing an running any client, first download and install and start the
-               daemon appropriate for your platform.</p>
+               automatically.</p>
+            <p>Before installing your chat client, first download, install, and start the daemon
+               appropriate for your platform.</p>
             <p><span class="bold"><strong>To install on Android</strong></span></p>
             <p>Complete the following procedure to get <code class="filename">kpclientd</code> running on your
                Android device.
@@ -104,11 +133,11 @@ version:
                <div class="procedure">
                   <ol class="procedure" type="1">
                      <li class="step">
-                        <p>Download the latest <code class="filename">kpclientd</code>
-                           DEB file. On the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost website homepage</a>, choose <span class="guilabel">Download a
-                              client</span>, find the <span class="guilabel">Linux desktop</span> section,
-                           find the <span class="guilabel">kpclientd</span>section, and then choose
-                           <span class="guilabel">.deb</span>.</p>
+                        <p>Download the latest <code class="filename">kpclientd</code> DEB file. On
+                           the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost website homepage</a>,
+                           choose <span class="guilabel">Download a client</span>, find the <span class="guilabel">Linux
+                              desktop</span> section, find the <span class="guilabel">kpclientd</span>
+                           section, and then choose <span class="guilabel">.deb</span>.</p>
                      </li>
                      <li class="step">
                         <p>With root permissions, install the downloaded daemon
@@ -141,7 +170,7 @@ Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connecte
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="d58e146"></a>Installing Hushphone, a text and audio client</h3>
+                     <h2 class="title" style="clear: both"><a name="d58e149"></a>Installing Hushphone, a text and audio client</h2>
                   </div>
                </div>
             </div>
@@ -222,15 +251,14 @@ Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connecte
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="d58e225"></a>Using Hushphone</h3>
+                     <h2 class="title" style="clear: both"><a name="d58e228"></a>Using Hushphone</h2>
                   </div>
                </div>
             </div>
-            <p>For illustrated instructions on using Hushphone, choose the guide for your
-               platform.</p>
-            <p><a class="link" href="http://192.168.193.10:1313/docs/clients/android/" target="_top"><span class="bold"><strong>Guide to Hushphone on Android</strong></span><span class="inlinemediaobject"><img src="pix/android-head_flat.png" width="108"></span></a></p>
-            <p><a class="link" href="http://192.168.193.10:1313/docs/clients/linux/" target="_top"><span class="bold"><strong>Guide to Hushphone on
-                        Linux</strong></span><span class="inlinemediaobject"><img src="pix/Tux.png" width="108"></span></a></p>
+            <p>For illustrated instructions on using Hushphone for chat and other activities,
+               proceed to the usage guide.</p>
+            <p><a class="link" href="http://192.168.193.10:1313/docs/clients/usage/" target="_top"><span class="bold"><strong>Using Hushphone
+                        on Android and Linux</strong></span><span class="inlinemediaobject"><img src="pix/android-head_flat.png" width="60"></span><span class="inlinemediaobject"><img src="pix/Tux.png" width="60"></span></a></p>
          </div>
       </div>
    </body>

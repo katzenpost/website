@@ -39,7 +39,7 @@
     <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
 ]>
 
-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="introduction">
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="introduction">
     <info>
         <title xml:id="introduction.title">Introduction to &chat_client;</title>
         <!-- Match to "title" or "linkTitle" processing instruction above. -->
@@ -54,8 +54,8 @@
         desktop.</para>
     <para><emphasis role="bold">What's different about &chat_client; </emphasis></para>
     <para>New users of &chat_client; will notice that the experience is different from chatting on
-        Signal, WhatsApp, and other common applications. The reasons  for this have to do with how
-        the &program_name; mixnet works.</para>
+        WhatsApp, Signal, or other common applications. The reasons for this have to do with how the
+        &program_name; mixnet works.</para>
     <itemizedlist>
         <listitem>
             <para><emphasis role="bold">&chat_client; is slower.</emphasis></para>
@@ -89,11 +89,11 @@
             <para>In other words, &program_name; operates as a <link
                     xlink:href="https://en.wikipedia.org/wiki/Dead_drop"><emphasis>dead
                         drop</emphasis></link>. </para>
-            <para>Phone numbers and email addresses are stable, real-world identifiers. Government
-                authoritíes (among others) can track the physical connections, billing records, and
-                electronic signals that connect one ID to another. But a dead drop is a place, not
-                an ID. The dead drop holds no information about its users. No chain of clues leads
-                from one dead-drop user to another. </para>
+            <para>Phone numbers and email addresses are stable, real-world identifiers. Governments
+                (among others) can track the physical connections, billing records, and electronic
+                signals that connect one ID to another. But a dead drop is a place, not an ID. The
+                dead drop holds no information about its users. No chain of clues leads from one
+                dead-drop user to another. </para>
             <para>Max and Moritz, two &chat_client; users we'll be seeing in this guide, illustrate
                 below how the dead-drop idea applies to the &program_name; mixnet. Max and Moritz
                 each own a message "box" inside the mixnet. Max can write messages to his box, and
@@ -104,7 +104,7 @@
                 Max to Moritz or from Moritz to Max.</para>
             <para><inlinemediaobject>
                     <imageobject>
-                        <imagedata fileref="pix/drop-box.png" scale="75"/>
+                        <imagedata fileref="pix/drop-box.png" width="5in" scalefit="1"/>
                     </imageobject>
                 </inlinemediaobject></para>
         </listitem>
@@ -118,4 +118,4 @@
     <para><emphasis role="bold">Next: </emphasis><link xlink:href="&baseURL;docs/clients/installing"
                 ><emphasis role="bold">Installing Hushphone and its
         dependencies</emphasis></link></para>
-</section>
+</article>

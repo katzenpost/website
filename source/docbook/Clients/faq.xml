@@ -39,17 +39,17 @@
     <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
 ]>
 
-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="faq">
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="faq">
     <info>
         <title xml:id="faq.title">Frequently asked questions</title>
         <!-- Match to "title" or "linkTitle" processing instruction above. -->
     </info>
-    <para>This FAQ adresses questions that users of anonymity-protecting software </para>
+    <para>This FAQ addresses questions that users (and non-users) of anonymity-protecting software
+        might want to ask or answer.</para>
 
    
         <section xml:id="faq_anonymity">
-            <title xml:id="faq_anonymity.title">What kind of user needs anonymity
-                protection?</title>
+            <title xml:id="faq_anonymity.title">Who needs anonymity protection?</title>
             <para>Here are some examples of users who require anonymity.</para>
             <itemizedlist>
                 <listitem>
@@ -89,26 +89,26 @@
             <title xml:id="faq_metadata.title">I use an end-to-end encrypted chat service. Is that
                 good enough?</title>
             <para>Not necessarily. Your identity and other <emphasis>metadata</emphasis> may be more
-                interesting to snoops than your <emphasis>data</emphasis> (what you say). Your
-                network of contacts – who is talking to whom – is often the most valuable
-                information about you. Legal protections for metadata are weaker than for
-                communication content. Here are some examples:</para>
+            interesting to snoops than your <emphasis>data</emphasis> (that is, what you say in your
+            messages). Your network of contacts – who is talking to whom – is often the most
+            valuable information about you. Legal protections for metadata are weaker than for
+            communication content. Here are some facts to consider.</para>
             <itemizedlist>
                 <listitem>
                     <para>Internet businesses routinely harvest and sell sensitive identity data to
                         profit from invasively personalized ads and other sources.</para>
                 </listitem>
                 <listitem>
-                    <para>Governments, especially law enforcement, will collect and store any data
-                        about your identity, movements, employment, and political views that they
-                        can get their hands on, sacrificing the privacy of millions of innocent
-                        people in hopes of catching a tiny number of suspected criminals.</para>
-                </listitem>
-                <listitem>
-                    <para>Actual criminals make daily use of the data they steal from these same
-                        businesses and governments, enabling identity theft, credit-card fraud, and
-                        extortion.</para>
-                </listitem>
+                <para>Governments, especially law enforcement, will collect and store any data about
+                    your identity, movements, employment, and political views that they can get
+                    their hands on, sacrificing the privacy of millions of innocent people in hopes
+                    of catching a tiny number of suspected criminals.</para>
+            </listitem>
+            <listitem>
+                <para>Actual criminals make daily use of the data they steal from these same
+                    businesses and governments, enabling identity theft, credit-card fraud, and
+                    extortion.</para>
+            </listitem>
                 <listitem>
                     <para>While the <emphasis>content</emphasis> of telephone communication is
                         shielded by strong limitations on wire-tapping, far weaker rules restrict
@@ -125,99 +125,101 @@
                             >law enforcement and others</link>.</para>
                 </listitem>
                 <listitem>
-                    <para>Most dramatically, US intelligence agencies use cell phone metadata
-                        (account data and geolocation) to target suspected terrorists for drone and
-                        missile attacks. As National Security Agency Director Gen. Michael Hayden
-                        famously <link xlink:href="https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata">stated</link>, "We kill people based on metadata."</para>
+                    <para>Most dramatically, US intelligence agencies use cell-phone metadata
+                    (account data, contacts, and geolocation) to target suspected terrorists for
+                    drone and missile attacks. As then-National Security Agency Director Gen.
+                    Michael Hayden famously <link
+                        xlink:href="https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata"
+                        >stated</link>, "We kill people based on metadata."</para>
                 </listitem>
             </itemizedlist>
         </section>
         <section xml:id="faq_nothingtohide">
             <title xml:id="faq_nothingtohide.title">I am just an ordinary person with nothing to
                 hide. Why should I worry about being anonymous?</title>
-            <para><emphasis>You</emphasis> do not decide if you have something to hide. The
-                businesses, governments, and individuals snooping into your data decide that. It is
-                better not to give them the chance.</para>
+            <para><emphasis>You</emphasis> do not decide whether you have something to hide. The
+            businesses, governments, and individuals snooping into your data decide that. It is
+            better not to give them the chance.</para>
         </section>
         <section xml:id="faq_conversations_and_contacts">
-            <title xml:id="faq_conversations_and_contacts.title">How do conversations and contacts
-                actually work? </title>
-            <para>The &program_name; system devotes a great deal of engineering effort to prevent
-                surveillance adversaries from discovering who you are and whom you are talking with.
-                Importantly, after your initial meeting to hand off an
-                <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>invitation<?oxy_custom_end?>,
-                you have no actual contact with your contacts. Instead, users communicate solely
-                with the &program_name; mixnet, which serves as a dead-drop for each user's
-                messages. </para>
+            <title xml:id="faq_conversations_and_contacts.title">How do &chat_client; contacts and
+            groups work? </title>
+            <para>The &program_name; system devotes a great deal of research and engineering effort
+            to prevent surveillance adversaries from discovering who you are and whom you are
+            talking with. Importantly, after your initial meeting to hand off a voucher, you have no
+            actual contact with your contacts. Instead, users communicate solely with the
+            &program_name; mixnet, which serves as a dead-drop for each user's messages. </para>
             <para>Here is a very sparse summary of how the pieces fit together to provide usable
                 communication despite all of the anonymization and indirection.</para>
             <itemizedlist>
-                <listitem>
-                    <para>Groups are the main organizing principle in a client. </para>
-                </listitem>
-                <listitem>
-                    <para>Contacts are members of a group, and they exist only in the context of a
-                        particular group. Contacts should have no discoverable relation to
-                        real-world identities, or even to repeated instances of themselves. All
-                        names are display names. All display names are arbitrary.</para>
-                </listitem>
-                <listitem>
-                    <para>Groups may have any number of contacts, including just two for one-on-one
-                        conversations.</para>
-                </listitem>
-                <listitem>
-                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>The
-                        conversations that you see listed in <emphasis role="bold">Conversations and
-                            contacts</emphasis> are ones that you created and named. Your contacts
-                        see their own conversations that they created and named. </para>
-                </listitem><?oxy_custom_end?>
-                <listitem>
-                    <para>When you create a group, you are also creating a <emphasis>message
-                            stream</emphasis>. A message stream is an address in the distributed
-                        internal storage of the mixnet. It can contain any number of linked, ordered
-                        messages posted there by its owner.</para>
-                </listitem>
-                <listitem>
-                    <para>You have <emphasis>write permissions</emphasis> to message streams that
-                        you created. Nobody else does.</para>
-                </listitem>
-                <listitem>
-                    <para>You can share <emphasis>read permissions</emphasis> to a message stream
-                        that you created with other users. (And vice versa.)</para>
-                </listitem>
-                <listitem>
-                    <para>The view of a group that you see in your <emphasis role="bold"
-                            >Messages</emphasis> pane is a <emphasis>virtual</emphasis> message log
-                        collated by &chat_client; or whatever client you are using. It is based on
-                        read permissions that you and your contacts have mutually shared in this
-                        specific context. This is how you can all see the same virtual log of
-                        messages when you are each looking at a different conversation. </para>
-                </listitem>
-            </itemizedlist>
+            <listitem>
+                <para>Groups are the main organizing principle in a client (such as &chat_client;).
+                </para>
+            </listitem>
+            <listitem>
+                <para>Contacts are members of a group, and they exist only in the context of a
+                    particular group. Contacts should have no discoverable relation to real-world
+                    identities, or even to repeated instances of themselves. All names are display
+                    names. All display names are arbitrary.</para>
+            </listitem>
+            <listitem>
+                <para>Groups may have any number of contacts, including just two for one-on-one
+                    conversations.</para>
+            </listitem>
+            <listitem>
+                <para>The groups that you see in your group list are ones that you created and
+                    named. Your contacts see their own groups that they created and named. </para>
+            </listitem>
+            <listitem>
+                <para>When you create a group, you are also creating a <emphasis>message
+                        stream</emphasis>. A message stream is an address in the distributed
+                    internal storage of the mixnet. It can contain any number of linked, ordered
+                    messages posted there by its owner.</para>
+            </listitem>
+            <listitem>
+                <para>You have <emphasis>write permissions</emphasis> to message streams that you
+                    created. Nobody else does.</para>
+            </listitem>
+            <listitem>
+                <para>You have <emphasis>read permissions</emphasis> to a message stream that you
+                    created. You can share  read permissions with other users. (And vice
+                    versa.)</para>
+            </listitem>
+            <listitem>
+                <para>The view of a group that you see in &chat_client;, with its contact and
+                    messages, is a <emphasis>virtual</emphasis> message log collated by
+                    &chat_client;. It is based on read permissions that you and your contacts have
+                    mutually shared in this specific context. This is how you can all see the same
+                    virtual log of messages when you are each looking at a different group. </para>
+            </listitem>
+        </itemizedlist>
         </section>
         <section xml:id="faq_oob">
             <title xml:id="faq_oob.title">What is this out-of-band (OOB) secret-sharing
                 stuff?</title>
-            <para>The OOB invitation is the first step in guaranteeing anonymity in the face of
-                electronic surveillance. It is explicitly <emphasis>not</emphasis> electronic. OOB
-                is a solution to a difficult and fundamental problem of encrypted communications:
-                    <link xlink:href="https://en.wikipedia.org/wiki/Key_exchange">key
-                    exchange</link>. A real-world solution recommends itself because almost no
-                electronic solution protects anonymity. </para>
-            <para>The following diagram details the data exchanges involved in setting up contacts.
-                For more information, see <link xlink:href="&baseURL;docs/specs/groupchat">&program_name; Group Chat Design</link>.</para>
+            <para>The OOB voucher is the first step in guaranteeing anonymity in the face of
+            electronic surveillance. Ideally, the voucher hand-off is not electronic at all. OOB is
+            a solution to a difficult and fundamental problem of encrypted communications: <link
+                xlink:href="https://en.wikipedia.org/wiki/Key_exchange">key exchange</link>. A
+            real-world solution recommends itself because almost no electronic solution protects
+            anonymity. </para>
+            <para>The following diagram details the data exchanges involved in setting up contacts. </para>
             <informalfigure>
                 <mediaobject>
                     <imageobject>
-                        <imagedata fileref="pix/kp-ladders-vouchers.png" scale="50"/>
+                        <imagedata fileref="pix/max-moritz-ladder.png" width="6in" scalefit="1"/>
                     </imageobject>
                     <caption>
-                        <para><emphasis role="bold">Figure 16.</emphasis> This diagram illustrates
-                            how &chat_client; (and its operators, Max and Moritz) interact with
-                            the &program_name; mix network. The most distinctive features of this
-                            architecture are the initial out-of-band step to authenticate a user and
-                            the dead-drop structure that allows subsequent electronic communication
-                            that is neither direct nor persistent.</para>
+                        <para>This diagram illustrates how &chat_client; users interact with the
+                        &program_name; mixnet during a voucher exchange. The most distinctive
+                        feature of this operation is out-of-band step to authenticate a user.
+                        (References: <link
+                            xlink:href="https://katzenpost.network/docs/specs/contactvoucher/"
+                            >Contact voucher specification</link>, <link
+                            xlink:href="https://katzenpost.network/docs/specs/contact%20Voiucher%20Protocol%20Narration/"
+                            >Contact Voucher Protocol Narration</link>,  <link
+                            xlink:href="https://katzenpost.network/docs/specs/pigeonhole_services/"
+                            >Pigeonhole services</link>.)</para>
                     </caption>
                 </mediaobject>
             </informalfigure>
@@ -225,33 +227,33 @@
         <section xml:id="faq_audio_video">
             <title xml:id="faq_audio_video.title">Will &program_name; clients ever support video
                 chat?</title>
-            <para>We do not plan to offer video chat. Mixnet-based communications have high latency
-                by design. This has little impact on low-bandwidth text communications and highly
-                compressed audio data, but it is very likely disqualifying for video. For more
-                information, see <link xlink:href="&baseURL;research/Audio_Engineering_Considerations_for_a_Modern_Mixnet.pdf">Audio
-                    Engineering Considerations for a Modern Mixnet</link>.</para>
+            <para>We do not plan to offer video chat or live audio chat. Mixnet-based communications
+            have high latency by design. This has little impact on low-bandwidth text communications
+            and small bursts of highly compressed audio data, but it is very likely disqualifying
+            for video and for live audio. For more information, see <link
+                xlink:href="&baseURL;research/Audio_Engineering_Considerations_for_a_Modern_Mixnet.pdf"
+                >Audio Engineering Considerations for a Modern Mixnet</link>.</para>
         </section>
         <section xml:id="faq_legal">
             <title xml:id="faq_legal.title">Is this legal?</title>
-            <para>Let's take "this" as meaning end-to-end encryption and metadata minimization. The
-                answer depends on your legal jurisdiction and the political weather. Countries such
-                as China and Iran that attempt to exert complete and ruthless control over citizens'
-                communication would probably forbid and block use of &program_name; just as they do
-                Signal and Tor, with a full range of possible punishments for offenders. However,
-                Western democracies also enforce comprehensive surveillance over their citizens,
-                particularly as a tool for law enforcement or elastically defined "national
-                security." The United States, the United Kingdom, and members of the European Union
-                try constantly to expand legal surveillance and to pass laws mandating backdoors in
-                encrypted devices, so far being thwarted either by public advocacy or by the
-                commercial self-interest of technology vendors. Users of surveillance-resistant
-                communication tools must understand the laws that apply to them, keep in mind the
-                ways that those laws are stretched and broken by corrupt police, and protect
-                themselves appropriately. If you plan to violate your local laws while trusting in
-                clever technology to keep you safe, remember that you must make excellent technology
-                choices, use the tools perfectly, maintain operational security worthy of a
-                clandestine agent, have trustworthy partners, and also have very good luck.
-                    <emphasis>In a genuinely threatening environment, the wisest path is often to
-                    avoid technological solutions altogether.</emphasis></para>
+            <para>Let's take "this" as meaning end-to-end encryption with metadata minimization. The
+            answer depends on your legal jurisdiction and the political weather. Countries such as
+            China and Iran that attempt to exert complete and ruthless control over citizens'
+            communication would probably forbid and block use of &program_name; just as they do
+            Signal and Tor, supported by a full range of possible punishments for offenders.
+            However, Western democracies also enforce comprehensive surveillance over their
+            citizens, particularly as a tool for law enforcement or elastically defined "national
+            security." The United States, the United Kingdom, and members of the European Union try
+            constantly to expand legal surveillance and to pass laws mandating backdoors in
+            encrypted devices, mostly being thwarted either by public advocacy or by the commercial
+            self-interest of technology vendors. Users of surveillance-resistant communication tools
+            must understand the laws that apply to them, keep in mind the ways that those laws are
+            stretched and broken by corrupt police, and protect themselves appropriately. If you
+            plan to violate your local laws while trusting in clever technology to keep you safe,
+            remember to make excellent technology choices, use the tools perfectly, maintain
+            operational security worthy of a clandestine agent, have trustworthy partners, and also
+            to have very good luck. <emphasis>In a genuinely threatening environment, the wisest
+                path is often to avoid technological solutions altogether.</emphasis></para>
         </section>
         <section xml:id="faq_whois">
             <title xml:id="faq_whois.title">Who made &program_name; and its client
@@ -261,4 +263,4 @@
                 current core contributors and past contributors are listed at <link xlink:href="&baseURL;pages/team/">&program_name; Team</link>,
                 and you can see who has been doing what by visiting our <link xlink:href="https://github.com/katzenpost">GitHub site</link>. </para>
         </section>
-</section>
+</article>

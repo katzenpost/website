@@ -4,7 +4,7 @@ linkTitle: "FAQ"
 description: 
 author:  
 url: "docs/clients/faq.html" 
-date: "2026-11-29T17:55:07.42275009-08:00"
+date: "2026-12-05T14:31:35.331835456-08:00"
 draft: "false" 
 slug: "" 
 layout: "" 
@@ -20,22 +20,41 @@ version:
       <meta name="generator" content="DocBook XSL Stylesheets V1.79.2">
    </head>
    <body>
-      <div class="section">
+      <div class="article">
          <div class="titlepage">
             <div>
                <div>
-                  <h2 class="title" style="clear: both"><a name="faq"></a>Frequently asked questions</h2>
+                  <h1 class="title"><a name="faq"></a>Frequently asked questions</h1>
                </div>
             </div>
             <hr>
          </div>
-         <p>This FAQ adresses questions that users of anonymity-protecting software </p>
+         <div class="toc">
+            <p><b>Table of Contents</b></p>
+            <dl class="toc">
+               <dt><span class="section"><a href="#faq_anonymity">Who needs anonymity protection?</a></span></dt>
+               <dt><span class="section"><a href="#faq_metadata">I use an end-to-end encrypted chat service. Is that
+                        good enough?</a></span></dt>
+               <dt><span class="section"><a href="#faq_nothingtohide">I am just an ordinary person with nothing to
+                        hide. Why should I worry about being anonymous?</a></span></dt>
+               <dt><span class="section"><a href="#faq_conversations_and_contacts">How do Hushphone contacts and
+                        groups work? </a></span></dt>
+               <dt><span class="section"><a href="#faq_oob">What is this out-of-band (OOB) secret-sharing
+                        stuff?</a></span></dt>
+               <dt><span class="section"><a href="#faq_audio_video">Will Katzenpost clients ever support video
+                        chat?</a></span></dt>
+               <dt><span class="section"><a href="#faq_legal">Is this legal?</a></span></dt>
+               <dt><span class="section"><a href="#faq_whois">Who made Katzenpost and its client
+                        applications?</a></span></dt>
+            </dl>
+         </div>
+         <p>This FAQ addresses questions that users (and non-users) of anonymity-protecting software
+            might want to ask or answer.</p>
          <div class="section">
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_anonymity"></a>What kind of user needs anonymity
-                        protection?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_anonymity"></a>Who needs anonymity protection?</h2>
                   </div>
                </div>
             </div>
@@ -80,16 +99,16 @@ version:
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_metadata"></a>I use an end-to-end encrypted chat service. Is that
-                        good enough?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_metadata"></a>I use an end-to-end encrypted chat service. Is that
+                        good enough?</h2>
                   </div>
                </div>
             </div>
             <p>Not necessarily. Your identity and other <span class="emphasis"><em>metadata</em></span> may be more
-               interesting to snoops than your <span class="emphasis"><em>data</em></span> (what you say). Your
-               network of contacts &#x2013; who is talking to whom &#x2013; is often the most valuable
-               information about you. Legal protections for metadata are weaker than for
-               communication content. Here are some examples:</p>
+               interesting to snoops than your <span class="emphasis"><em>data</em></span> (that is, what you say in your
+               messages). Your network of contacts &#x2013; who is talking to whom &#x2013; is often the most
+               valuable information about you. Legal protections for metadata are weaker than for
+               communication content. Here are some facts to consider.</p>
             <div class="itemizedlist">
                <ul class="itemizedlist" style="list-style-type: disc; ">
                   <li class="listitem">
@@ -97,10 +116,10 @@ version:
                         profit from invasively personalized ads and other sources.</p>
                   </li>
                   <li class="listitem">
-                     <p>Governments, especially law enforcement, will collect and store any data
-                        about your identity, movements, employment, and political views that they
-                        can get their hands on, sacrificing the privacy of millions of innocent
-                        people in hopes of catching a tiny number of suspected criminals.</p>
+                     <p>Governments, especially law enforcement, will collect and store any data about
+                        your identity, movements, employment, and political views that they can get
+                        their hands on, sacrificing the privacy of millions of innocent people in hopes
+                        of catching a tiny number of suspected criminals.</p>
                   </li>
                   <li class="listitem">
                      <p>Actual criminals make daily use of the data they steal from these same
@@ -119,10 +138,10 @@ version:
                         address information of mail passing through its system. The USPS <a class="link" href="https://www.washingtonpost.com/news/federal-eye/wp/2014/11/20/postal-service-almost-never-denies-mail-surveillance-requests/" target="_top">almost never</a> denies requests for this information from <a class="link" href="https://www.nytimes.com/2013/07/04/us/monitoring-of-snail-mail.html" target="_top">law enforcement and others</a>.</p>
                   </li>
                   <li class="listitem">
-                     <p>Most dramatically, US intelligence agencies use cell phone metadata
-                        (account data and geolocation) to target suspected terrorists for drone and
-                        missile attacks. As National Security Agency Director Gen. Michael Hayden
-                        famously <a class="link" href="https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata" target="_top">stated</a>, "We kill people based on metadata."</p>
+                     <p>Most dramatically, US intelligence agencies use cell-phone metadata
+                        (account data, contacts, and geolocation) to target suspected terrorists for
+                        drone and missile attacks. As then-National Security Agency Director Gen.
+                        Michael Hayden famously <a class="link" href="https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata" target="_top">stated</a>, "We kill people based on metadata."</p>
                   </li>
                </ul>
             </div>
@@ -131,12 +150,12 @@ version:
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_nothingtohide"></a>I am just an ordinary person with nothing to
-                        hide. Why should I worry about being anonymous?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_nothingtohide"></a>I am just an ordinary person with nothing to
+                        hide. Why should I worry about being anonymous?</h2>
                   </div>
                </div>
             </div>
-            <p><span class="emphasis"><em>You</em></span> do not decide if you have something to hide. The
+            <p><span class="emphasis"><em>You</em></span> do not decide whether you have something to hide. The
                businesses, governments, and individuals snooping into your data decide that. It is
                better not to give them the chance.</p>
          </div>
@@ -144,40 +163,38 @@ version:
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_conversations_and_contacts"></a>How do conversations and contacts
-                        actually work? </h3>
+                     <h2 class="title" style="clear: both"><a name="faq_conversations_and_contacts"></a>How do Hushphone contacts and
+                        groups work? </h2>
                   </div>
                </div>
             </div>
-            <p>The Katzenpost system devotes a great deal of engineering effort to prevent
-               surveillance adversaries from discovering who you are and whom you are talking with.
-               Importantly, after your initial meeting to hand off an
-               invitation,
-               you have no actual contact with your contacts. Instead, users communicate solely
-               with the Katzenpost mixnet, which serves as a dead-drop for each user's
-               messages. </p>
+            <p>The Katzenpost system devotes a great deal of research and engineering effort
+               to prevent surveillance adversaries from discovering who you are and whom you are
+               talking with. Importantly, after your initial meeting to hand off a voucher, you have
+               no
+               actual contact with your contacts. Instead, users communicate solely with the
+               Katzenpost mixnet, which serves as a dead-drop for each user's messages. </p>
             <p>Here is a very sparse summary of how the pieces fit together to provide usable
                communication despite all of the anonymization and indirection.</p>
             <div class="itemizedlist">
                <ul class="itemizedlist" style="list-style-type: disc; ">
                   <li class="listitem">
-                     <p>Groups are the main organizing principle in a client. </p>
+                     <p>Groups are the main organizing principle in a client (such as Hushphone).
+                        </p>
                   </li>
                   <li class="listitem">
                      <p>Contacts are members of a group, and they exist only in the context of a
-                        particular group. Contacts should have no discoverable relation to
-                        real-world identities, or even to repeated instances of themselves. All
-                        names are display names. All display names are arbitrary.</p>
+                        particular group. Contacts should have no discoverable relation to real-world
+                        identities, or even to repeated instances of themselves. All names are display
+                        names. All display names are arbitrary.</p>
                   </li>
                   <li class="listitem">
                      <p>Groups may have any number of contacts, including just two for one-on-one
                         conversations.</p>
                   </li>
                   <li class="listitem">
-                     <p>The
-                        conversations that you see listed in <span class="bold"><strong>Conversations and
-                              contacts</strong></span> are ones that you created and named. Your contacts
-                        see their own conversations that they created and named. </p>
+                     <p>The groups that you see in your group list are ones that you created and
+                        named. Your contacts see their own groups that they created and named. </p>
                   </li>
                   <li class="listitem">
                      <p>When you create a group, you are also creating a <span class="emphasis"><em>message
@@ -186,19 +203,20 @@ version:
                         messages posted there by its owner.</p>
                   </li>
                   <li class="listitem">
-                     <p>You have <span class="emphasis"><em>write permissions</em></span> to message streams that
-                        you created. Nobody else does.</p>
+                     <p>You have <span class="emphasis"><em>write permissions</em></span> to message streams that you
+                        created. Nobody else does.</p>
                   </li>
                   <li class="listitem">
-                     <p>You can share <span class="emphasis"><em>read permissions</em></span> to a message stream
-                        that you created with other users. (And vice versa.)</p>
+                     <p>You have <span class="emphasis"><em>read permissions</em></span> to a message stream that you
+                        created. You can share  read permissions with other users. (And vice
+                        versa.)</p>
                   </li>
                   <li class="listitem">
-                     <p>The view of a group that you see in your <span class="bold"><strong>Messages</strong></span> pane is a <span class="emphasis"><em>virtual</em></span> message log
-                        collated by Hushphone or whatever client you are using. It is based on
-                        read permissions that you and your contacts have mutually shared in this
-                        specific context. This is how you can all see the same virtual log of
-                        messages when you are each looking at a different conversation. </p>
+                     <p>The view of a group that you see in Hushphone, with its contact and
+                        messages, is a <span class="emphasis"><em>virtual</em></span> message log collated by
+                        Hushphone. It is based on read permissions that you and your contacts have
+                        mutually shared in this specific context. This is how you can all see the same
+                        virtual log of messages when you are each looking at a different group. </p>
                   </li>
                </ul>
             </div>
@@ -207,27 +225,31 @@ version:
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_oob"></a>What is this out-of-band (OOB) secret-sharing
-                        stuff?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_oob"></a>What is this out-of-band (OOB) secret-sharing
+                        stuff?</h2>
                   </div>
                </div>
             </div>
-            <p>The OOB invitation is the first step in guaranteeing anonymity in the face of
-               electronic surveillance. It is explicitly <span class="emphasis"><em>not</em></span> electronic. OOB
-               is a solution to a difficult and fundamental problem of encrypted communications:
-               <a class="link" href="https://en.wikipedia.org/wiki/Key_exchange" target="_top">key
-                  exchange</a>. A real-world solution recommends itself because almost no
-               electronic solution protects anonymity. </p>
+            <p>The OOB voucher is the first step in guaranteeing anonymity in the face of
+               electronic surveillance. Ideally, the voucher hand-off is not electronic at all. OOB
+               is
+               a solution to a difficult and fundamental problem of encrypted communications: <a class="link" href="https://en.wikipedia.org/wiki/Key_exchange" target="_top">key exchange</a>. A
+               real-world solution recommends itself because almost no electronic solution protects
+               anonymity. </p>
             <p>The following diagram details the data exchanges involved in setting up contacts.
-               For more information, see <a class="link" href="http://192.168.193.10:1313/docs/specs/groupchat" target="_top">Katzenpost Group Chat Design</a>.</p>
+               </p>
             <div class="informalfigure">
-               <div class="mediaobject"><img src="pix/kp-ladders-vouchers.png" width="270"><div class="caption">
-                     <p><span class="bold"><strong>Figure 16.</strong></span> This diagram illustrates
-                        how Hushphone (and its operators, Max and Moritz) interact with
-                        the Katzenpost mix network. The most distinctive features of this
-                        architecture are the initial out-of-band step to authenticate a user and
-                        the dead-drop structure that allows subsequent electronic communication
-                        that is neither direct nor persistent.</p>
+               <div class="mediaobject">
+                  <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="540">
+                     <tr>
+                        <td><img src="pix/max-moritz-ladder.png" width="540"></td>
+                     </tr>
+                  </table>
+                  <div class="caption">
+                     <p>This diagram illustrates how Hushphone users interact with the
+                        Katzenpost mixnet during a voucher exchange. The most distinctive
+                        feature of this operation is out-of-band step to authenticate a user.
+                        (References: <a class="link" href="https://katzenpost.network/docs/specs/contactvoucher/" target="_top">Contact voucher specification</a>, <a class="link" href="https://katzenpost.network/docs/specs/contact%20Voiucher%20Protocol%20Narration/" target="_top">Contact Voucher Protocol Narration</a>,  <a class="link" href="https://katzenpost.network/docs/specs/pigeonhole_services/" target="_top">Pigeonhole services</a>.)</p>
                   </div>
                </div>
             </div>
@@ -236,51 +258,54 @@ version:
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_audio_video"></a>Will Katzenpost clients ever support video
-                        chat?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_audio_video"></a>Will Katzenpost clients ever support video
+                        chat?</h2>
                   </div>
                </div>
             </div>
-            <p>We do not plan to offer video chat. Mixnet-based communications have high latency
-               by design. This has little impact on low-bandwidth text communications and highly
-               compressed audio data, but it is very likely disqualifying for video. For more
-               information, see <a class="link" href="http://192.168.193.10:1313/research/Audio_Engineering_Considerations_for_a_Modern_Mixnet.pdf" target="_top">Audio
-                  Engineering Considerations for a Modern Mixnet</a>.</p>
+            <p>We do not plan to offer video chat or live audio chat. Mixnet-based communications
+               have high latency by design. This has little impact on low-bandwidth text communications
+               and small bursts of highly compressed audio data, but it is very likely disqualifying
+               for video and for live audio. For more information, see <a class="link" href="http://192.168.193.10:1313/research/Audio_Engineering_Considerations_for_a_Modern_Mixnet.pdf" target="_top">Audio Engineering Considerations for a Modern Mixnet</a>.</p>
          </div>
          <div class="section">
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_legal"></a>Is this legal?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_legal"></a>Is this legal?</h2>
                   </div>
                </div>
             </div>
-            <p>Let's take "this" as meaning end-to-end encryption and metadata minimization. The
+            <p>Let's take "this" as meaning end-to-end encryption with metadata minimization. The
                answer depends on your legal jurisdiction and the political weather. Countries such
-               as China and Iran that attempt to exert complete and ruthless control over citizens'
+               as
+               China and Iran that attempt to exert complete and ruthless control over citizens'
                communication would probably forbid and block use of Katzenpost just as they do
-               Signal and Tor, with a full range of possible punishments for offenders. However,
-               Western democracies also enforce comprehensive surveillance over their citizens,
-               particularly as a tool for law enforcement or elastically defined "national
+               Signal and Tor, supported by a full range of possible punishments for offenders.
+               However, Western democracies also enforce comprehensive surveillance over their
+               citizens, particularly as a tool for law enforcement or elastically defined "national
                security." The United States, the United Kingdom, and members of the European Union
-               try constantly to expand legal surveillance and to pass laws mandating backdoors in
-               encrypted devices, so far being thwarted either by public advocacy or by the
-               commercial self-interest of technology vendors. Users of surveillance-resistant
-               communication tools must understand the laws that apply to them, keep in mind the
-               ways that those laws are stretched and broken by corrupt police, and protect
-               themselves appropriately. If you plan to violate your local laws while trusting in
-               clever technology to keep you safe, remember that you must make excellent technology
-               choices, use the tools perfectly, maintain operational security worthy of a
-               clandestine agent, have trustworthy partners, and also have very good luck.
-               <span class="emphasis"><em>In a genuinely threatening environment, the wisest path is often to
-                     avoid technological solutions altogether.</em></span></p>
+               try
+               constantly to expand legal surveillance and to pass laws mandating backdoors in
+               encrypted devices, mostly being thwarted either by public advocacy or by the commercial
+               self-interest of technology vendors. Users of surveillance-resistant communication
+               tools
+               must understand the laws that apply to them, keep in mind the ways that those laws
+               are
+               stretched and broken by corrupt police, and protect themselves appropriately. If you
+               plan to violate your local laws while trusting in clever technology to keep you safe,
+               remember to make excellent technology choices, use the tools perfectly, maintain
+               operational security worthy of a clandestine agent, have trustworthy partners, and
+               also
+               to have very good luck. <span class="emphasis"><em>In a genuinely threatening environment, the wisest
+                     path is often to avoid technological solutions altogether.</em></span></p>
          </div>
          <div class="section">
             <div class="titlepage">
                <div>
                   <div>
-                     <h3 class="title"><a name="faq_whois"></a>Who made Katzenpost and its client
-                        applications?</h3>
+                     <h2 class="title" style="clear: both"><a name="faq_whois"></a>Who made Katzenpost and its client
+                        applications?</h2>
                   </div>
                </div>
             </div>

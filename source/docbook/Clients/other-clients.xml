@@ -39,7 +39,7 @@
     <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
 ]>
 
-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="other-clients">
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="other-clients">
     <info>
         <title xml:id="other-clients.title">Other &program_name; chat clients</title>
         <!-- Match to "title" or "linkTitle" processing instruction above. -->
@@ -68,4 +68,4 @@
         </itemizedlist></para>
         <para>Installation and use instructions for these clients are included in their respective
             GitHub READMEs.</para>
-    </section>
+    </article>
