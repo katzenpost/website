@@ -8,8 +8,8 @@
 <!ENTITY kpclientd_binary 'kpclientd'>
 <!ENTITY dirauth_binary 'katzenpost-authority'> 
 <!ENTITY research_paper_link 'Place-holder for research paper link'>
-<!ENTITY baseURL 'http://192.168.193.10:1313/'>
-<!--<!ENTITY baseURL 'https://katzenpost.network/'>-->
+<!--<!ENTITY baseURL 'http://192.168.193.10:1313/'>-->
+<!ENTITY baseURL 'https://katzenpost.network/'>
 
 <!-- The following two are entities, not includes, because their XML is ill-formed.-->
 
