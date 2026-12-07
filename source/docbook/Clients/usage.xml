@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://docbook.org/xml/5.1/rng/docbook.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://docbook.org/xml/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+
+<!-- The XSL transform inserts these values as Hugo frontmatter. -->
+<!-- Additionally, a "date" timestamp is inserted by the stylesheet. -->
+<?title?> 
+<?linkTitle "Using Hushphone" ?>  <!-- Section menu link text -->
+<?url "docs/clients/usage.html" ?> <!-- Required to make image links work -->
+<?description?> <!-- Optional -->
+<?draft "false" ?> <!-- Optional -->
+<!--<?slug "" ?>  Optional -->
+<?layout "" ?> <!-- Optional -->
+<?type "" ?> <!-- Optional -->
+<?weight "30" ?> <!-- Optional -->
+
+<!DOCTYPE article[
+    <!ENTITY % shared-content SYSTEM "../shared-content.ent">
+    %shared-content;
+    <!ELEMENT xi:include (xi:fallback?) > 
+    <!ATTLIST xi:include 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" 
+    href CDATA #REQUIRED 
+    parse (xml|text) "xml" 
+    xpointer CDATA #IMPLIED 
+    encoding CDATA #IMPLIED 
+    accept CDATA #IMPLIED 
+    accept-charset CDATA #IMPLIED 
+    accept-language CDATA #IMPLIED > 
+    <!ELEMENT xi:fallback ANY > 
+    <!ATTLIST xi:fallback 
+        xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude" > 
+    <!ENTITY % local.preface.class "| xi:include"> 
+    <!ENTITY % local.part.class "| xi:include"> 
+    <!ENTITY % local.chapter.class "| xi:include"> 
+    <!ENTITY % local.divcomponent.mix "| xi:include"> 
+    <!ENTITY % local.para.char.mix "| xi:include"> 
+    <!ENTITY % local.info.class "| xi:include"> 
+    <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED" >
+]>
+
+<article xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:id="usage">
+    <info>
+        <title xml:id="usage.title">Using &chat_client; on Android and Linux</title>
+        <!-- Match to "title" or "linkTitle" processing instruction above. -->
+    </info>
+    <para>This section describes how to use &chat_client; for chat, files transfers, and other
+        tasks.</para>
+    <para>
+        <note>
+            <para>The procedures and screenshots that follow the Android version of &chat_client;.
+                The mobile and desktop versions are identical apart from differences in navigation
+                style. For example, the desktop version displays the group and message panes side by
+                side, although this is also true for Android devices when viewed horizontally.
+                Unless your Linux system has a touchscreen, desktop users should understand tapping
+                instructions as mouse clicks.</para>
+        </note>
+    </para>
+    <section>
+        <title>Max and Moritz set up a conversation</title>
+        <para>We will first follow &chat_client; users Max <inlinemediaobject>
+                <imageobject>
+                    <imagedata fileref="pix/max-mug.png" width="50px" scalefit="1"/>
+                </imageobject>
+            </inlinemediaobject> and Moritz <inlinemediaobject>
+                <imageobject>
+                    <imagedata fileref="pix/moritz-mug.png" width="50px" scalefit="1"/>
+                </imageobject>
+            </inlinemediaobject> as they set up a chat group and add each other as contacts. Of
+            particular interest is the voucher-based process that &program_name; uses to do this.
+            These procedures assume that you have completed the instructions in <link
+                xlink:href="&baseURL;docs/clients/installing.html">Installing &chat_client; and
+                dependencies</link>.</para>
+        <section>
+            <title>Max creates a group</title>
+            <procedure>
+                <step>
+                    <para>Max opens the &chat_client; app. Hushphone prompts him to enter a name
+                        that his contacts will see. This name is arbitrary and specific to one
+                        group, but it cannot be changed later. Max enters a name and taps <emphasis
+                            role="bold">Continue</emphasis>.</para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-135417.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>Max proceeds to the group options by tapping <emphasis role="bold">Create or join a
+                            group</emphasis>.</para>
+                    <informalfigure>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261124-135427.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                    </informalfigure>
+                </step>
+                <step>
+                    <para>Max chooses the <emphasis role="bold">Start a new group</emphasis> workflow by tapping
+                        that option. </para>
+                    <informalfigure>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261124-135436.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                    </informalfigure>
+                </step>
+                <step>
+                    <para>Max names his group West Group. This is the name that Max will see, not
+                        what anybody else will see. Max can change the group name at any time. After
+                        entering the name, he taps <emphasis role="bold">Create</emphasis>.</para>
+                    <informalfigure>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261124-135534.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                    </informalfigure>
+                </step>
+                <step>
+                    <para>Max is done creating the West Group. Its name is displayed at the top of
+                        the screen, where we see that there are no other members yet. A potential
+                        new member needs to create a <emphasis>voucher</emphasis> and submit it to
+                        Max out-of-band, as shown in the next procedure involving Moritz. When
+                        Moritz finishes that process, Max will be able to induct him into West
+                        Group.</para>
+                    <informalfigure>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261124-135547.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                    </informalfigure>
+                </step>
+            </procedure>
+            <para/>
+        </section>
+        <section>
+            <title>Moritz prepares to join Max's group</title>
+            <procedure>
+                <step>
+                    <para>While Max was creating West Group, Moritz installed &chat_client; and
+                        opened it. As in Max's case, &chat_client; first prompts Moritz to provide a
+                        permanent though arbitrary name. The name will apply inside the group that
+                        Moritz will be creating in a later step. Moritz taps <emphasis role="bold"
+                            >Continue</emphasis>.</para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-132758.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>Next, Moritz begins group configuration by tapping <emphasis role="bold">Create or
+                            join a group</emphasis>.</para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-132826.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>Unlike Max, who chose the <emphasis role="bold">Start a new group</emphasis> workflow,
+                        Moritz chooses the <emphasis role="bold">Join someone's group</emphasis> workflow by
+                        tapping that option.</para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-132852.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>Even though Moritz plans on joining West Group, he must create his own
+                        local group. All groups are really local, and owned by their creator, but
+                        with a voucher, Moritz can obtain permission to see what's happening in West
+                        Group, with his local group being a window into that. </para>
+                    <para>Moritz names his group East Group and taps <emphasis role="bold">Get a
+                            voucher</emphasis>.</para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-133749.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>The &program_name; mixnet takes a while to set up Moritz's group and to
+                        issue a voucher that contains a cryptographic identifier for Moritz and a
+                        read permission for East Group. </para>
+                    <mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/Screenshot_20261124-133757.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject>
+                </step>
+                <step>
+                    <para>When the new voucher is ready, &chat_client; offers several ways to pass
+                        it to Max – as a QR code, as a string of text, or encoded onto a sound. </para>
+                   
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata
+                                    fileref="pix/Screenshot_20261124-133857.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                </step>
+            </procedure>
+         
+        </section>
+        <section>
+            <title> Moritz passes his voucher to Max, and Max inducts Moritz</title>
+            <para>One way or another, Moritz must deliver his freshly minted voucher to Max. There
+                are many approaches to that, all of them using an out-of-band method to transfer the
+                information. The simplest and least technological solution is for Moritz to write
+                down the voucher code and physically take it to Max. The code, highlighted in red,
+                is already displayed on Moritz's device:</para>
+            <para>
+                <mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/voucher-code.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject>
+            </para>
+            <para>The following diagram depicts the process of a physical hand-off in five
+                steps:</para>
+            <orderedlist>
+                <listitem>
+                    <para>Moritz generates the voucher in &chat_client; and writes the code on a
+                        piece of paper.</para>
+                </listitem>
+                <listitem>
+                    <para>He takes a train across Berlin to Max.</para>
+                </listitem>
+                <listitem>
+                    <para>Max receives the voucher.</para>
+                </listitem>
+                <listitem>
+                    <para>Max enters the code in &chat_client;. (More on this below.)</para>
+                </listitem>
+                <listitem>
+                    <para>Anonymous chat begins!</para>
+                </listitem>
+            </orderedlist>
+            <para>
+                <mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/simple-voucher-handshake.png" width="5in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject>
+            </para>
+            <para>Although <emphasis>we</emphasis> know that Max and Moritz live in Berlin and are
+                talking to each other, the world's spy agencies do not.</para>
+            <para>Once Max got the voucher, he added Moritz to West Group as follows.<procedure>
+                    <step>
+                        <para>Max opens &chat_client; and taps the add-contact icon <inlinemediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/add-contact.png" width="30px" scalefit="1"/>
+                                </imageobject>
+                            </inlinemediaobject>. <mediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/Screenshot_20261124-135547.png"
+                                        width="3in" scalefit="1"/>
+                                </imageobject>
+                            </mediaobject></para>
+                    </step>
+                    <step>
+                        <para>Max enters the code under <emphasis role="bold">Their voucher code</emphasis>.
+                            Tapping <emphasis role="bold">Add member</emphasis> sends the code to the mixnet for
+                            processing.</para>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261128-170708.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                    </step>
+                    <step>
+                        <para>A status message confirms that a member has been added, and warns that
+                            the user has reading rights on the group. To confirm that the new member
+                            is Moritz, Max taps the list-members icon <inlinemediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/list-members.png" width="30px" scalefit="1"/>
+                                </imageobject>
+                            </inlinemediaobject> for West Group.</para>
+                        <informalfigure>
+                            <mediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/Screenshot_20261128-170905.png"
+                                        width="3in" scalefit="1"/>
+                                </imageobject>
+                            </mediaobject>
+                        </informalfigure>
+                    </step>
+                    <step>
+                        <para>Members of West Group displays now displays both Moritz and
+                            Max.</para>
+                        <para>
+                            <mediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/Screenshot_20261128-171052.png"
+                                        width="3in" scalefit="1"/>
+                                </imageobject>
+                            </mediaobject>
+                        </para>
+                    </step>
+                </procedure> On Moritz's device, similar events have been unfolding.<itemizedlist>
+                    <listitem>
+                        <para>A status message tells Moritz that Max has inducted him.</para>
+                        <para>
+                            <mediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/Screenshot_20261128-170953.png"
+                                        width="3in" scalefit="1"/>
+                                </imageobject>
+                            </mediaobject>
+                        </para>
+                    </listitem>
+                    <listitem>
+                        <para>When Moritz taps the list-members icon <inlinemediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/list-members.png" width="30px" scalefit="1"/>
+                                </imageobject>
+                            </inlinemediaobject> for East Group, and both he and Max are
+                            present.</para>
+                        <mediaobject>
+                            <imageobject>
+                                <imagedata fileref="pix/Screenshot_20261128-171102.png" width="3in" scalefit="1"/>
+                            </imageobject>
+                        </mediaobject>
+                        <note>
+                            <para>The preceding screen shots make it clear that Max and Moritz are
+                                looking at their own separate groups (West Group and East Group
+                                respectively). Behind the scenes, &chat_client; blends these groups
+                                into a single display that both users see in common. Right now,
+                                however, there is nothing to see, because neither has sent any
+                                messages. </para>
+                        </note>
+                    </listitem>
+                </itemizedlist></para>
+        </section>
+        <section>
+            <title>Other ways to pass a voucher</title>
+            <para>Besides paper and pencil, &chat_client; offer several other ways to deliver vouchers.<itemizedlist>
+                    <listitem>
+                        <para><emphasis role="bold">QR code</emphasis></para>
+                        <para>If Max and Moritz are near each other, they can use the voucher QR
+                            code. Moritz presents his device to Max with the voucher screen open. On
+                            his own device, Max taps the add-contact icon <inlinemediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/add-contact.png" width="30px" scalefit="1"/>
+                                </imageobject>
+                            </inlinemediaobject>,  taps <emphasis role="bold">Scan QR</emphasis>, and aims his
+                            camera at Moritz's screen. When the voucher code appears on his phone,
+                            Max taps <emphasis role="bold">Add member</emphasis>.</para>
+                    </listitem>
+                    <listitem>
+                        <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>
+                        <para><emphasis role="bold">Copy code</emphasis> options</para><?oxy_custom_end?>
+                        <para>Tapping <emphasis role="bold">Copy code</emphasis> on the voucher screen displays
+                            icons for the following options. <mediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/copy-code-options.png" width="3in" scalefit="1"/>
+                                </imageobject>
+                            </mediaobject></para>
+                        <itemizedlist>
+                            <listitem>
+                                <para><emphasis role="bold">Clipboard</emphasis></para>
+                                <para>Tap the clipboard icon <inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/clipboard-icon.png" width="30px" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject> to copy the voucher code and make it
+                                    available to other applications.</para>
+                            </listitem>
+                            <listitem>
+                                <para><emphasis role="bold">Share</emphasis></para>
+                                <para>Tap the share icon <inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/share-icon.png" width="30px" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject> to use another communications app to
+                                    deliver the voucher code to, for example, Signal.<mediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/signal-share.png" width="3in" scalefit="1"/>
+                                        </imageobject>
+                                    </mediaobject></para>
+                            </listitem>
+                            <listitem>
+                                <para><emphasis role="bold">Google Quick Share</emphasis></para>
+                                <para>Tap the Google Quick Share icon <inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/google-quick-icon.png" width="30px" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject> to transfer the voucher code to a nearby Android device.</para>
+                                <para>For more information, see <link
+                                        xlink:href="https://support.google.com/files/answer/15685428?hl=en"
+                                        >Share your files with Quick Share on Files by
+                                    Google</link>.</para>
+                            </listitem>
+                        </itemizedlist>
+                    </listitem>
+                    <listitem>
+                        <para><emphasis role="bold">Sound</emphasis></para>
+                        <para>On the voucher screen, you can tap <emphasis role="bold">Send by
+                                sound</emphasis> to emit an audio squawk that contains the voucher
+                            code. For this to work, the receiving device must be nearby,
+                            &chat_client; must have microphone permission to use the microphone, and
+                            listening must be activated. </para>
+                        <para>To transfer the voucher by sound, tap the add-contact icon <inlinemediaobject>
+                                <imageobject>
+                                    <imagedata fileref="pix/add-contact.png" width="30px" scalefit="1"/>
+                                </imageobject>
+                            </inlinemediaobject> on the receiving device, tap
+                                <emphasis role="bold">Listen</emphasis>, then tap <emphasis role="bold">Send by
+                                sound</emphasis> on the sending device. The sender and receiver are
+                            shown in action in the following screen shots. At the end of the
+                            transmission, the receiver, Max in this case, taps <emphasis role="bold">Add
+                                member</emphasis>.</para>
+                        <para>
+                            <informaltable frame="none" colsep="1">
+                                <tgroup cols="2">
+                                    <colspec colnum="1" colname="c1"/>
+                                    <colspec colnum="2" colname="c2"/>
+                                    <thead>
+                                        <row>
+                                            <entry>Moritz (sending)</entry>
+                                            <entry>Max (listening)</entry>
+                                        </row>
+                                  
+                                    </thead>
+                                    <tbody>
+                                        <row>
+                                            <entry/>
+                                            <entry><inlinemediaobject>
+                                                  <imageobject>
+                                                  <imagedata fileref="pix/listening-1.png"
+                                                  width="2.5in" scalefit="1"/>
+                                                  </imageobject>
+                                                </inlinemediaobject></entry>
+                                        </row>
+                                        <row>
+                                            <entry><inlinemediaobject>
+                                                  <imageobject>
+                                                  <imagedata fileref="pix/sound-send.png" width="2.5in" scalefit="1"
+                                                  />
+                                                  </imageobject>
+                                                </inlinemediaobject></entry>
+                                            <entry/>
+                                        </row>
+                                        <row>
+                                            <entry/>
+                                            <entry><inlinemediaobject>
+                                                  <imageobject>
+                                                  <imagedata fileref="pix/listening-2.png"
+                                                  width="2.5in" scalefit="1"/>
+                                                  </imageobject>
+                                                </inlinemediaobject></entry>
+                                        </row>
+                                    </tbody>
+                                </tgroup>
+                            </informaltable>
+                           
+                        </para>
+
+                    </listitem>
+                </itemizedlist></para>
+        </section>
+    </section>
+    <section>
+        <title>Max and Moritz communicate over &chat_client;</title>
+        <para>Once Max and Moritz are set up as contacts, they can communicate in the ways that chat
+            applications typically allow. &chat_client; supports:</para>
+        <itemizedlist>
+            <listitem>
+                <para>text chat, both 1:1 and groups</para>
+            </listitem>
+            <listitem>
+                <para>audio chat using short recorded files</para>
+            </listitem>
+            <listitem>
+                <para>file transfers</para>
+            </listitem>
+            <listitem>
+                <para>polls</para>
+            </listitem>
+        </itemizedlist>
+        <para>&chat_client; does not support live audio or video chat because of limited mixnet
+            bandwidth.</para>
+        <para>The following sections give examples of using &chat_client; for various tasks.</para>
+        <section>
+            <title>Text chat</title>
+            <para>In this section, Max and Moritz demonstrate how to use text chat on
+                &chat_client;.</para>
+            <para>
+                <informaltable frame="none" colsep="1">
+                    <tgroup cols="2">
+                        <colspec colnum="1" colname="c1"/>
+                        <colspec colnum="2" colname="c2"/>
+                        <thead>
+                            <row>
+                                <entry>Max</entry>
+                                <entry>Moritz</entry>
+                            </row>
+                        </thead>
+                        <tbody>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat1A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat1B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2"><para>1. Max and Moritz have corresponding groups West Group and East Group. Tapping a group name
+                                        opens the conversation view.</para></entry>
+                            </row>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat2A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat2B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2">
+                                    <para>2. There are no conversations yet in either group, but we
+                                        can check the membership of them by tapping the list-members
+                                        icon <inlinemediaobject>
+                                            <imageobject>
+                                                <imagedata fileref="pix/list-members.png" width="30px" scalefit="1"/>
+                                            </imageobject>
+                                        </inlinemediaobject>.</para>
+                                </entry>
+                            </row>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat3A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat3B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2"><para>3. As expected, the groups are equivalent to each other, containing the same members. When
+                                        additional members are added on either side, they will
+                                        become visible to all of the existing group members from
+                                        both sides.</para></entry>
+                            </row>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat4A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat4B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                </inlinemediaobject></entry>                                
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2"><para>4. Max sends his first message to Moritz. Moritz receives it. Max sees a single check mark by
+                                        his message, meaning that it has been delivered to Moritz's
+                                        box inside the mixnet (though Moritz may not see it
+                                        immediately).</para></entry>
+                            </row>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat5A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat5B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                </inlinemediaobject></entry>                                
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2"><para>5. Moritz sends a reply to Max, and Max receives it. Max also sees two checks now on his
+                                        initial message, indicating that Moritz received the message
+                                        in &chat_client; and replied to it. One anonymity principle
+                                        followed by &chat_client; and &program_name; is to avoid
+                                            <emphasis>forced interactions</emphasis>, which is what
+                                        an automatic "message received" acknowledgement would be.
+                                        Instead, the acknowledgement is delayed until Moritz's first
+                                        reply and then rides along with it.</para></entry>
+                            </row>
+                            <row>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat7A.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                                <entry><inlinemediaobject>
+                                        <imageobject>
+                                            <imagedata fileref="pix/chat7B.png" width="2.5in" scalefit="1"/>
+                                        </imageobject>
+                                    </inlinemediaobject></entry>
+                            </row>
+                            <row>
+                                <entry namest="c1" nameend="c2"><para>6. The conversation continues, with double-checks now appearing on both sides.</para></entry>
+                            </row>   
+                            
+                        </tbody>
+                    </tgroup>
+                </informaltable>
+            </para>
+        </section>
+        <section>
+            <title>Audio chat</title>
+            <para>With audio chat, contacts can send short messages back and forth. Audio chat mode
+                is toggled on and off by tapping the sound icon <inlinemediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/toggle-sound.png" width="50px" scalefit="1"/>
+                    </imageobject>
+                </inlinemediaobject>. When Max activates audio inside West Group, he sees the input
+                screen below on the left. On the right, he is long-pressing the microphone button
+                and talking. As soon as he releases the button, &chat_client; sends an audio
+                recording to Moritz.</para>
+            
+            <informaltable frame="none" colsep="1">
+                <tgroup cols="2">
+                    <colspec colnum="1" colname="c1"/>
+                    <colspec colnum="2" colname="c2"/>
+                    <tbody>
+                        <row>
+                            <entry><inlinemediaobject>
+                                    <imageobject>
+                                        <imagedata fileref="pix/audio-left.png" width="2.5in" scalefit="1"/>
+                                    </imageobject>
+                                </inlinemediaobject></entry>
+                            <entry><inlinemediaobject>
+                                    <imageobject>
+                                        <imagedata fileref="pix/audio-right.png" width="2.5in" scalefit="1"/>
+                                    </imageobject>
+                                </inlinemediaobject></entry>
+                        </row>
+                        <row>
+                            <entry namest="c1" nameend="c2">
+                                <para>The screen shot on the left shows the audio chat input screen.
+                                    The screen shot on the right shows Max recording a message by
+                                    long-pressing the microphone button.</para>
+                            </entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </informaltable>
+            
+            <para>Once the audio file is delivered, it appears in Moritz's East Group alongside the
+                group's text messages. In the screen shot below, Moritz is playing one audio message
+                from Max, and another can be seen above it.<mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/receiving-audio.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject></para> 
+            
+            <para>Audio chat can also be activated by long-pressing the microphone icon next to the
+                text input box.</para>
+        </section>
+        <section>
+            <title>File transfers</title>
+            <para>&chat_client; supports file transfers in the manner familiar to mobile and desktop
+                users. The following screen shots show both ends of the operation.</para>
+            <informaltable frame="none" colsep="1">
+                <tgroup cols="2">
+                    <colspec colnum="1" colname="c1"/>
+                    <colspec colnum="2" colname="c2"/>
+                    <tbody>
+                        <row>
+                            <entry><emphasis role="bold">Moritz</emphasis></entry>
+                            <entry><emphasis role="bold">Max</emphasis></entry>
+                        </row>
+                        <row>
+                            <entry><inlinemediaobject>
+                                    <imageobject>
+                                        <imagedata fileref="pix/send-file.png" width="2.5in" scalefit="1"/>
+                                    </imageobject>
+                                </inlinemediaobject></entry>
+                            <entry><inlinemediaobject>
+                                    <imageobject>
+                                        <imagedata fileref="pix/receive-file.png" width="2.5in" scalefit="1"/>
+                                    </imageobject>
+                                </inlinemediaobject></entry>
+                        </row>
+                        <row>
+                            <entry namest="c1" nameend="c2">
+                                <para>On the left, Moritz tapped the paperclip icon, navigated to
+                                    the file <filename>policy.odt</filename> on his device, and
+                                    selected it. This caused &chat_client; to send it to Max at
+                                    15:11 by the timestamp. On the right, 14 minutes later, it
+                                    showed up on Max's screen, where he can download it. There is
+                                    lesson here about the slowness of mixnets, but sending files
+                                    does work.</para>
+                            </entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </informaltable>
+        </section>
+        <section>
+            <title>Polls</title>
+            <para>The poll feature in &chat_client; can be used to survey opinions within the group,
+                agree on meeting times, and so on. Create a new poll from within a group by tapping
+                the options icon in the toolbar and then tapping <emphasis role="bold">New
+                    poll</emphasis>.<mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/options-menu.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject></para>
+            <para>In the example below, Max has entered the information for a poll, and is ready to
+                tap <emphasis role="bold">Send poll</emphasis>.<mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/new-poll.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject></para>
+            <para>Moritz receives the poll and votes.<mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/poll-vote.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject></para>
+            <para>Max sees the vote and votes himself. He then closes the poll, which Moritz will
+                also see.<mediaobject>
+                    <imageobject>
+                        <imagedata fileref="pix/close-poll.png" width="3in" scalefit="1"/>
+                    </imageobject>
+                </mediaobject></para>
+        </section>
+    </section>
+    <section>
+        <title>Other features</title>
+        <para>&chat_client; supports various other features that are accessible through the toolbar,
+            option menu, or gear menu.</para>
+        <itemizedlist>
+            <listitem>
+                <para>Tapping the toolbar's group-ping icon <inlinemediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/ping.png" width="30px" scalefit="1"/>
+                        </imageobject>
+                    </inlinemediaobject> sends an audio bleep and a visual alert to all group
+                    members.</para>
+            </listitem>
+            <listitem>
+                <para>Tapping the toolbar's + icon gives access to the <emphasis role="bold">Emergency
+                        wipe</emphasis> feature, shown in the following screen shot.<mediaobject>
+                        <imageobject>
+                            <imagedata fileref="pix/wipe.png" width="3in" scalefit="1"/>
+                        </imageobject>
+                    </mediaobject></para>
+                <warning><para>Using a wipe feature such as this may be a crime under some circumstances in some
+                        jurisdictions.</para></warning>
+            </listitem>
+            <listitem>
+                <para>Under the gear icon, the <emphasis role="bold">Themes</emphasis> menu offers
+                        <emphasis role="bold">System</emphasis>, <emphasis role="bold">Light</emphasis>, and
+                        <emphasis role="bold">Dark</emphasis> options.</para>
+            </listitem>
+            <listitem>
+                <para>Under the gear icon, the <emphasis role="bold">Screen security</emphasis> feature disables
+                    screen shots of anything in &chat_client;.</para>
+            </listitem>
+        </itemizedlist>
+    </section>
+</article>
