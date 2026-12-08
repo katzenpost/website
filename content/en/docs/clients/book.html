@@ -1,0 +1,1578 @@
+---
+title: 
+linkTitle: 
+description: 
+author:  
+url: 
+date: "2026-12-05T14:31:34.467764999-08:00"
+draft: 
+slug: 
+layout: 
+type: 
+weight: 
+version: 
+---
+<!DOCTYPE HTML>
+<html xmlns:ng="http://docbook.org/docbook-ng">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+      <title>Hushphone chat user guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.2">
+   </head>
+   <body>
+      <div class="book">
+         <div class="titlepage">
+            <div>
+               <div>
+                  <h1 class="title"><a name="client_guide"></a>Hushphone chat user guide</h1>
+               </div>
+            </div>
+            <hr>
+         </div>
+         <div class="toc">
+            <p><b>Table of Contents</b></p>
+            <dl class="toc">
+               <dt><span class="article"><a href="#introduction">Introduction to Hushphone</a></span></dt>
+               <dt><span class="article"><a href="#installing">Installing Hushphone and dependencies</a></span></dt>
+               <dd>
+                  <dl>
+                     <dt><span class="section"><a href="#d58e118">Prerequisites</a></span></dt>
+                     <dt><span class="section"><a href="#d58e142">Getting ready: The Katzenpost client daemon</a></span></dt>
+                     <dt><span class="section"><a href="#d58e238">Installing Hushphone, a text and audio client</a></span></dt>
+                     <dt><span class="section"><a href="#d58e317">Using Hushphone</a></span></dt>
+                  </dl>
+               </dd>
+               <dt><span class="article"><a href="#usage">Using Hushphone on Android and Linux</a></span></dt>
+               <dd>
+                  <dl>
+                     <dt><span class="section"><a href="#d58e361">Max and Moritz set up a conversation</a></span></dt>
+                     <dd>
+                        <dl>
+                           <dt><span class="section"><a href="#d58e376">Max creates a group</a></span></dt>
+                           <dt><span class="section"><a href="#d58e428">Moritz prepares to join Max's group</a></span></dt>
+                           <dt><span class="section"><a href="#d58e481"> Moritz passes his voucher to Max, and Max inducts Moritz</a></span></dt>
+                           <dt><span class="section"><a href="#d58e570">Other ways to pass a voucher</a></span></dt>
+                        </dl>
+                     </dd>
+                     <dt><span class="section"><a href="#d58e697">Max and Moritz communicate over Hushphone</a></span></dt>
+                     <dd>
+                        <dl>
+                           <dt><span class="section"><a href="#d58e711">Text chat</a></span></dt>
+                           <dt><span class="section"><a href="#d58e805">Audio chat</a></span></dt>
+                           <dt><span class="section"><a href="#d58e836">File transfers</a></span></dt>
+                           <dt><span class="section"><a href="#d58e866">Polls</a></span></dt>
+                        </dl>
+                     </dd>
+                     <dt><span class="section"><a href="#d58e894">Other features</a></span></dt>
+                  </dl>
+               </dd>
+               <dt><span class="article"><a href="#other-clients">Other Katzenpost chat clients</a></span></dt>
+               <dt><span class="article"><a href="#faq">Frequently asked questions</a></span></dt>
+               <dd>
+                  <dl>
+                     <dt><span class="section"><a href="#faq_anonymity">Who needs anonymity protection?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_metadata">I use an end-to-end encrypted chat service. Is that
+                              good enough?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_nothingtohide">I am just an ordinary person with nothing to
+                              hide. Why should I worry about being anonymous?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_conversations_and_contacts">How do Hushphone contacts and
+                              groups work? </a></span></dt>
+                     <dt><span class="section"><a href="#faq_oob">What is this out-of-band (OOB) secret-sharing
+                              stuff?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_audio_video">Will Katzenpost clients ever support video
+                              chat?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_legal">Is this legal?</a></span></dt>
+                     <dt><span class="section"><a href="#faq_whois">Who made Katzenpost and its client
+                              applications?</a></span></dt>
+                  </dl>
+               </dd>
+            </dl>
+         </div>
+         <div class="article">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a name="introduction"></a>Introduction to Hushphone</h1>
+                  </div>
+               </div>
+               <hr>
+            </div>
+            <p>This guide describes how to install and use Hushphone, a group chat client for text
+               and audio. Although Hushphone looks much like any chat client, it communicates over
+               the
+               Katzenpost mix network, using cutting-edge encryption at all levels, but with the
+               special goal of protecting your anonymity. While encryption protects the
+               <span class="emphasis"><em>content</em></span> of messages, anonymity protects
+               <span class="emphasis"><em>people</em></span>. </p>
+            <p>Hushphone can be installed on both Android mobile devices and the Linux
+               desktop.</p>
+            <p><span class="bold"><strong>What's different about Hushphone </strong></span></p>
+            <p>New users of Hushphone will notice that the experience is different from chatting
+               on
+               WhatsApp, Signal, or other common applications. The reasons for this have to do with
+               how the
+               Katzenpost mixnet works.</p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p><span class="bold"><strong>Hushphone is slower.</strong></span></p>
+                     <p>Messages sent over Katzenpost are not delivered immediately. One way that a
+                        mixnet protects your identity is to add random delay to the data it handles, which
+                        stops eavesdroppers from observing who-sent-what-message-to-whom simply by watching
+                        the clock. </p>
+                  </li>
+                  <li class="listitem">
+                     <p><span class="bold"><strong>Setting up a contact on Hushphone requires an
+                              out-of-band step.</strong></span></p>
+                     <p>Conventional digital messaging exposes sensitive information about the people
+                        communicating (for example, your phone number that is stored on a WhatsApp server).
+                        To avoid this, Hushphone uses an out-of-band (OOB) <span class="emphasis"><em>voucher</em></span>
+                        system. OOB refers to passing information outside your primary conversation channel.
+                        Contacts must either meet in the physical world to share a voucher, or send it over
+                        a different but reasonably secure channel,  such as text or a sound file over
+                        Signal. This avoids leaving digital traces of your real-world identity inside the
+                        Katzenpost network. Because the network knows nothing about you, neither will
+                        hackers who break into it.</p>
+                  </li>
+                  <li class="listitem">
+                     <p><span class="bold"><strong>The name you give a group  in Hushphone has nothing to
+                              do with what your contact calls the group.</strong></span></p>
+                     <p>That's because they aren't the same group. The user who creates a group owns it,
+                        writes messages to it, and may grant permissions for other users to read it. A
+                        message between contacts never actually crosses the network, and the network never
+                        sends a message to a recipient. (In fact, the network doesn't know the recipient,
+                        or
+                        the sender.) Instead, users actively check the groups where they have permissions,
+                        and where a contact may have left a message for them. </p>
+                     <p>In other words, Katzenpost operates as a <a class="link" href="https://en.wikipedia.org/wiki/Dead_drop" target="_top"><span class="emphasis"><em>dead
+                                 drop</em></span></a>. </p>
+                     <p>Phone numbers and email addresses are stable, real-world identifiers. Governments
+                        (among others) can track the physical connections, billing records, and electronic
+                        signals that connect one ID to another. But a dead drop is a place, not an ID. The
+                        dead drop holds no information about its users. No chain of clues leads from one
+                        dead-drop user to another. </p>
+                     <p>Max and Moritz, two Hushphone users we'll be seeing in this guide, illustrate
+                        below how the dead-drop idea applies to the Katzenpost mixnet. Max and Moritz
+                        each own a message "box" inside the mixnet. Max can write messages to his box, and
+                        read messages that are in it. Moritz can do the same with his box. But Max is also
+                        allowed to read Moritz's box, and Moritz can read Max's. The boxes receive and
+                        respond to read/write requests, but take no action on their own. Requests come into
+                        the network, but never go out from it, and therefore never cross the network from
+                        Max to Moritz or from Moritz to Max.</p>
+                     <p><span class="inlinemediaobject"><img src="pix/drop-box.png" width="450"></span></p>
+                  </li>
+               </ul>
+            </div>
+            <p>To learn more about our reasons for protecting anonymity in such a rigorous manner,
+               see
+               <a class="link" href="http://192.168.193.10:1313/docs/clients/faq/" target="_top">Frequently asked questions</a>. For
+               technical information about Katzenpost and mixnets in general, see <a class="link" href="https://web.archive.org/web/20240813022824/https://github.com/katzenpost/docs/blob/master/mixnet_academy/syllabus.rst#mix-network-fundamentals" target="_top">Learn Mix Networks for Great Good</a> and the <a class="link" href="http://192.168.193.10:1313/docs/" target="_top">Katzenpost Documentation</a>. </p>
+            <p><span class="bold"><strong>Next: </strong></span><a class="link" href="http://192.168.193.10:1313/docs/clients/installing" target="_top"><span class="bold"><strong>Installing Hushphone and its
+                        dependencies</strong></span></a></p>
+         </div>
+         <div class="article">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a name="installing"></a>Installing Hushphone and dependencies</h1>
+                  </div>
+               </div>
+               <hr>
+            </div>
+            <div class="toc">
+               <p><b>Table of Contents</b></p>
+               <dl class="toc">
+                  <dt><span class="section"><a href="#d58e118">Prerequisites</a></span></dt>
+                  <dt><span class="section"><a href="#d58e142">Getting ready: The Katzenpost client daemon</a></span></dt>
+                  <dt><span class="section"><a href="#d58e238">Installing Hushphone, a text and audio client</a></span></dt>
+                  <dt><span class="section"><a href="#d58e317">Using Hushphone</a></span></dt>
+               </dl>
+            </div>
+            <p></p>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e118"></a>Prerequisites</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>For mobile clients, the software described in this guide requires a device running
+                  Android or an Android derivative on arm64 hardware. We have tested the clients and
+                  dependencies on the following operating systems.
+                  <div class="itemizedlist">
+                     <ul class="itemizedlist" style="list-style-type: disc; ">
+                        <li class="listitem">
+                           <p><a class="link" href="https://android.googlesource.com/platform/build/+/refs/heads/android17-release" target="_top">Android 17</a></p>
+                        </li>
+                        <li class="listitem">
+                           <p><a class="link" href="https://grapheneos.org/releases#2026111800" target="_top">GrapheneOS 2026111800</a></p>
+                        </li>
+                     </ul>
+                  </div>
+               </p>
+               <p>For desktop clients, the software requires a computer that supports the Linux
+                  operating system on amd64 hardware.We have tested the clients and dependencies on
+                  the
+                  following Linux operating systems.
+                  <div class="itemizedlist">
+                     <ul class="itemizedlist" style="list-style-type: disc; ">
+                        <li class="listitem">
+                           <p><a class="link" href="https://www.debian.org/" target="_top">Debian GNU/Linux 13.8</a></p>
+                        </li>
+                        <li class="listitem">
+                           <p><a class="link" href="https://ubuntu.com/" target="_top">Ubuntu 26.04</a></p>
+                        </li>
+                     </ul>
+                  </div>
+               </p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e142"></a>Getting ready: The Katzenpost client daemon</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>All Katzenpost chat clients require a local daemon to be running,
+                  <code class="filename">kpclientd</code>. The daemon acts as a bridge between clients and the
+                  mixnet, handling network connections, performing encryption and decryption, and
+                  generating dummy network traffic to hide user activity from eavesdroppers. Any number
+                  of
+                  clients can simultaneously connect to the daemon. </p>
+               <p>The client daemon currently runs against the demonstration
+                  <span class="emphasis"><em>namenlos</em></span>, a distributed, real-world implementation of
+                  Katzenpost mixnet. The packaged <code class="filename">kpclientd</code> binary embeds gateway
+                  IP addresses needed to access the mixnet, allowing client users to connect
+                  automatically.</p>
+               <p>Before installing your chat client, first download, install, and start the daemon
+                  appropriate for your platform.</p>
+               <p><span class="bold"><strong>To install on Android</strong></span></p>
+               <p>Complete the following procedure to get <code class="filename">kpclientd</code> running on your
+                  Android device.
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>Download the latest <code class="filename">kpclientd</code>
+                              APK file. On the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost website homepage</a>, choose <span class="guilabel">Download a
+                                 client</span>, find the <span class="guilabel">Android</span> section, find
+                              the <span class="guilabel">kpclientd-android </span>section, and then choose
+                              <span class="guilabel">Phone APK</span>.</p>
+                        </li>
+                        <li class="step">
+                           <p>Locate the downloaded file in <code class="filename">Downloads</code> and tap on it
+                              to install, granting Android system permissions as needed.</p>
+                        </li>
+                        <li class="step">
+                           <p>After installation, start the KP Daemon app, granting Android system
+                              permissions as needed.</p>
+                        </li>
+                        <li class="step">
+                           <p>The app initially displays <span class="guilabel">Daemon is stopped</span>. Tap on
+                              the white triangle to start the daemon.</p>
+                        </li>
+                     </ol>
+                  </div>
+               </p>
+               <p>The daemon should now be ready to receive connections. You can tap the expansion
+                  widget at the bottom of the screen to observe live logs of the daemon's activity.</p>
+               <p><span class="bold"><strong>To install on the Linux desktop</strong></span></p>
+               <p>Complete the following procedure to get <code class="filename">kpclientd</code> running on your
+                  Linux desktop or laptop computer (either Ubuntu or Debian.)
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>Download the latest <code class="filename">kpclientd</code> DEB file. On
+                              the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost website homepage</a>,
+                              choose <span class="guilabel">Download a client</span>, find the <span class="guilabel">Linux
+                                 desktop</span> section, find the <span class="guilabel">kpclientd</span>
+                              section, and then choose <span class="guilabel">.deb</span>.</p>
+                        </li>
+                        <li class="step">
+                           <p>With root permissions, install the downloaded daemon
+                              file.
+                              <pre class="programlisting"><code class="prompt">#</code><span class="command"><strong>dpkg -i kpclientd_0.0.xxx_amd64.deb</strong></span></pre>
+                           </p>
+                        </li>
+                        <li class="step">
+                           <p>After installation, enable and start the
+                              daemon.
+                              <pre class="programlisting"><code class="prompt">#</code><span class="command"><strong>systemctl enable kpclientd</strong></span><code class="prompt">#</code><span class="command"><strong>systemctl start kpclientd</strong></span></pre>
+                           </p>
+                        </li>
+                     </ol>
+                  </div>
+               </p>
+               <p>You can observe the activity of the daemon as shown in the following example, which
+                  displays a few lines of start-up
+                  logging.
+                  <pre class="programlisting"><code class="prompt">#</code><span class="command"><strong>journalctl -f -u kpclientd</strong></span>
+Nov 22 16:26:30 xxxx systemd[1]: Started kpclientd.service - Katzenpost thin client daemon.
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 NOTI katzenpost/client: Katzenpost client daemon version: 0.0.111
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 NOTI katzenpost/client: Katzenpost is still pre-alpha.  DO NOT DEPEND ON IT FOR STRONG SECURITY OR ANONYMITY.
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 INFO katzenpost/client: Pyroscope is disabled
+Nov 22 16:26:30 xxxx kpclientd[2227868]: 16:26:30.690 INFO client/listener: Listening on: @katzenpost
+Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connected to gateway.</pre>
+               </p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e238"></a>Installing Hushphone, a text and audio client</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Hushphone is Katzenpost's flagship chat client. It has the following features.
+                  <div class="itemizedlist">
+                     <ul class="itemizedlist" style="list-style-type: disc; ">
+                        <li class="listitem">
+                           <p>Text chat</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Audio chat</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Unlimited groups</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Group member polls</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Group member ping</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Desktop support on Linux</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Mobile support on Android </p>
+                        </li>
+                        <li class="listitem">
+                           <p>Reticulum mesh support on mobile</p>
+                        </li>
+                     </ul>
+                  </div>
+               </p>
+               <p><span class="bold"><strong>To install on Android</strong></span></p>
+               <p>Complete the following procedure to install Hushphone on your Android device.
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>Download the latest <code class="filename">hushphone</code> APK
+                              file. On the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost
+                                 website homepage</a>, choose <span class="guilabel">Download a client</span>,
+                              find the <span class="guilabel">Android</span> section, find the <span class="bold"><strong>hushphone</strong></span> section, and then choose
+                              <span class="guilabel">Phone APK</span>.</p>
+                        </li>
+                        <li class="step">
+                           <p>Locate the downloaded file in <code class="filename">Downloads</code> and tap on it
+                              to install, granting Android system permissions as needed.</p>
+                        </li>
+                     </ol>
+                  </div>
+               </p>
+               <p><span class="bold"><strong>To install on the Linux Desktop</strong></span></p>
+               <p>Complete the following procedure to install Hushphone on your Linux system.</p>
+               <p>
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>Download the latest <code class="filename">hushphone</code> DEB
+                              file for your Linux distribution. On the <a class="link" href="http://192.168.193.10:1313/" target="_top">Katzenpost website
+                                 homepage</a>, choose <span class="guilabel">Download a client</span>, find the
+                              <span class="guilabel">Linux desktop</span> section, find the
+                              <span class="guilabel">hushphone</span> section, and then
+                              choose the appropriate <span class="guilabel">.deb</span>. button for your
+                              system.</p>
+                        </li>
+                        <li class="step">
+                           <p>With root permissions, install the downloaded client file as in the
+                              following example for
+                              Debian.
+                              <pre class="programlisting"><code class="prompt">#</code><span class="command"><strong>dpkg -i hushphone-v0.xxx.xxx-debian-13-amd64.deb</strong></span></pre>
+                           </p>
+                        </li>
+                     </ol>
+                  </div>
+               </p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e317"></a>Using Hushphone</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>For illustrated instructions on using Hushphone for chat and other activities,
+                  proceed to the usage guide.</p>
+               <p><a class="link" href="http://192.168.193.10:1313/docs/clients/usage/" target="_top"><span class="bold"><strong>Using Hushphone
+                           on Android and Linux</strong></span><span class="inlinemediaobject"><img src="pix/android-head_flat.png" width="60"></span><span class="inlinemediaobject"><img src="pix/Tux.png" width="60"></span></a></p>
+            </div>
+         </div>
+         <div class="article">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a name="usage"></a>Using Hushphone on Android and Linux</h1>
+                  </div>
+               </div>
+               <hr>
+            </div>
+            <div class="toc">
+               <p><b>Table of Contents</b></p>
+               <dl class="toc">
+                  <dt><span class="section"><a href="#d58e361">Max and Moritz set up a conversation</a></span></dt>
+                  <dd>
+                     <dl>
+                        <dt><span class="section"><a href="#d58e376">Max creates a group</a></span></dt>
+                        <dt><span class="section"><a href="#d58e428">Moritz prepares to join Max's group</a></span></dt>
+                        <dt><span class="section"><a href="#d58e481"> Moritz passes his voucher to Max, and Max inducts Moritz</a></span></dt>
+                        <dt><span class="section"><a href="#d58e570">Other ways to pass a voucher</a></span></dt>
+                     </dl>
+                  </dd>
+                  <dt><span class="section"><a href="#d58e697">Max and Moritz communicate over Hushphone</a></span></dt>
+                  <dd>
+                     <dl>
+                        <dt><span class="section"><a href="#d58e711">Text chat</a></span></dt>
+                        <dt><span class="section"><a href="#d58e805">Audio chat</a></span></dt>
+                        <dt><span class="section"><a href="#d58e836">File transfers</a></span></dt>
+                        <dt><span class="section"><a href="#d58e866">Polls</a></span></dt>
+                     </dl>
+                  </dd>
+                  <dt><span class="section"><a href="#d58e894">Other features</a></span></dt>
+               </dl>
+            </div>
+            <p>This section describes how to use Hushphone for chat, files transfers, and other
+               tasks.</p>
+            <p>
+               <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+                  <table border="0" summary="Note">
+                     <tr>
+                        <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
+                        <th align="left">Note</th>
+                     </tr>
+                     <tr>
+                        <td align="left" valign="top">
+                           <p>The procedures and screenshots that follow the Android version of Hushphone.
+                              The mobile and desktop versions are identical apart from differences in navigation
+                              style. For example, the desktop version displays the group and message panes side
+                              by
+                              side, although this is also true for Android devices when viewed horizontally.
+                              Unless your Linux system has a touchscreen, desktop users should understand tapping
+                              instructions as mouse clicks.</p>
+                        </td>
+                     </tr>
+                  </table>
+               </div>
+            </p>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e361"></a>Max and Moritz set up a conversation</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>We will first follow Hushphone users Max <span class="inlinemediaobject"><img src="pix/max-mug.png" width="50"></span> and Moritz <span class="inlinemediaobject"><img src="pix/moritz-mug.png" width="50"></span> as they set up a chat group and add each other as contacts. Of
+                  particular interest is the voucher-based process that Katzenpost uses to do this.
+                  These procedures assume that you have completed the instructions in <a class="link" href="http://192.168.193.10:1313/docs/clients/installing.html" target="_top">Installing Hushphone and
+                     dependencies</a>.</p>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e376"></a>Max creates a group</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>Max opens the Hushphone app. Hushphone prompts him to enter a name
+                              that his contacts will see. This name is arbitrary and specific to one
+                              group, but it cannot be changed later. Max enters a name and taps <span class="bold"><strong>Continue</strong></span>.</p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-135417.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Max proceeds to the group options by tapping <span class="bold"><strong>Create or join a
+                                    group</strong></span>.</p>
+                           <div class="informalfigure">
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261124-135427.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Max chooses the <span class="bold"><strong>Start a new group</strong></span> workflow by tapping
+                              that option. </p>
+                           <div class="informalfigure">
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261124-135436.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Max names his group West Group. This is the name that Max will see, not
+                              what anybody else will see. Max can change the group name at any time. After
+                              entering the name, he taps <span class="bold"><strong>Create</strong></span>.</p>
+                           <div class="informalfigure">
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261124-135534.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Max is done creating the West Group. Its name is displayed at the top of
+                              the screen, where we see that there are no other members yet. A potential
+                              new member needs to create a <span class="emphasis"><em>voucher</em></span> and submit it to
+                              Max out-of-band, as shown in the next procedure involving Moritz. When
+                              Moritz finishes that process, Max will be able to induct him into West
+                              Group.</p>
+                           <div class="informalfigure">
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261124-135547.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </div>
+                        </li>
+                     </ol>
+                  </div>
+                  <p></p>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e428"></a>Moritz prepares to join Max's group</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="procedure">
+                     <ol class="procedure" type="1">
+                        <li class="step">
+                           <p>While Max was creating West Group, Moritz installed Hushphone and
+                              opened it. As in Max's case, Hushphone first prompts Moritz to provide a
+                              permanent though arbitrary name. The name will apply inside the group that
+                              Moritz will be creating in a later step. Moritz taps <span class="bold"><strong>Continue</strong></span>.</p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-132758.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Next, Moritz begins group configuration by tapping <span class="bold"><strong>Create or
+                                    join a group</strong></span>.</p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-132826.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Unlike Max, who chose the <span class="bold"><strong>Start a new group</strong></span> workflow,
+                              Moritz chooses the <span class="bold"><strong>Join someone's group</strong></span> workflow by
+                              tapping that option.</p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-132852.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>Even though Moritz plans on joining West Group, he must create his own
+                              local group. All groups are really local, and owned by their creator, but
+                              with a voucher, Moritz can obtain permission to see what's happening in West
+                              Group, with his local group being a window into that. </p>
+                           <p>Moritz names his group East Group and taps <span class="bold"><strong>Get a
+                                    voucher</strong></span>.</p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-133749.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>The Katzenpost mixnet takes a while to set up Moritz's group and to
+                              issue a voucher that contains a cryptographic identifier for Moritz and a
+                              read permission for East Group. </p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-133757.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                        <li class="step">
+                           <p>When the new voucher is ready, Hushphone offers several ways to pass
+                              it to Max &#x2013; as a QR code, as a string of text, or encoded onto a sound. </p>
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/Screenshot_20261124-133857.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </li>
+                     </ol>
+                  </div>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e481"></a> Moritz passes his voucher to Max, and Max inducts Moritz</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>One way or another, Moritz must deliver his freshly minted voucher to Max. There
+                     are many approaches to that, all of them using an out-of-band method to transfer the
+                     information. The simplest and least technological solution is for Moritz to write
+                     down the voucher code and physically take it to Max. The code, highlighted in red,
+                     is already displayed on Moritz's device:</p>
+                  <p>
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/voucher-code.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>The following diagram depicts the process of a physical hand-off in five
+                     steps:</p>
+                  <div class="orderedlist">
+                     <ol class="orderedlist" type="1">
+                        <li class="listitem">
+                           <p>Moritz generates the voucher in Hushphone and writes the code on a
+                              piece of paper.</p>
+                        </li>
+                        <li class="listitem">
+                           <p>He takes a train across Berlin to Max.</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Max receives the voucher.</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Max enters the code in Hushphone. (More on this below.)</p>
+                        </li>
+                        <li class="listitem">
+                           <p>Anonymous chat begins!</p>
+                        </li>
+                     </ol>
+                  </div>
+                  <p>
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="450">
+                           <tr>
+                              <td><img src="pix/simple-voucher-handshake.png" width="450"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>Although <span class="emphasis"><em>we</em></span> know that Max and Moritz live in Berlin and are
+                     talking to each other, the world's spy agencies do not.</p>
+                  <p>Once Max got the voucher, he added Moritz to West Group as follows.
+                     <div class="procedure">
+                        <ol class="procedure" type="1">
+                           <li class="step">
+                              <p>Max opens Hushphone and taps the add-contact icon <span class="inlinemediaobject"><img src="pix/add-contact.png" width="30"></span>. 
+                                 <div class="mediaobject">
+                                    <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                       <tr>
+                                          <td><img src="pix/Screenshot_20261124-135547.png" width="270"></td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </p>
+                           </li>
+                           <li class="step">
+                              <p>Max enters the code under <span class="bold"><strong>Their voucher code</strong></span>.
+                                 Tapping <span class="bold"><strong>Add member</strong></span> sends the code to the mixnet for
+                                 processing.</p>
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261128-170708.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </li>
+                           <li class="step">
+                              <p>A status message confirms that a member has been added, and warns that
+                                 the user has reading rights on the group. To confirm that the new member
+                                 is Moritz, Max taps the list-members icon <span class="inlinemediaobject"><img src="pix/list-members.png" width="30"></span> for West Group.</p>
+                              <div class="informalfigure">
+                                 <div class="mediaobject">
+                                    <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                       <tr>
+                                          <td><img src="pix/Screenshot_20261128-170905.png" width="270"></td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </div>
+                           </li>
+                           <li class="step">
+                              <p>Members of West Group displays now displays both Moritz and
+                                 Max.</p>
+                              <p>
+                                 <div class="mediaobject">
+                                    <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                       <tr>
+                                          <td><img src="pix/Screenshot_20261128-171052.png" width="270"></td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </p>
+                           </li>
+                        </ol>
+                     </div> On Moritz's device, similar events have been unfolding.
+                     <div class="itemizedlist">
+                        <ul class="itemizedlist" style="list-style-type: disc; ">
+                           <li class="listitem">
+                              <p>A status message tells Moritz that Max has inducted him.</p>
+                              <p>
+                                 <div class="mediaobject">
+                                    <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                       <tr>
+                                          <td><img src="pix/Screenshot_20261128-170953.png" width="270"></td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </p>
+                           </li>
+                           <li class="listitem">
+                              <p>When Moritz taps the list-members icon <span class="inlinemediaobject"><img src="pix/list-members.png" width="30"></span> for East Group, and both he and Max are
+                                 present.</p>
+                              <div class="mediaobject">
+                                 <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                    <tr>
+                                       <td><img src="pix/Screenshot_20261128-171102.png" width="270"></td>
+                                    </tr>
+                                 </table>
+                              </div>
+                              <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+                                 <table border="0" summary="Note">
+                                    <tr>
+                                       <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
+                                       <th align="left">Note</th>
+                                    </tr>
+                                    <tr>
+                                       <td align="left" valign="top">
+                                          <p>The preceding screen shots make it clear that Max and Moritz are
+                                             looking at their own separate groups (West Group and East Group
+                                             respectively). Behind the scenes, Hushphone blends these groups
+                                             into a single display that both users see in common. Right now,
+                                             however, there is nothing to see, because neither has sent any
+                                             messages. </p>
+                                       </td>
+                                    </tr>
+                                 </table>
+                              </div>
+                           </li>
+                        </ul>
+                     </div>
+                  </p>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e570"></a>Other ways to pass a voucher</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>Besides paper and pencil, Hushphone offer several other ways to deliver vouchers.
+                     <div class="itemizedlist">
+                        <ul class="itemizedlist" style="list-style-type: disc; ">
+                           <li class="listitem">
+                              <p><span class="bold"><strong>QR code</strong></span></p>
+                              <p>If Max and Moritz are near each other, they can use the voucher QR
+                                 code. Moritz presents his device to Max with the voucher screen open. On
+                                 his own device, Max taps the add-contact icon <span class="inlinemediaobject"><img src="pix/add-contact.png" width="30"></span>,  taps <span class="bold"><strong>Scan QR</strong></span>, and aims his
+                                 camera at Moritz's screen. When the voucher code appears on his phone,
+                                 Max taps <span class="bold"><strong>Add member</strong></span>.</p>
+                           </li>
+                           <li class="listitem">
+                              <p><span class="bold"><strong>Copy code</strong></span> options</p>
+                              <p>Tapping <span class="bold"><strong>Copy code</strong></span> on the voucher screen displays
+                                 icons for the following options. 
+                                 <div class="mediaobject">
+                                    <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                       <tr>
+                                          <td><img src="pix/copy-code-options.png" width="270"></td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </p>
+                              <div class="itemizedlist">
+                                 <ul class="itemizedlist" style="list-style-type: circle; ">
+                                    <li class="listitem">
+                                       <p><span class="bold"><strong>Clipboard</strong></span></p>
+                                       <p>Tap the clipboard icon <span class="inlinemediaobject"><img src="pix/clipboard-icon.png" width="30"></span> to copy the voucher code and make it
+                                          available to other applications.</p>
+                                    </li>
+                                    <li class="listitem">
+                                       <p><span class="bold"><strong>Share</strong></span></p>
+                                       <p>Tap the share icon <span class="inlinemediaobject"><img src="pix/share-icon.png" width="30"></span> to use another communications app to
+                                          deliver the voucher code to, for example, Signal.
+                                          <div class="mediaobject">
+                                             <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                                <tr>
+                                                   <td><img src="pix/signal-share.png" width="270"></td>
+                                                </tr>
+                                             </table>
+                                          </div>
+                                       </p>
+                                    </li>
+                                    <li class="listitem">
+                                       <p><span class="bold"><strong>Google Quick Share</strong></span></p>
+                                       <p>Tap the Google Quick Share icon <span class="inlinemediaobject"><img src="pix/google-quick-icon.png" width="30"></span> to transfer the voucher code to a nearby Android device.</p>
+                                       <p>For more information, see <a class="link" href="https://support.google.com/files/answer/15685428?hl=en" target="_top">Share your files with Quick Share on Files by
+                                             Google</a>.</p>
+                                    </li>
+                                 </ul>
+                              </div>
+                           </li>
+                           <li class="listitem">
+                              <p><span class="bold"><strong>Sound</strong></span></p>
+                              <p>On the voucher screen, you can tap <span class="bold"><strong>Send by
+                                       sound</strong></span> to emit an audio squawk that contains the voucher
+                                 code. For this to work, the receiving device must be nearby,
+                                 Hushphone must have microphone permission to use the microphone, and
+                                 listening must be activated. </p>
+                              <p>To transfer the voucher by sound, tap the add-contact icon <span class="inlinemediaobject"><img src="pix/add-contact.png" width="30"></span> on the receiving device, tap
+                                 <span class="bold"><strong>Listen</strong></span>, then tap <span class="bold"><strong>Send by
+                                       sound</strong></span> on the sending device. The sender and receiver are
+                                 shown in action in the following screen shots. At the end of the
+                                 transmission, the receiver, Max in this case, taps <span class="bold"><strong>Add
+                                       member</strong></span>.</p>
+                              <p>
+                                 <div class="informaltable">
+                                    <table class="informaltable" border="0">
+                                       <colgroup>
+                                          <col class="c1">
+                                          <col class="c2">
+                                       </colgroup>
+                                       <thead>
+                                          <tr>
+                                             <th>Moritz (sending)</th>
+                                             <th>Max (listening)</th>
+                                          </tr>
+                                       </thead>
+                                       <tbody>
+                                          <tr>
+                                             <td>&nbsp;</td>
+                                             <td><span class="inlinemediaobject"><img src="pix/listening-1.png" width="225"></span></td>
+                                          </tr>
+                                          <tr>
+                                             <td><span class="inlinemediaobject"><img src="pix/sound-send.png" width="225"></span></td>
+                                             <td>&nbsp;</td>
+                                          </tr>
+                                          <tr>
+                                             <td>&nbsp;</td>
+                                             <td><span class="inlinemediaobject"><img src="pix/listening-2.png" width="225"></span></td>
+                                          </tr>
+                                       </tbody>
+                                    </table>
+                                 </div>
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                  </p>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e697"></a>Max and Moritz communicate over Hushphone</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Once Max and Moritz are set up as contacts, they can communicate in the ways that
+                  chat
+                  applications typically allow. Hushphone supports:</p>
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p>text chat, both 1:1 and groups</p>
+                     </li>
+                     <li class="listitem">
+                        <p>audio chat using short recorded files</p>
+                     </li>
+                     <li class="listitem">
+                        <p>file transfers</p>
+                     </li>
+                     <li class="listitem">
+                        <p>polls</p>
+                     </li>
+                  </ul>
+               </div>
+               <p>Hushphone does not support live audio or video chat because of limited mixnet
+                  bandwidth.</p>
+               <p>The following sections give examples of using Hushphone for various tasks.</p>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e711"></a>Text chat</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>In this section, Max and Moritz demonstrate how to use text chat on
+                     Hushphone.</p>
+                  <p>
+                     <div class="informaltable">
+                        <table class="informaltable" border="0">
+                           <colgroup>
+                              <col class="c1">
+                              <col class="c2">
+                           </colgroup>
+                           <thead>
+                              <tr>
+                                 <th>Max</th>
+                                 <th>Moritz</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat1A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat1B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>1. Max and Moritz have corresponding groups West Group and East Group. Tapping a group
+                                       name
+                                       opens the conversation view.</p>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat2A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat2B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>2. There are no conversations yet in either group, but we
+                                       can check the membership of them by tapping the list-members
+                                       icon <span class="inlinemediaobject"><img src="pix/list-members.png" width="30"></span>.</p>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat3A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat3B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>3. As expected, the groups are equivalent to each other, containing the same members.
+                                       When
+                                       additional members are added on either side, they will
+                                       become visible to all of the existing group members from
+                                       both sides.</p>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat4A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat4B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>4. Max sends his first message to Moritz. Moritz receives it. Max sees a single check
+                                       mark by
+                                       his message, meaning that it has been delivered to Moritz's
+                                       box inside the mixnet (though Moritz may not see it
+                                       immediately).</p>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat5A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat5B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>5. Moritz sends a reply to Max, and Max receives it. Max also sees two checks now
+                                       on his
+                                       initial message, indicating that Moritz received the message
+                                       in Hushphone and replied to it. One anonymity principle
+                                       followed by Hushphone and Katzenpost is to avoid
+                                       <span class="emphasis"><em>forced interactions</em></span>, which is what
+                                       an automatic "message received" acknowledgement would be.
+                                       Instead, the acknowledgement is delayed until Moritz's first
+                                       reply and then rides along with it.</p>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat7A.png" width="225"></span></td>
+                                 <td><span class="inlinemediaobject"><img src="pix/chat7B.png" width="225"></span></td>
+                              </tr>
+                              <tr>
+                                 <td colspan="2">
+                                    <p>6. The conversation continues, with double-checks now appearing on both sides.</p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
+                  </p>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e805"></a>Audio chat</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>With audio chat, contacts can send short messages back and forth. Audio chat mode
+                     is toggled on and off by tapping the sound icon <span class="inlinemediaobject"><img src="pix/toggle-sound.png" width="50"></span>. When Max activates audio inside West Group, he sees the input
+                     screen below on the left. On the right, he is long-pressing the microphone button
+                     and talking. As soon as he releases the button, Hushphone sends an audio
+                     recording to Moritz.</p>
+                  <div class="informaltable">
+                     <table class="informaltable" border="0">
+                        <colgroup>
+                           <col class="c1">
+                           <col class="c2">
+                        </colgroup>
+                        <tbody>
+                           <tr>
+                              <td><span class="inlinemediaobject"><img src="pix/audio-left.png" width="225"></span></td>
+                              <td><span class="inlinemediaobject"><img src="pix/audio-right.png" width="225"></span></td>
+                           </tr>
+                           <tr>
+                              <td colspan="2">
+                                 <p>The screen shot on the left shows the audio chat input screen.
+                                    The screen shot on the right shows Max recording a message by
+                                    long-pressing the microphone button.</p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  <p>Once the audio file is delivered, it appears in Moritz's East Group alongside the
+                     group's text messages. In the screen shot below, Moritz is playing one audio message
+                     from Max, and another can be seen above it.
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/receiving-audio.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>Audio chat can also be activated by long-pressing the microphone icon next to the
+                     text input box.</p>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e836"></a>File transfers</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>Hushphone supports file transfers in the manner familiar to mobile and desktop
+                     users. The following screen shots show both ends of the operation.</p>
+                  <div class="informaltable">
+                     <table class="informaltable" border="0">
+                        <colgroup>
+                           <col class="c1">
+                           <col class="c2">
+                        </colgroup>
+                        <tbody>
+                           <tr>
+                              <td><span class="bold"><strong>Moritz</strong></span></td>
+                              <td><span class="bold"><strong>Max</strong></span></td>
+                           </tr>
+                           <tr>
+                              <td><span class="inlinemediaobject"><img src="pix/send-file.png" width="225"></span></td>
+                              <td><span class="inlinemediaobject"><img src="pix/receive-file.png" width="225"></span></td>
+                           </tr>
+                           <tr>
+                              <td colspan="2">
+                                 <p>On the left, Moritz tapped the paperclip icon, navigated to
+                                    the file <code class="filename">policy.odt</code> on his device, and
+                                    selected it. This caused Hushphone to send it to Max at
+                                    15:11 by the timestamp. On the right, 14 minutes later, it
+                                    showed up on Max's screen, where he can download it. There is
+                                    lesson here about the slowness of mixnets, but sending files
+                                    does work.</p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="section">
+                  <div class="titlepage">
+                     <div>
+                        <div>
+                           <h3 class="title"><a name="d58e866"></a>Polls</h3>
+                        </div>
+                     </div>
+                  </div>
+                  <p>The poll feature in Hushphone can be used to survey opinions within the group,
+                     agree on meeting times, and so on. Create a new poll from within a group by tapping
+                     the options icon in the toolbar and then tapping <span class="bold"><strong>New
+                           poll</strong></span>.
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/options-menu.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>In the example below, Max has entered the information for a poll, and is ready to
+                     tap <span class="bold"><strong>Send poll</strong></span>.
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/new-poll.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>Moritz receives the poll and votes.
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/poll-vote.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+                  <p>Max sees the vote and votes himself. He then closes the poll, which Moritz will
+                     also see.
+                     <div class="mediaobject">
+                        <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                           <tr>
+                              <td><img src="pix/close-poll.png" width="270"></td>
+                           </tr>
+                        </table>
+                     </div>
+                  </p>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="d58e894"></a>Other features</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Hushphone supports various other features that are accessible through the toolbar,
+                  option menu, or gear menu.</p>
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p>Tapping the toolbar's group-ping icon <span class="inlinemediaobject"><img src="pix/ping.png" width="30"></span> sends an audio bleep and a visual alert to all group
+                           members.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Tapping the toolbar's + icon gives access to the <span class="bold"><strong>Emergency
+                                 wipe</strong></span> feature, shown in the following screen shot.
+                           <div class="mediaobject">
+                              <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="270">
+                                 <tr>
+                                    <td><img src="pix/wipe.png" width="270"></td>
+                                 </tr>
+                              </table>
+                           </div>
+                        </p>
+                        <div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;">
+                           <table border="0" summary="Warning">
+                              <tr>
+                                 <td rowspan="2" align="center" valign="top" width="25"><img alt="[Warning]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/warning.png"></td>
+                                 <th align="left">Warning</th>
+                              </tr>
+                              <tr>
+                                 <td align="left" valign="top">
+                                    <p>Using a wipe feature such as this may be a crime under some circumstances in some
+                                       jurisdictions.</p>
+                                 </td>
+                              </tr>
+                           </table>
+                        </div>
+                     </li>
+                     <li class="listitem">
+                        <p>Under the gear icon, the <span class="bold"><strong>Themes</strong></span> menu offers
+                           <span class="bold"><strong>System</strong></span>, <span class="bold"><strong>Light</strong></span>, and
+                           <span class="bold"><strong>Dark</strong></span> options.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Under the gear icon, the <span class="bold"><strong>Screen security</strong></span> feature disables
+                           screen shots of anything in Hushphone.</p>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <div class="article">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a name="other-clients"></a>Other Katzenpost chat clients</h1>
+                  </div>
+               </div>
+               <hr>
+            </div>
+            <p></p>
+            <p>The Katzenpost team provides source code for several experimental chat clients.
+               You can find the following clients on the <a class="link" href="http://192.168.193.10:1313/pages/download/" target="_top">client download page</a>.
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p><a class="link" href="https://github.com/katzenpost/katzenqt" target="_top">katzenqt</a>
+                           (Linux only, DEB package available)</p>
+                     </li>
+                     <li class="listitem">
+                        <p><a class="link" href="https://github.com/katzenpost/jam/" target="_top">jam</a> (Linux
+                           only)</p>
+                     </li>
+                     <li class="listitem">
+                        <p><a class="link" href="https://github.com/katzenpost/frank_chat/" target="_top">frank_chat</a>
+                           (Android and Linux,  APK available)</p>
+                     </li>
+                     <li class="listitem">
+                        <p><a class="link" href="https://github.com/katzenpost/katzenrns" target="_top">katzenrns</a>
+                           (Linux only)</p>
+                     </li>
+                  </ul>
+               </div>
+            </p>
+            <p>Installation and use instructions for these clients are included in their respective
+               GitHub READMEs.</p>
+         </div>
+         <div class="article">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a name="faq"></a>Frequently asked questions</h1>
+                  </div>
+               </div>
+               <hr>
+            </div>
+            <div class="toc">
+               <p><b>Table of Contents</b></p>
+               <dl class="toc">
+                  <dt><span class="section"><a href="#faq_anonymity">Who needs anonymity protection?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_metadata">I use an end-to-end encrypted chat service. Is that
+                           good enough?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_nothingtohide">I am just an ordinary person with nothing to
+                           hide. Why should I worry about being anonymous?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_conversations_and_contacts">How do Hushphone contacts and
+                           groups work? </a></span></dt>
+                  <dt><span class="section"><a href="#faq_oob">What is this out-of-band (OOB) secret-sharing
+                           stuff?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_audio_video">Will Katzenpost clients ever support video
+                           chat?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_legal">Is this legal?</a></span></dt>
+                  <dt><span class="section"><a href="#faq_whois">Who made Katzenpost and its client
+                           applications?</a></span></dt>
+               </dl>
+            </div>
+            <p>This FAQ addresses questions that users (and non-users) of anonymity-protecting software
+               might want to ask or answer.</p>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_anonymity"></a>Who needs anonymity protection?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Here are some examples of users who require anonymity.</p>
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p>People and groups who are likely to be under surveillance by government
+                           entities, whether dishonest bureaucrats, corrupt police forces, or
+                           intelligence agencies.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>People facing business or government censorship.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Businesses aware of the dangers of leaking internal information to their
+                           local and global competitors or to their own or other governments.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Journalists, and anyone who communicates with a journalist.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Whistle-blowers.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Lawyers and non-profit organizations engaging in advocacy that earns them
+                           enemies with powerful surveillance capabilities.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>People worried about the utter insecurity of personal data stored in both
+                           cloud and on-premises databases that are accessible from the
+                           Internet.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>People who want to use the Internet but dislike being the raw material
+                           that feeds <a class="link" href="https://en.wikipedia.org/wiki/Surveillance_capitalism" target="_top">surveillance capitalism</a>.</p>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_metadata"></a>I use an end-to-end encrypted chat service. Is that
+                           good enough?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Not necessarily. Your identity and other <span class="emphasis"><em>metadata</em></span> may be more
+                  interesting to snoops than your <span class="emphasis"><em>data</em></span> (that is, what you say in your
+                  messages). Your network of contacts &#x2013; who is talking to whom &#x2013; is often the most
+                  valuable information about you. Legal protections for metadata are weaker than for
+                  communication content. Here are some facts to consider.</p>
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p>Internet businesses routinely harvest and sell sensitive identity data to
+                           profit from invasively personalized ads and other sources.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Governments, especially law enforcement, will collect and store any data about
+                           your identity, movements, employment, and political views that they can get
+                           their hands on, sacrificing the privacy of millions of innocent people in hopes
+                           of catching a tiny number of suspected criminals.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Actual criminals make daily use of the data they steal from these same
+                           businesses and governments, enabling identity theft, credit-card fraud, and
+                           extortion.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>While the <span class="emphasis"><em>content</em></span> of telephone communication is
+                           shielded by strong limitations on wire-tapping, far weaker rules restrict
+                           the use of <a class="link" href="https://en.wikipedia.org/wiki/Pen_register" target="_top">pen
+                              register / trap and trace devices</a> to capture the identities of
+                           people engaged in private conversations. </p>
+                     </li>
+                     <li class="listitem">
+                        <p>The United States Postal Service routinely photographs and stores the
+                           address information of mail passing through its system. The USPS <a class="link" href="https://www.washingtonpost.com/news/federal-eye/wp/2014/11/20/postal-service-almost-never-denies-mail-surveillance-requests/" target="_top">almost never</a> denies requests for this information from <a class="link" href="https://www.nytimes.com/2013/07/04/us/monitoring-of-snail-mail.html" target="_top">law enforcement and others</a>.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Most dramatically, US intelligence agencies use cell-phone metadata
+                           (account data, contacts, and geolocation) to target suspected terrorists for
+                           drone and missile attacks. As then-National Security Agency Director Gen.
+                           Michael Hayden famously <a class="link" href="https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata" target="_top">stated</a>, "We kill people based on metadata."</p>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_nothingtohide"></a>I am just an ordinary person with nothing to
+                           hide. Why should I worry about being anonymous?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p><span class="emphasis"><em>You</em></span> do not decide whether you have something to hide. The
+                  businesses, governments, and individuals snooping into your data decide that. It is
+                  better not to give them the chance.</p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_conversations_and_contacts"></a>How do Hushphone contacts and
+                           groups work? </h2>
+                     </div>
+                  </div>
+               </div>
+               <p>The Katzenpost system devotes a great deal of research and engineering effort
+                  to prevent surveillance adversaries from discovering who you are and whom you are
+                  talking with. Importantly, after your initial meeting to hand off a voucher, you have
+                  no
+                  actual contact with your contacts. Instead, users communicate solely with the
+                  Katzenpost mixnet, which serves as a dead-drop for each user's messages. </p>
+               <p>Here is a very sparse summary of how the pieces fit together to provide usable
+                  communication despite all of the anonymization and indirection.</p>
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p>Groups are the main organizing principle in a client (such as Hushphone).
+                           </p>
+                     </li>
+                     <li class="listitem">
+                        <p>Contacts are members of a group, and they exist only in the context of a
+                           particular group. Contacts should have no discoverable relation to real-world
+                           identities, or even to repeated instances of themselves. All names are display
+                           names. All display names are arbitrary.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>Groups may have any number of contacts, including just two for one-on-one
+                           conversations.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>The groups that you see in your group list are ones that you created and
+                           named. Your contacts see their own groups that they created and named. </p>
+                     </li>
+                     <li class="listitem">
+                        <p>When you create a group, you are also creating a <span class="emphasis"><em>message
+                                 stream</em></span>. A message stream is an address in the distributed
+                           internal storage of the mixnet. It can contain any number of linked, ordered
+                           messages posted there by its owner.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>You have <span class="emphasis"><em>write permissions</em></span> to message streams that you
+                           created. Nobody else does.</p>
+                     </li>
+                     <li class="listitem">
+                        <p>You have <span class="emphasis"><em>read permissions</em></span> to a message stream that you
+                           created. You can share  read permissions with other users. (And vice
+                           versa.)</p>
+                     </li>
+                     <li class="listitem">
+                        <p>The view of a group that you see in Hushphone, with its contact and
+                           messages, is a <span class="emphasis"><em>virtual</em></span> message log collated by
+                           Hushphone. It is based on read permissions that you and your contacts have
+                           mutually shared in this specific context. This is how you can all see the same
+                           virtual log of messages when you are each looking at a different group. </p>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_oob"></a>What is this out-of-band (OOB) secret-sharing
+                           stuff?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>The OOB voucher is the first step in guaranteeing anonymity in the face of
+                  electronic surveillance. Ideally, the voucher hand-off is not electronic at all. OOB
+                  is
+                  a solution to a difficult and fundamental problem of encrypted communications: <a class="link" href="https://en.wikipedia.org/wiki/Key_exchange" target="_top">key exchange</a>. A
+                  real-world solution recommends itself because almost no electronic solution protects
+                  anonymity. </p>
+               <p>The following diagram details the data exchanges involved in setting up contacts.
+                  </p>
+               <div class="informalfigure">
+                  <div class="mediaobject">
+                     <table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="540">
+                        <tr>
+                           <td><img src="pix/max-moritz-ladder.png" width="540"></td>
+                        </tr>
+                     </table>
+                     <div class="caption">
+                        <p>This diagram illustrates how Hushphone users interact with the
+                           Katzenpost mixnet during a voucher exchange. The most distinctive
+                           feature of this operation is out-of-band step to authenticate a user.
+                           (References: <a class="link" href="https://katzenpost.network/docs/specs/contactvoucher/" target="_top">Contact voucher specification</a>, <a class="link" href="https://katzenpost.network/docs/specs/contact%20Voiucher%20Protocol%20Narration/" target="_top">Contact Voucher Protocol Narration</a>,  <a class="link" href="https://katzenpost.network/docs/specs/pigeonhole_services/" target="_top">Pigeonhole services</a>.)</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_audio_video"></a>Will Katzenpost clients ever support video
+                           chat?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>We do not plan to offer video chat or live audio chat. Mixnet-based communications
+                  have high latency by design. This has little impact on low-bandwidth text communications
+                  and small bursts of highly compressed audio data, but it is very likely disqualifying
+                  for video and for live audio. For more information, see <a class="link" href="http://192.168.193.10:1313/research/Audio_Engineering_Considerations_for_a_Modern_Mixnet.pdf" target="_top">Audio Engineering Considerations for a Modern Mixnet</a>.</p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_legal"></a>Is this legal?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Let's take "this" as meaning end-to-end encryption with metadata minimization. The
+                  answer depends on your legal jurisdiction and the political weather. Countries such
+                  as
+                  China and Iran that attempt to exert complete and ruthless control over citizens'
+                  communication would probably forbid and block use of Katzenpost just as they do
+                  Signal and Tor, supported by a full range of possible punishments for offenders.
+                  However, Western democracies also enforce comprehensive surveillance over their
+                  citizens, particularly as a tool for law enforcement or elastically defined "national
+                  security." The United States, the United Kingdom, and members of the European Union
+                  try
+                  constantly to expand legal surveillance and to pass laws mandating backdoors in
+                  encrypted devices, mostly being thwarted either by public advocacy or by the commercial
+                  self-interest of technology vendors. Users of surveillance-resistant communication
+                  tools
+                  must understand the laws that apply to them, keep in mind the ways that those laws
+                  are
+                  stretched and broken by corrupt police, and protect themselves appropriately. If you
+                  plan to violate your local laws while trusting in clever technology to keep you safe,
+                  remember to make excellent technology choices, use the tools perfectly, maintain
+                  operational security worthy of a clandestine agent, have trustworthy partners, and
+                  also
+                  to have very good luck. <span class="emphasis"><em>In a genuinely threatening environment, the wisest
+                        path is often to avoid technological solutions altogether.</em></span></p>
+            </div>
+            <div class="section">
+               <div class="titlepage">
+                  <div>
+                     <div>
+                        <h2 class="title" style="clear: both"><a name="faq_whois"></a>Who made Katzenpost and its client
+                           applications?</h2>
+                     </div>
+                  </div>
+               </div>
+               <p>Katzenpost was created by a team of programmers, cryptographers,
+                  mathematicians, academics, tech industry veterans, and privacy advocates. Our
+                  current core contributors and past contributors are listed at <a class="link" href="http://192.168.193.10:1313/pages/team/" target="_top">Katzenpost Team</a>,
+                  and you can see who has been doing what by visiting our <a class="link" href="https://github.com/katzenpost" target="_top">GitHub site</a>. </p>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>
