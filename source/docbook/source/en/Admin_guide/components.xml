@@ -35,11 +35,13 @@
  
     <section xml:id="overview"><info><title xml:id="overview.title">Understanding the &program_name; components</title></info>
         
-        <para>The core of &program_name; consists of two program executables, <link
+        <para>The core of &program_name; consists of three program executables, <link
                 xlink:href="https://github.com/katzenpost/katzenpost/tree/main/authority"
-                >dirauth</link> and <link
+                >dirauth</link>, <link
                 xlink:href="https://github.com/katzenpost/katzenpost/tree/main/server"
-            >server</link>. Running the <command>dirauth </command>command runs a
+            >server</link>, and <link
+                xlink:href="https://github.com/katzenpost/katzenpost/tree/main/replica"
+                >replica</link>. Running the <command>dirauth </command>command runs a
                 <emphasis>directory authority</emphasis> node, or <emphasis>dirauth</emphasis>, that
             functions as part of the mixnet's public-key infrastructure (PKI). Running the
                 <command>server</command> runs either a <emphasis>mix</emphasis> node, a
