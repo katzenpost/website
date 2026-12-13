@@ -192,15 +192,21 @@ serverdebug (/1/7)-->
 In docker/voting_mixnet/gateway1/katzenpost.toml :
 
 [Server]
-  Identifier = "gateway1"
-  WireKEM = "xwing"
-  PKISignatureScheme = "Ed448-Dilithium3"
-  Addresses = ["tcp://127.0.0.1:30004", "quic://[::1]:30005", "onion://thisisjustatestoniontoverifythatconfigandpkiworkproperly.onion:4242"]
-  BindAddresses = ["tcp://127.0.0.1:30004", "quic://[::1]:30005"]
-  MetricsAddress = "127.0.0.1:30006"
-  DataDir = "/voting_mixnet/gateway1"
-  IsGatewayNode = true
+  Identifier = "mix1"
+  WireKEM = "KYBER768-X25519"
+  PKISignatureScheme = "Ed25519"
+  EpochDuration = "2m0s"
+  Addresses = ["tcp://mix1:1043"]
+  BindAddresses = ["tcp://mix1:1043"]
+  MetricsAddress = "mix1:1045"
+  DataDir = "/mixnet-alpine/mix1"
+  IsGatewayNode = false
   IsServiceNode = false
+  AllowHostnameAddresses = true
+  WaitForConsensusExitOnShutdown = false
+  PersistMixKeysOnShutdown = true
+  PersistMixKeysOnShutdownDir = "/mixnet-alpine/mix1/mixkeys"
+
 -->
    
     <simplesect>
@@ -210,14 +216,12 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
             <itemizedlist>
                 <listitem>
                     <para><emphasis role="bold">Identifier</emphasis></para>
-                    <para>Specifies the human-readable identifier for a node, and must be unique per mixnet. 
-                        The identifier can be an FQDN but does not have to be.</para>
+                    <para>Specifies the human-readable identifier for a node, and must be unique per
+                        mixnet. The identifier can be an FQDN but does not have to be.</para>
                     <para>Type: string</para>
                     <para>Required: Yes</para>
                 </listitem>
-                
                 &WireKEM;
-                
                 <listitem>
                     <para><emphasis role="bold">PKISignatureScheme</emphasis></para>
                     <para>Specifies the cryptographic signature scheme that will be used by all
@@ -227,7 +231,8 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
                     <para>The following signature schemes are supported:</para>
                     <itemizedlist>
                         <listitem>
-                            <para><emphasis role="bold">Classical:</emphasis>  "ed25519", "ed448"</para>
+                            <para><emphasis role="bold">Classical:</emphasis> "ed25519",
+                                "ed448"</para>
                         </listitem>
                         <listitem>
                             <para><emphasis role="bold">Hybrid post-quantum:</emphasis> "Ed25519
@@ -238,7 +243,13 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
                     <para>Type: string</para>
                     <para>Required: Yes</para>
                 </listitem>
-                
+                <listitem>
+                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?><emphasis
+                            role="bold">EpochDuration</emphasis></para>
+                    <para>Specifies .....</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
                 <listitem>
                     <para><emphasis role="bold">Addresses</emphasis></para>
                     <para>Specifies a list of one or more address URLs in a format that contains the
@@ -297,6 +308,31 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
                     <para>Type: bool</para>
                     <para>Required: No</para>
                 </listitem>
+                <listitem>
+                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?><emphasis
+                            role="bold">AllowHostnameAddresses</emphasis></para>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">WaitForConsensusExitOnShutdown</emphasis></para>
+                    <para>to do.</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">PersistMixKeysOnShutdown</emphasis></para>
+                    <para>To do.</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">PersistMixKeysOnShutdownDir</emphasis></para>
+                    <para>To do.</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
             </itemizedlist>
             
         </informalexample>
@@ -319,9 +355,9 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
         <informalexample> 
             <para>The <code>Logging</code> configuration section controls logging behavior across &program_name;.</para>
             <programlisting>[Logging]
-                Disable = false
-                File = "katzenpost.log"
-                Level = "INFO"</programlisting>
+    Disable = false
+    File = "katzenpost.log"
+    Level = "INFO"</programlisting>
             <itemizedlist>
                 <listitem>
                     <para><emphasis role="bold">Disable</emphasis></para>
@@ -398,20 +434,20 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
                 see <!-\- <xref linkend="gensphinx"/> -\-><link xlink:href="&baseURL;docs/admin_guide/gensphinx-appendix.html">Appendix: 
                     Using gensphinx</link>.--></para>
             <programlisting>[SphinxGeometry]
-                PacketLength = 3082
-                NrHops = 5
-                HeaderLength = 476
-                RoutingInfoLength = 410
-                PerHopRoutingInfoLength = 82
-                SURBLength = 572
-                SphinxPlaintextHeaderLength = 2
-                PayloadTagLength = 32
-                ForwardPayloadLength = 2574
-                UserForwardPayloadLength = 2000
-                NextNodeHopLength = 65
-                SPRPKeyMaterialLength = 64
-                NIKEName = "x25519"
-                KEMName = ""</programlisting>
+    PacketLength = 3082
+    NrHops = 5
+    HeaderLength = 476
+    RoutingInfoLength = 410
+    PerHopRoutingInfoLength = 82
+    SURBLength = 572
+    SphinxPlaintextHeaderLength = 2
+    PayloadTagLength = 32
+    ForwardPayloadLength = 2574
+    UserForwardPayloadLength = 2000
+    NextNodeHopLength = 65
+    SPRPKeyMaterialLength = 64
+    NIKEName = "x25519"
+    KEMName = ""</programlisting>
             <itemizedlist>
                 <listitem>
                     <para><emphasis role="bold">PacketLength</emphasis></para>
@@ -534,8 +570,8 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
                 changes. A configuration resembles the following, substituting the node's configured
                     <code>DataDir</code> value as part of the <code>Path</code> value:</para>
            <programlisting>[Management]
-   Enable = false
-   Path = "/<replaceable>node_datadir</replaceable>/management_sock"</programlisting>
+    Enable = false
+    Path = "/<replaceable>node_datadir</replaceable>/management_sock"</programlisting>
            <itemizedlist>
                <listitem>
                    <para><emphasis role="bold">Enable</emphasis></para>
@@ -572,9 +608,10 @@ In docker/voting_mixnet/gateway1/katzenpost.toml :
         <informalexample> 
             <para>The <code>PKI</code> section contains the directory authority configuration for a mix, gateway, or service node.</para>
             <programlisting>[PKI]
-[PKI.dirauth]
+  [PKI.Voting]
+    MaxConsensusSize = 0
 
-    [[PKI.dirauth.Authorities]]
+    [[PKI.Voting.Authorities]]
         Identifier = "auth1"
         IdentityPublicKey = """-----BEGIN ED25519 PUBLIC KEY-----
 tqN6tpOVotHWXKCszVn2kS7vAZjQpvJjQF3Qz/Qwhyg=
@@ -591,10 +628,10 @@ u6PBi3JU2qzlPEejDKwK0t5tMNEAkq8iNrpRTdD/hS0gR+ZIN8Z9QKh7Xf94FWG2
 H+r8OaqImQhgHabrWRDyLg==
 -----END XWING PUBLIC KEY-----
 """
-        WireKEMScheme = "xwing"
-        Addresses = ["127.0.0.1:30001"]
+        WireKEMScheme = "KYBER768-X25519"
+        Addresses = ["tcp://auth1:1000"]
 
-    [[PKI.dirauth.Authorities]]
+    [[PKI.Voting.Authorities]]
         Identifier = "auth2"
         IdentityPublicKey = """-----BEGIN ED25519 PUBLIC KEY-----
 O51Ty2WLu4C1ETMa29s03bMXV72gnjJfTfwLV++LVBI=
@@ -611,11 +648,13 @@ HktiTBDtRXviu2vbw7VRXhkMW2kjYZDtReQ5sAse04DvmD49zgTp1YxYW+wWFaL3
 37X7/SNuLdHX4PHZXIWHBQ==
 -----END XWING PUBLIC KEY-----	
 """
-        WireKEMScheme = "xwing"
-        Addresses = ["127.0.0.1:30002"]
+        WireKEMScheme = "KYBER768-X25519"
+        Addresses = ["tcp://auth2:1002"]
+        
+[etc.]          
 
-    [[PKI.dirauth.Authorities]]
-        Identifier = "auth3"
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth6"
         IdentityPublicKey = """-----BEGIN ED25519 PUBLIC KEY-----
 zQvydRYJq3npeLcg1NqIf+SswEKE5wFmiwNsI9Z1whQ=
 -----END ED25519 PUBLIC KEY-----
@@ -632,8 +671,8 @@ yuzvwwFtZVfWtNb5gAKZCyg0aduR3qgd7MPerRF+YopZk3OCRpC02YxfUZrHv398
 FZWJFK0R8iU52CEUxVpXTA==
 -----END XWING PUBLIC KEY-----	
 """
-        WireKEMScheme = "xwing"
-        Addresses = ["127.0.0.1:30003"]</programlisting>
+        WireKEMScheme = "KYBER768-X25519"
+        Addresses = ["tcp://auth6:1010"]</programlisting>
             <itemizedlist>
                 <listitem>
                     <para><emphasis role="bold">Identifier</emphasis></para>
@@ -707,168 +746,234 @@ FZWJFK0R8iU52CEUxVpXTA==
             <para>The <code>Debug</code> section is the &program_name; server debug configuration
                 for advanced tuning.</para>   
             <programlisting>[Debug]
-                NumSphinxWorkers = 16
-                NumServiceWorkers = 3
-                NumGatewayWorkers = 3
-                NumKaetzchenWorkers = 3
-                SchedulerExternalMemoryQueue = false
-                SchedulerQueueSize = 0
-                SchedulerMaxBurst = 16
-                UnwrapDelay = 250
-                GatewayDelay = 500
-                ServiceDelay = 500
-                KaetzchenDelay = 750
-                SchedulerSlack = 150
-                SendSlack = 50
-                DecoySlack = 15000
-                ConnectTimeout = 60000
-                HandshakeTimeout = 30000
-                ReauthInterval = 30000
-                SendDecoyTraffic = false
-                DisableRateLimit = false
-                GenerateOnly = false</programlisting>
+    NumSphinxWorkers = 16
+    NumServiceWorkers = 3
+    NumGatewayWorkers = 3
+    NumKaetzchenWorkers = 3
+    SchedulerExternalMemoryQueue = false
+    SchedulerQueueSize = 0
+    MixMaxDelayFallback = 27632
+    SchedulerMaxBurst = 16
+    UnwrapDelay = 250
+    GatewayDelay = 500
+    ServiceDelay = 500
+    KaetzchenDelay = 750
+    SchedulerSlack = 150
+    SendSlack = 50
+    DecoySlack = 15000
+    ConnectTimeout = 60000
+    HandshakeTimeout = 30000
+    ReauthInterval = 30000
+    SendDecoyTraffic = false
+    DisableRateLimit = false
+    DisableServicePreDelay = false
+    ServicePreDelayQueueSize = 0
+    MaxClientConns = 1024
+    MaxPeerConns = 1024
+    MaxConnsPerIP = 64
+    MaxLoopbackConns = 1024
+    GenerateOnly = false</programlisting>
                 <itemizedlist>
-                    <listitem>
-                        <para><emphasis role="bold">NumSphinxWorkers</emphasis></para>
-                        <para>Specifies the number of worker instances to use for inbound Sphinx
-                            packet processing.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">NumProviderWorkers</emphasis></para>
-                        <para>Specifies the number of worker instances to use for provider specific
-                            packet processing.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">NumKaetzchenWorkers</emphasis></para>
-                        <para>Specifies the number of worker instances to use for Kaetzchen-specific
+                <listitem>
+                    <para><emphasis role="bold">NumSphinxWorkers</emphasis></para>
+                    <para>Specifies the number of worker instances to use for inbound Sphinx packet
+                        processing.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>
+                <listitem>
+                    <para><emphasis role="bold">NumServiceWorkers</emphasis></para>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
+                <listitem>
+                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?><emphasis
+                            role="bold">NumGatewayWorkers</emphasis></para>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
+                <listitem>
+                    <para><emphasis role="bold">NumKaetzchenWorkers</emphasis></para>
+                    <para>Specifies the number of worker instances to use for Kaetzchen-specific
                         packet processing.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SchedulerExternalMemoryQueue</emphasis></para>
-                        <para>If <emphasis role="bold">true</emphasis>, the experimental disk-backed external memory 
-                            queue is enabled.</para>
-                        <para>Type: bool</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SchedulerQueueSize</emphasis></para>
-                        <para>Specifies the maximum scheduler queue size before random entries will
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">SchedulerExternalMemoryQueue</emphasis></para>
+                    <para>If <emphasis role="bold">true</emphasis>, the experimental disk-backed
+                        external memory queue is enabled.</para>
+                    <para>Type: bool</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">SchedulerQueueSize</emphasis></para>
+                    <para>Specifies the maximum scheduler queue size before random entries will
                         start getting dropped. A value less than or equal to zero is treated as
                         unlimited.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SchedulerMaxBurst</emphasis></para>
-                        <para>Specifies the maximum number of packets that will be dispatched per
-                            scheduler wakeup event.</para>
-                        <para>Type: </para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">UnwrapDelay</emphasis></para>
-                        <para>Specifies the maximum unwrap delay due to queueing in
-                            milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">GatewayDelay</emphasis></para>
-                        <para>Specifies the maximum gateway node worker delay due to queueing in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">ServiceDelay</emphasis></para>
-                        <para>Specifies the maximum provider delay due to queueing in
-                            milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para> 
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">KaetzchenDelay</emphasis></para>
-                        <para>Specifies the maximum kaetzchen delay due to queueing in
-                            milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SchedulerSlack</emphasis></para>
-                        <para>Specifies the maximum scheduler slack due to queueing and/or
-                            processing in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SendSlack</emphasis></para>
-                        <para>Specifies the maximum send-queue slack due to queueing and/or
-                            congestion in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">DecoySlack</emphasis></para>
-                        <para>Specifies the maximum decoy sweep slack due to external
-                            delays such as latency before a loop decoy packet will be considered
-                            lost.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">ConnectTimeout</emphasis></para>
-                        <para>Specifies the maximum time a connection can take to establish a
-                            TCP/IP connection in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">HandshakeTimeout</emphasis></para>
-                        <para>Specifies the maximum time a connection can take for a link-protocol
-                            handshake in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">ReauthInterval</emphasis></para>
-                        <para>Specifies the interval at which a connection will be reauthenticated
-                            in milliseconds.</para>
-                        <para>Type: int</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">SendDecoyTraffic</emphasis></para>
-                        <para>If <emphasis role="bold">true</emphasis>, decoy traffic is enabled. 
-                            This parameter is experimental and untuned, 
-                            and is disabled by default.</para>
-                        <note>
-                            <para>This option will be removed once decoy traffic is fully implemented.</para>
-                        </note>
-                        <para>Type: bool</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">DisableRateLimit</emphasis></para>
-                        <para>If <emphasis role="bold">true</emphasis>, the per-client rate limiter is disabled.</para>
-                        <note>
-                            <para>This option should only be used for testing.</para>
-                        </note>
-                        <para>Type: bool</para>
-                        <para>Required: No</para>
-                    </listitem>
-                    <listitem>
-                        <para><emphasis role="bold">GenerateOnly</emphasis></para>
-                        <para>If <emphasis role="bold">true</emphasis>, the server immediately halts
-                        and cleans up after long-term key generation.</para>
-                        <para>Type: bool</para>
-                        <para>Required: No</para>
-                    </listitem>
-                </itemizedlist>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?><emphasis
+                            role="bold">MixMaxDelayFallback</emphasis></para>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
+                <listitem>
+                    <para><emphasis role="bold">SchedulerMaxBurst</emphasis></para>
+                    <para>Specifies the maximum number of packets that will be dispatched per
+                        scheduler wakeup event.</para>
+                    <para>Type: </para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">UnwrapDelay</emphasis></para>
+                    <para>Specifies the maximum unwrap delay due to queueing in milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">GatewayDelay</emphasis></para>
+                    <para>Specifies the maximum gateway node worker delay due to queueing in
+                        milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">ServiceDelay</emphasis></para>
+                    <para>Specifies the maximum provider delay due to queueing in
+                        milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">KaetzchenDelay</emphasis></para>
+                    <para>Specifies the maximum kaetzchen delay due to queueing in
+                        milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">SchedulerSlack</emphasis></para>
+                    <para>Specifies the maximum scheduler slack due to queueing and/or processing in
+                        milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">SendSlack</emphasis></para>
+                    <para>Specifies the maximum send-queue slack due to queueing and/or congestion
+                        in milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">DecoySlack</emphasis></para>
+                    <para>Specifies the maximum decoy sweep slack due to external delays such as
+                        latency before a loop decoy packet will be considered lost.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">ConnectTimeout</emphasis></para>
+                    <para>Specifies the maximum time a connection can take to establish a TCP/IP
+                        connection in milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">HandshakeTimeout</emphasis></para>
+                    <para>Specifies the maximum time a connection can take for a link-protocol
+                        handshake in milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">ReauthInterval</emphasis></para>
+                    <para>Specifies the interval at which a connection will be reauthenticated in
+                        milliseconds.</para>
+                    <para>Type: int</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">SendDecoyTraffic</emphasis></para>
+                    <para>If <emphasis role="bold">true</emphasis>, decoy traffic is enabled. This
+                        parameter is experimental and untuned, and is disabled by default.</para>
+                    <note>
+                        <para>This option will be removed once decoy traffic is fully
+                            implemented.</para>
+                    </note>
+                    <para>Type: bool</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">DisableRateLimit</emphasis></para>
+                    <para>If <emphasis role="bold">true</emphasis>, the per-client rate limiter is
+                        disabled.</para>
+                    <note>
+                        <para>This option should only be used for testing.</para>
+                    </note>
+                    <para>Type: bool</para>
+                    <para>Required: No</para>
+                </listitem>
+                <listitem>
+                    <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?><emphasis
+                            role="bold">DisableServicePreDelay</emphasis></para>
+                    <para/>
+                    <para/>
+                    <para/>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">ServicePreDelayQueueSize</emphasis></para>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">MaxClientConns</emphasis></para>
+                </listitem>
+                <listitem>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">MaxPeerConns</emphasis></para>
+                </listitem>
+                <listitem>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">MaxConnsPerIP</emphasis></para>
+                </listitem>
+                <listitem>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem>
+                <listitem>
+                    <para><emphasis role="bold">MaxLoopbackConns</emphasis></para>
+                </listitem>
+                <listitem>
+                    <para>to do</para>
+                    <para>Type:</para>
+                    <para>Required:</para>
+                </listitem><?oxy_custom_end?>
+                <listitem>
+                    <para><emphasis role="bold">GenerateOnly</emphasis></para>
+                    <para>If <emphasis role="bold">true</emphasis>, the server immediately halts and
+                        cleans up after long-term key generation.</para>
+                    <para>Type: bool</para>
+                    <para>Required: No</para>
+                </listitem>
+            </itemizedlist>
         </informalexample> 
     </simplesect>
 </chapter>

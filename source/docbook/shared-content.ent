@@ -8,8 +8,136 @@
 <!ENTITY kpclientd_binary 'kpclientd'>
 <!ENTITY dirauth_binary 'katzenpost-authority'> 
 <!ENTITY research_paper_link 'Place-holder for research paper link'>
-<!--<!ENTITY baseURL 'http://192.168.193.10:1313/'>-->
-<!ENTITY baseURL 'https://katzenpost.network/'>
+<!ENTITY baseURL 'http://192.168.193.10:1313/'>
+<!--<!ENTITY baseURL 'https://katzenpost.network/'>-->
+
+
+
+<!ENTITY clients '<table frame="all">
+                    <info>
+                        <title>Katzenpost clients</title>
+                    </info>
+                    <tgroup cols="4">
+                        <colspec colname="c1" colnum="1" colwidth="1*"/>
+                        <colspec colname="c2" colnum="2" colwidth="1*"/>
+                        <colspec colname="c3" colnum="3" colwidth="1*"/>
+                        <colspec colnum="4" colname="newCol2" colwidth="1*"/>
+                        <thead>
+                            <row>
+                                <entry>
+                                    <para>Client</para>
+                                </entry>
+                                <entry>
+                                    <para>Description</para>
+                                </entry>
+                                <entry>
+                                    <para>Packages and code</para>
+                                </entry>
+                                <entry>
+                                    <para>Needs kpclientd</para>
+                                </entry>
+                            </row>
+                        </thead>
+                        <tbody>
+                            <!--                            <row>
+                                <entry>Fetch</entry>
+                                <entry>
+                                    <para>no</para>
+                                </entry>
+                                <entry>
+                                    <para>Fetches the PKI document containing peer
+                                        information.</para>
+                                </entry>
+                                <entry>GitHub: <link
+                                        xlink:href="https://github.com/katzenpost/katzenpost/tree/main/authority/cmd/fetch"
+                                        >fetch</link></entry>
+                            </row>
+                            <row>
+                                <entry>
+                                    <para>Katzen</para>
+                                </entry>
+                                <entry>
+                                    <para>no</para>
+                                </entry>
+                                <entry>
+                                    <para>A text chat client with file-transfer support.</para>
+                                </entry>
+                                <entry>
+                                    <para>GitHub: <link xmlns:xlink="http://www.w3.org/1999/xlink"
+                                            xlink:href="https://github.com/katzenpost/katzen"
+                                            >katzen</link></para>
+                                </entry>
+                            </row>-->
+                            <row>
+                                <entry>
+                                    <para>Hushphone</para>
+                                </entry>
+                                <entry>
+                                    <para>Group chat client with text and audio messaging and file
+                                        transfers. See the <link
+                                            xlink:href="https://katzenpost.network/docs/clients/"
+                                            >user guide</link>.</para>
+                                </entry>
+                                <entry>
+                                    <para>GitHub: <link
+                                            xlink:href="https://github.com/katzenpost/hushphone"
+                                            >Hushphone</link>
+                                    </para>
+                                    <para>APK, DEB, or code from <link
+                                            xlink:href="https://github.com/katzenpost/hushphone/releases/"
+                                            >Releases</link></para>
+                                </entry>
+                                <entry>
+                                    <para>yes</para>
+                                </entry>
+                            </row>
+                            <row>
+                                <entry>
+                                    <para>Ping</para>
+                                </entry>
+                                <entry>
+                                    <para>The mix network equivalent of an ICMP ping utility, used
+                                        for network testing.</para>
+                                </entry>
+                                <entry>GitHub: <link
+                                        xlink:href="https://github.com/katzenpost/katzenpost/tree/main/cmd/ping"
+                                        >katzenpost/cmd/ping/</link></entry>
+                                <entry>
+                                    <para>no</para>
+                                </entry>
+                            </row>
+                            <row>
+                                <entry>
+                                    <para>Status</para>
+                                </entry>
+                                <entry>
+                                    <para>An HTML page containing status information about the mix
+                                        network.</para>
+                                </entry>
+                                <entry>GitHub: <link
+                                        xlink:href="https://github.com/katzenpost/status"
+                                        >katzenpost/cmd/status/</link>.</entry>
+                                <entry>
+                                    <para>yes</para>
+                                </entry>
+                            </row>
+                            <row>
+                                <entry>
+                                    <para>Worldmap</para>
+                                </entry>
+                                <entry>
+                                    <para>An HTML page with a world map showing geographic locations
+                                        of mix network nodes. </para>
+                                </entry>
+                                <entry>GitHub: <link
+                                        xlink:href="https://github.com/katzenpost/worldmap"
+                                        >katzenpost/cmd/worldmap/</link></entry>
+                                <entry>yes</entry>
+                            </row>
+                        </tbody>
+                    </tgroup>
+                </table>'>
+
 
 <!-- The following two are entities, not includes, because their XML is ill-formed.-->
 

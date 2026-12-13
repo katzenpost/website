@@ -2,14 +2,15 @@
 title: 
 linkTitle: "Docker test network" 
 description: "" 
+author:  
 url: "docs/admin_guide/docker.html" 
-date: "2025-03-05T16:03:43.412494613-08:00"
+date: "2026-12-09T12:34:20.320201658-08:00"
 draft: false 
 slug: "" 
 layout: "" 
 type: "" 
-weight: 20
-author: ["David Robinson", "David Stainton"]
+weight: 20 
+version: 
 ---
 <!DOCTYPE HTML>
 <html xmlns:ng="http://docbook.org/docbook-ng">
@@ -45,29 +46,45 @@ author: ["David Robinson", "David Stainton"]
                <dt><span class="section"><a href="#topology">Network topology and components</a></span></dt>
                <dd>
                   <dl>
-                     <dt><span class="section"><a href="#d58e584">The Docker file tree</a></span></dt>
+                     <dt><span class="section"><a href="#d58e830">The test network file tree</a></span></dt>
                   </dl>
                </dd>
             </dl>
          </div>
-         <p>Katzenpost provides a ready-to-deploy Docker
-            image for developers who need a non-production test environment for developing
-            and testing client applications and server side plugins. By running this image on
-            a single computer, you avoid the
-            need to build and manage a complex multi-node mix net. The image can also be run using
-            <a class="link" href="https://podman.io/" target="_top">Podman</a></p>
+         <p>Katzenpost
+            provides a ready-to-deploy Docker image for developers who need a non-production test
+            environment for developing and testing client applications and server side plugins.
+            By
+            running this image on a single computer, you avoid the need to build and manage a
+            complex
+            multi-node mix net. The image can also be run using <a class="link" href="https://podman.io/" target="_top">Podman</a></p>
          <p>The test mix network includes the following components:</p>
          <div class="itemizedlist">
             <ul class="itemizedlist" style="list-style-type: disc; ">
                <li class="listitem">
-                  <p>Three directory authority (<a class="link" href="https://katzenpost.network/docs/specs/pki.html" target="_top">PKI</a>) nodes</p>
+                  <p>Three directory authority (<a class="link" href="https://katzenpost.network/docs/specs/pki.html" target="_top">PKI</a>)
+                     nodes.</p>
                </li>
                <li class="listitem">
                   <p>Six <a class="link" href="https://katzenpost.network/docs/specs/mixnet/" target="_top">mix</a> nodes,
-                     including one node serving also as both gateway and service provider</p>
+                     including one node serving also as both gateway and service
+                     provider.</p>
                </li>
                <li class="listitem">
-                  <p>A ping utility, <span class="command"><strong>run-ping</strong></span></p>
+                  <p>Five <a class="link" href="xxxx" target="_top">replica</a> nodes for storage.</p>
+               </li>
+               <li class="listitem">
+                  <p>The Katzenpost <a class="link" href="xxxx" target="_top">client</a>, which (despite the name)
+                     is a daemon that runs on machines that host a client application, such as a chat
+                     client.</p>
+               </li>
+               <li class="listitem">
+                  <p>The Katzenpost<a class="link" href="xxxx" target="_top"> thin-client</a>, a network shim that
+                     sits between the client daemon and client application.</p>
+               </li>
+               <li class="listitem">
+                  <p>A ping utility,
+                     <span class="command"><strong>run-ping</strong></span>.</p>
                </li>
             </ul>
          </div>
@@ -79,7 +96,9 @@ author: ["David Robinson", "David Stainton"]
                   </div>
                </div>
             </div>
-            <p>Before running the Katzenpost docker image, make sure that the
+            <p>Before running the
+               Katzenpost
+               docker image, make sure that the
                following
                software is installed. </p>
             <div class="itemizedlist">
@@ -105,14 +124,15 @@ author: ["David Robinson", "David Stainton"]
                      <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                         <table border="0" summary="Note">
                            <tr>
-                              <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                              <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                               <th align="left">Note</th>
                            </tr>
                            <tr>
                               <td align="left" valign="top">
-                                 <p>If both Docker and Podman are present on your system, Katzenpost uses
-                                    Podman. Podman is a drop-in daemonless equivalent to Docker that does not
-                                    require superuser privileges to run.</p>
+                                 <p>If both Docker and Podman are present on your system,
+                                    Katzenpost
+                                    uses Podman. Podman is a drop-in daemonless equivalent to Docker that does
+                                    not require superuser privileges to run.</p>
                               </td>
                            </tr>
                         </table>
@@ -120,11 +140,13 @@ author: ["David Robinson", "David Stainton"]
                   </li>
                </ul>
             </div>
-            <p>On Debian/Ubuntu, these software requirements can be installed with the following commands
+            <p>On Debian/Ubuntu, these software requirements can be installed with the following
+               commands
                (running as superuser). <span class="command"><strong>Apt</strong></span> will pull in the needed
                dependencies.</p>
             <pre class="programlisting"><code class="prompt"># </code><span class="command"><strong>apt update</strong></span><code class="prompt"># </code><span class="command"><strong>apt install git golang make podman podman-compose</strong></span></pre>
-            <p>Note: You can also install Docker and docker-compose instead of Podman, but Podman is recommended as it runs rootless by default.</p>
+            <p>Note: You can also install Docker and docker-compose instead of Podman, but Podman
+               is recommended as it runs rootless by default.</p>
          </div>
          <div class="section">
             <div class="titlepage">
@@ -139,7 +161,10 @@ author: ["David Robinson", "David Stainton"]
             <div class="procedure">
                <ol class="procedure" type="1">
                   <li class="step">
-                     <p>Install the Katzenpost code repository, hosted at <code class="uri"><a class="uri" href="https://github.com/katzenpost" target="_top">https://github.com/katzenpost</a></code>. The main Katzenpost
+                     <p>Install the
+                        Katzenpost
+                        code repository, hosted at <code class="uri"><a class="uri" href="https://github.com/katzenpost" target="_top">https://github.com/katzenpost</a></code>. The main
+                        Katzenpost
                         repository contains code for the server components as well as the docker image.
                         Clone the repository with the following command (your directory location may
                         vary):</p>
@@ -161,22 +186,24 @@ author: ["David Robinson", "David Stainton"]
                   <li class="step">
                      <p>(Optional) If you are using Podman, enable the Podman socket service:</p>
                      <div class="procedure">
-                        <ol class="procedure" type="1">
+                        <ul class="procedure">
                            <li class="step">
-                              <p>Enable and start the Podman socket service (as regular user, no superuser privileges needed):</p>
+                              <p>Enable and start the Podman socket service (as regular user, no superuser privileges
+                                 needed):</p>
                               <pre class="programlisting"><code class="prompt">$ </code><span class="command"><strong>systemctl --user enable --now podman.socket</strong></span></pre>
                            </li>
-                        </ol>
+                        </ul>
                      </div>
                      <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                         <table border="0" summary="Note">
                            <tr>
-                              <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                              <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                               <th align="left">Note</th>
                            </tr>
                            <tr>
                               <td align="left" valign="top">
-                                 <p>Modern Podman automatically handles the DOCKER_HOST environment variable and socket configuration. The Makefile will detect and use Podman automatically.</p>
+                                 <p>Modern Podman automatically handles the DOCKER_HOST environment variable and socket
+                                    configuration. The Makefile will detect and use Podman automatically.</p>
                               </td>
                            </tr>
                         </table>
@@ -194,13 +221,13 @@ author: ["David Robinson", "David Stainton"]
                </div>
             </div>
             <p>Navigate to <code class="filename">katzenpost/docker</code>. The <code class="filename">Makefile</code>
-               contains target operations to create, manage, and test the self-contained Katzenpost
+               contains target operations to create, manage, and test the self-contained
+               Katzenpost
                container network. To invoke a target, run a command with the using the following
                pattern:</p>
             <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make<em class="replaceable"><code> target</code></em></strong></span></pre>
-            <p>Running <span class="command"><strong>make</strong></span> with no target specified returns a list of available
-               targets.</p>
-            <div class="table"><a name="d58e173"></a><p class="title"><b>Table&nbsp;1.&nbsp;Table 1: Makefile targets</b></p>
+            <p> These make targets allow you to control the test network:</p>
+            <div class="table"><a name="d58e225"></a><p class="title"><b>Table&nbsp;1.&nbsp;Table 1: Makefile targets</b></p>
                <div class="table-contents">
                   <table class="table" border="1">
                      <colgroup>
@@ -217,89 +244,143 @@ author: ["David Robinson", "David Stainton"]
                            </td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>start</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Run the test network in the background.</p>
-                           </td>
+                           <td><span class="bold"><strong>config-only</strong></span></td>
+                           <td>generate configuration files only (no docker containers)</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>stop</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Stop the test network.</p>
-                           </td>
+                           <td><span class="bold"><strong>start</strong></span></td>
+                           <td>Run the test network in the background.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>wait</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Wait for the test network to have consensus.</p>
-                           </td>
+                           <td><span class="bold"><strong>stop</strong></span></td>
+                           <td>Stop the test network.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>client-restart</strong></span></td>
+                           <td>restart just the kpclientd daemon</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>client-logs</strong></span></td>
+                           <td>view kpclientd daemon logs</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>courier-restart</strong></span></td>
+                           <td>restart courier plugin via thwack interface</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>servicenode-restart</strong></span></td>
+                           <td>restart servicenode container (heavier)</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>replica-restart</strong></span></td>
+                           <td>rebuild replica binary and restart all replica containers</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>wait</strong></span></td>
+                           <td>Wait for testnet to have consensus and at least 2 storage
+                              replicas.</td>
                         </tr>
                         <tr>
                            <td><span class="bold"><strong>watch</strong></span></td>
+                           <td>Display all log entries in real time until Ctrl-C.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-replicas</strong></span></td>
+                           <td>Display only replica logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-auth</strong></span></td>
+                           <td>Display only directory authority logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-mixes</strong></span></td>
+                           <td>Display ony mix-node logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-courier</strong></span></td>
+                           <td>Display courier-service logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-serrvicenode</strong></span></td>
+                           <td>Display service-node logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-gateway</strong></span></td>
+                           <td>Display gateway logs.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>watch-all-separate</strong></span></td>
+                           <td>Display all logs with component label.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>start-with-client-metrics</strong></span></td>
+                           <td>Start with prometheus + grafana and kpclientd metrics.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>print-url-grafana</strong></span></td>
+                           <td>Print the Grafana URL.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>print-url-prometheus</strong></span></td>
+                           <td>Print the Prometheus URL.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>pumba-latency</strong></span></td>
                            <td>
-                              <p>Display live log entries until <span class="command"><strong>Ctrl-C</strong></span>.</p>
+                              <p>Induce network delay/jitter on mixnet containers (see pumba_*
+                                 vars).</p>
                            </td>
                         </tr>
                         <tr>
+                           <td><span class="bold"><strong>pumba-loss</strong></span></td>
+                           <td>Induce packet loss on mixnet containers (see pumba_* vars).</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>pumba-corrupt</strong></span></td>
+                           <td>Induce single-bit packet corruption (see pumba_corrupt_pct).</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>pumba-pause</strong></span></td>
+                           <td>Freeze a single container for pumba_pause_duration.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>pumba-status</strong></span></td>
                            <td>
-                              <p><span class="bold"><strong>status</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Show test network consensus status.</p>
+                              <p>Show all running pumba chaos containers.</p>
                            </td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>show-latest-vote</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Show latest consensus vote.</p>
-                           </td>
+                           <td><span class="bold"><strong>pumba-stop</strong></span></td>
+                           <td>Stop every katzenpost_pumba_* chaos container.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>run-ping</strong></span></p>
-                           </td>
-                           <td>Send a ping over the test network.</td>
+                           <td><span class="bold"><strong>status</strong></span></td>
+                           <td>Show testnet consensus status.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>clean-bin</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Stop all components and delete binaries.</p>
-                           </td>
+                           <td><span class="bold"><strong>show-latest-vote</strong></span></td>
+                           <td>Does what it says.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>clean-local</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Stop all components, delete binaries, and delete data.</p>
-                           </td>
+                           <td><span class="bold"><strong>run-ping</strong></span></td>
+                           <td>Send a ping over the testnet.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>clean-local-dryrun</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Show what clean-local would delete.</p>
-                           </td>
+                           <td><span class="bold"><strong>clean-bin</strong></span></td>
+                           <td>Stop the test network and delete compiled binaries.</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><span class="bold"><strong>clean</strong></span></p>
-                           </td>
-                           <td>
-                              <p>Same as <span class="bold"><strong>clean-local</strong></span>, but also
-                                 deletes <code class="code">go_deps</code> image.</p>
-                           </td>
+                           <td><span class="bold"><strong>clean-local</strong></span></td>
+                           <td>Stop test network and delete data and binaries.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>clean-local-dryrun</strong></span></td>
+                           <td>Show what <span class="bold"><strong>clean-local</strong></span> would
+                              delete.</td>
+                        </tr>
+                        <tr>
+                           <td><span class="bold"><strong>clean</strong></span></td>
+                           <td>Delete all of the above, as well as go_deps images.</td>
                         </tr>
                      </tbody>
                   </table>
@@ -319,15 +400,17 @@ author: ["David Robinson", "David Stainton"]
                <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make start</strong></span></pre>
                <p>Subsequent runs of <span class="command"><strong>make start</strong></span> either start or restart the
                   network without building the components from scratch. The exception to this is when
-                  you delete any of the Katzenpost binaries (dirauth.alpine, server.alpine, etc.).
-                  In that case, <span class="command"><strong>make start</strong></span> rebuilds just the parts of the network
-                  dependent on the deleted binary. For more information about the files created during
-                  the Docker build, see <a class="xref" href="#topology" title="Network topology and components">the section called &#x201c;Network topology and components&#x201d;</a>.</p>
+                  you delete any of the
+                  Katzenpost
+                  binaries (dirauth.alpine, server.alpine, etc.). In that case, <span class="command"><strong>make
+                        start</strong></span> rebuilds just the parts of the network dependent on the deleted
+                  binary. For more information about the files created during the Docker build, see
+                  <a class="xref" href="#topology" title="Network topology and components">the section called &#x201c;Network topology and components&#x201d;</a>.</p>
                <p></p>
                <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                   <table border="0" summary="Note">
                      <tr>
-                        <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                        <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                         <th align="left">Note</th>
                      </tr>
                      <tr>
@@ -337,13 +420,16 @@ author: ["David Robinson", "David Stainton"]
                            <div class="itemizedlist">
                               <ul class="itemizedlist" style="list-style-type: disc; ">
                                  <li class="listitem">
-                                    <p>If you are using Podman (recommended), no superuser privileges are required.
-                                       Simply run <span class="command"><strong>make start</strong></span> as a regular user.</p>
+                                    <p>If you are using Podman (recommended), no superuser privileges are
+                                       required. Simply run <span class="command"><strong>make start</strong></span> as a regular
+                                       user.</p>
                                  </li>
                                  <li class="listitem">
-                                    <p>If you intend to use Docker instead of Podman, you may need to run <span class="command"><strong>make</strong></span>
-                                       as superuser depending on your Docker configuration. You can override the automatic
-                                       Podman selection by adding the argument <span class="command"><strong>docker=docker</strong></span> to the command:
+                                    <p>If you intend to use Docker instead of Podman, you may need to run
+                                       <span class="command"><strong>make</strong></span> as superuser depending on your Docker
+                                       configuration. You can override the automatic Podman selection by adding
+                                       the argument <span class="command"><strong>docker=docker</strong></span> to the command:
+                                       
                                        <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make start docker=docker</strong></span></pre>
                                     </p>
                                  </li>
@@ -358,18 +444,18 @@ author: ["David Robinson", "David Stainton"]
                   the network activity.</p>
                <p>
                   <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make watch</strong></span>
-    ...
-    &lt;output&gt;
-    ...</pre>
+   ...
+   &lt;output&gt;
+   ...</pre>
                </p>
                <p>When installation is complete, the mix servers vote and reach a consensus. You can
                   use the <span class="command"><strong>wait</strong></span> target to wait for the mixnet to get consensus and
                   be ready to use. This can also take several minutes:</p>
                <p>
                   <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make wait</strong></span>
-    ...
-    &lt;output&gt;
-    ...</pre>
+   ...
+   &lt;output&gt;
+   ...</pre>
                </p>
                <p>You can confirm that installation and configuration are complete by issuing the
                   <span class="command"><strong>status</strong></span> command from the same or another terminal. When the
@@ -377,9 +463,10 @@ author: ["David Robinson", "David Stainton"]
                   information similar to the following:</p>
                <p>
                   <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make status</strong></span>
-    ...
-    00:15:15.003 NOTI state: Consensus made for epoch 1851128 with 3/3 signatures: &amp;{Epoch: 1851128 GenesisEpoch: 1851118
-    ...</pre>
+   ...
+   00:15:15.003 NOTI state: Consensus made for epoch 1851128 with \
+   3/3 signatures: &amp;{Epoch: 1851128 GenesisEpoch: 1851118
+   ...</pre>
                </p>
             </div>
             <div class="section">
@@ -399,18 +486,18 @@ author: ["David Robinson", "David Stainton"]
                <p>If the network is functioning properly, the resulting output contains lines
                   similar to the following:</p>
                <pre class="programlisting">19:29:53.541 INFO gateway1_client: sending loop decoy
-    !19:29:54.108 INFO gateway1_client: sending loop decoy
-    19:29:54.632 INFO gateway1_client: sending loop decoy
-    19:29:55.160 INFO gateway1_client: sending loop decoy
-    !19:29:56.071 INFO gateway1_client: sending loop decoy
-    !19:29:59.173 INFO gateway1_client: sending loop decoy
-    !Success rate is 100.000000 percent 10/10)</pre>
+   !19:29:54.108 INFO gateway1_client: sending loop decoy
+   19:29:54.632 INFO gateway1_client: sending loop decoy
+   19:29:55.160 INFO gateway1_client: sending loop decoy
+   !19:29:56.071 INFO gateway1_client: sending loop decoy
+   !19:29:59.173 INFO gateway1_client: sending loop decoy
+   !Success rate is 100.000000 percent 10/10)</pre>
                <p>lf <span class="command"><strong>run-ping</strong></span> fails to receive a reply, it eventually times out
                   with an error message. If this happens, try the command again. </p>
                <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                   <table border="0" summary="Note">
                      <tr>
-                        <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                        <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                         <th align="left">Note</th>
                      </tr>
                      <tr>
@@ -460,36 +547,39 @@ author: ["David Robinson", "David Stainton"]
                            command:</p>
                         <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make clean-bin</strong></span>
     
-    [ -e voting_mixnet ] &amp;&amp; cd voting_mixnet &amp;&amp; DOCKER_HOST=unix:///run/user/1000/podman/podman.sock docker-compose down --remove-orphans; rm -fv running.stamp
-    Stopping voting_mixnet_auth3_1        ... done
-    Stopping voting_mixnet_servicenode1_1 ... done
-    Stopping voting_mixnet_metrics_1      ... done
-    Stopping voting_mixnet_mix3_1         ... done
-    Stopping voting_mixnet_auth2_1        ... done
-    Stopping voting_mixnet_mix2_1         ... done
-    Stopping voting_mixnet_gateway1_1     ... done
-    Stopping voting_mixnet_auth1_1        ... done
-    Stopping voting_mixnet_mix1_1         ... done
-    Removing voting_mixnet_auth3_1        ... done
-    Removing voting_mixnet_servicenode1_1 ... done
-    Removing voting_mixnet_metrics_1      ... done
-    Removing voting_mixnet_mix3_1         ... done
-    Removing voting_mixnet_auth2_1        ... done
-    Removing voting_mixnet_mix2_1         ... done
-    Removing voting_mixnet_gateway1_1     ... done
-    Removing voting_mixnet_auth1_1        ... done
-    Removing voting_mixnet_mix1_1         ... done
-    removed 'running.stamp'
-    rm -vf ./voting_mixnet/*.alpine
-    removed './voting_mixnet/echo_server.alpine'
-    removed './voting_mixnet/fetch.alpine'
-    removed './voting_mixnet/memspool.alpine'
-    removed './voting_mixnet/panda_server.alpine'
-    removed './voting_mixnet/pigeonhole.alpine'
-    removed './voting_mixnet/ping.alpine'
-    removed './voting_mixnet/reunion_katzenpost_server.alpine'
-    removed './voting_mixnet/server.alpine'
-    removed './voting_mixnet/voting.alpine'</pre>
+   [ -e voting_mixnet ] &amp;&amp; cd voting_mixnet &amp;&amp; \
+      DOCKER_HOST=unix:///run/user/1000/podman/podman.sock \
+      docker-compose down \
+      --remove-orphans; rm -fv running.stamp
+   Stopping voting_mixnet_auth3_1        ... done
+   Stopping voting_mixnet_servicenode1_1 ... done
+   Stopping voting_mixnet_metrics_1      ... done
+   Stopping voting_mixnet_mix3_1         ... done
+   Stopping voting_mixnet_auth2_1        ... done
+   Stopping voting_mixnet_mix2_1         ... done
+   Stopping voting_mixnet_gateway1_1     ... done
+   Stopping voting_mixnet_auth1_1        ... done
+   Stopping voting_mixnet_mix1_1         ... done
+   Removing voting_mixnet_auth3_1        ... done
+   Removing voting_mixnet_servicenode1_1 ... done
+   Removing voting_mixnet_metrics_1      ... done
+   Removing voting_mixnet_mix3_1         ... done
+   Removing voting_mixnet_auth2_1        ... done
+   Removing voting_mixnet_mix2_1         ... done
+   Removing voting_mixnet_gateway1_1     ... done
+   Removing voting_mixnet_auth1_1        ... done
+   Removing voting_mixnet_mix1_1         ... done
+   removed 'running.stamp'
+   rm -vf ./voting_mixnet/*.alpine
+   removed './voting_mixnet/echo_server.alpine'
+   removed './voting_mixnet/fetch.alpine'
+   removed './voting_mixnet/memspool.alpine'
+   removed './voting_mixnet/panda_server.alpine'
+   removed './voting_mixnet/pigeonhole.alpine'
+   removed './voting_mixnet/ping.alpine'
+   removed './voting_mixnet/reunion_katzenpost_server.alpine'
+   removed './voting_mixnet/server.alpine'
+   removed './voting_mixnet/voting.alpine'</pre>
                         <p>This command leaves in place the cryptographic keys, the state data, and
                            the logs.</p>
                      </li>
@@ -505,31 +595,34 @@ author: ["David Robinson", "David Stainton"]
                            command:</p>
                         <pre class="programlisting"><code class="prompt">~/katzenpost/docker$ </code><span class="command"><strong>make clean-local</strong></span>
                         
-    [ -e voting_mixnet ] &amp;&amp; cd voting_mixnet &amp;&amp; DOCKER_HOST=unix:///run/user/1000/podman/podman.sock docker-compose down --remove-orphans; rm -fv running.stamp
-    Removing voting_mixnet_mix2_1         ... done
-    Removing voting_mixnet_auth1_1        ... done
-    Removing voting_mixnet_auth2_1        ... done
-    Removing voting_mixnet_gateway1_1     ... done
-    Removing voting_mixnet_mix1_1         ... done
-    Removing voting_mixnet_auth3_1        ... done
-    Removing voting_mixnet_mix3_1         ... done
-    Removing voting_mixnet_servicenode1_1 ... done
-    Removing voting_mixnet_metrics_1      ... done
-    removed 'running.stamp'
-    rm -vf ./voting_mixnet/*.alpine
-    removed './voting_mixnet/echo_server.alpine'
-    removed './voting_mixnet/fetch.alpine'
-    removed './voting_mixnet/memspool.alpine'
-    removed './voting_mixnet/panda_server.alpine'
-    removed './voting_mixnet/pigeonhole.alpine'
-    removed './voting_mixnet/reunion_katzenpost_server.alpine'
-    removed './voting_mixnet/server.alpine'
-    removed './voting_mixnet/voting.alpine'
-    git clean -f -x voting_mixnet
-    Removing voting_mixnet/
-    git status .
-    On branch main
-    Your branch is up to date with 'origin/main'.</pre>
+   [ -e voting_mixnet ] &amp;&amp; cd voting_mixnet &amp;&amp; \
+      DOCKER_HOST=unix:///run/user/1000/podman/podman.sock \
+      docker-compose down \
+      --remove-orphans; rm -fv running.stamp
+   Removing voting_mixnet_mix2_1         ... done
+   Removing voting_mixnet_auth1_1        ... done
+   Removing voting_mixnet_auth2_1        ... done
+   Removing voting_mixnet_gateway1_1     ... done
+   Removing voting_mixnet_mix1_1         ... done
+   Removing voting_mixnet_auth3_1        ... done
+   Removing voting_mixnet_mix3_1         ... done
+   Removing voting_mixnet_servicenode1_1 ... done
+   Removing voting_mixnet_metrics_1      ... done
+   removed 'running.stamp'
+   rm -vf ./voting_mixnet/*.alpine
+   removed './voting_mixnet/echo_server.alpine'
+   removed './voting_mixnet/fetch.alpine'
+   removed './voting_mixnet/memspool.alpine'
+   removed './voting_mixnet/panda_server.alpine'
+   removed './voting_mixnet/pigeonhole.alpine'
+   removed './voting_mixnet/reunion_katzenpost_server.alpine'
+   removed './voting_mixnet/server.alpine'
+   removed './voting_mixnet/voting.alpine'
+   git clean -f -x voting_mixnet
+   Removing voting_mixnet/
+   git status .
+   On branch main
+   Your branch is up to date with 'origin/main'.</pre>
                      </li>
                      <li class="listitem">
                         <p><span class="command"><strong>clean</strong></span></p>
@@ -571,7 +664,7 @@ author: ["David Robinson", "David Stainton"]
             <div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;">
                <table border="0" summary="Warning">
                   <tr>
-                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Warning]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/warning.png"></td>
+                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Warning]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/warning.png"></td>
                      <th align="left">Warning</th>
                   </tr>
                   <tr>
@@ -584,11 +677,45 @@ author: ["David Robinson", "David Stainton"]
             </div>
             <p>The following diagram illustrates the components and their network interactions. The
                gray blocks represent nodes, and the arrows represent information transfer. </p>
-            <div class="figure"><a name="d58e445"></a><p class="title"><b>Figure&nbsp;1.&nbsp;Test network topology</b></p>
+            <div class="figure"><a name="d58e587"></a><p class="title"><b>Figure&nbsp;1.&nbsp;Test network topology</b></p>
                <div class="figure-contents">
-                  <div class="mediaobject"><img src="pix/katzenpost-docker.png"></div>
+                  <div class="mediaobject"><img src="pix/katzenpost-docker-2026.png"></div>
                </div>
-            </div><br class="figure-break"><p>On the left, the <span class="bold"><strong>Client</strong></span> transmits a message (shown by
+            </div><br class="figure-break"><p><a class="link" href="https://katzenpost.network/docs/admin_guide/pix/katzenpost-docker-2026.png" target="_blank">Enlarge diagram</a></p>
+            <p>The diagram legend shows types of software entity, each tied to a unique
+               binary. 
+               <div class="itemizedlist">
+                  <ul class="itemizedlist" style="list-style-type: disc; ">
+                     <li class="listitem">
+                        <p><span class="emphasis"><em>Mix nodes</em></span> (including <span class="emphasis"><em>gateway
+                                 nodes</em></span> and <span class="emphasis"><em>service nodes</em></span>, which differ
+                           only in configuration) form the core of the mix network. Gateway nodes
+                           control data traffic between the Internet and the mixnet. Service nodes
+                           perform automatic or user-driven operations that involve reading, writing,
+                           or processing data. The generic mix nodes are logically logically
+                           distributed across three layers of data mixing, recombination, and random
+                           latency. All three mix-node varieties perform mix operations on the data
+                           traversing them.</p>
+                     </li>
+                     <li class="listitem">
+                        <p><span class="emphasis"><em>Replicas</em></span> are persistent databases.</p>
+                     </li>
+                     <li class="listitem">
+                        <p><span class="emphasis"><em>Directory authorities</em></span> track and validate the hosts
+                           running on the mix network. By agreeing on a <span class="emphasis"><em>consensus</em></span>,
+                           they provide a public key infrastructure (PKI) that enable hosts to find and
+                           authenticate each other.</p>
+                     </li>
+                     <li class="listitem">
+                        <p><span class="emphasis"><em>Clients</em></span> are applications outside the mix network that
+                           communicate with it through the gateway. Examples include simple tools, such
+                           as the ping utility, as well as more complex applications, such as text or
+                           audio chat programs.</p>
+                     </li>
+                  </ul>
+               </div>
+            </p>
+            <p>On the left, the <span class="bold"><strong>Client</strong></span> transmits a message (shown by
                purple arrows) through the <span class="bold"><strong>Gateway node</strong></span>, across three
                <span class="bold"><strong>mix node</strong></span> layers, to the <span class="bold"><strong>Service node</strong></span>. The <span class="bold"><strong>Service node</strong></span>
                processes the request and responds with a reply (shown by the green arrows) that
@@ -604,8 +731,10 @@ author: ["David Robinson", "David Stainton"]
                in
                the following table. Note that all nodes share the same IP address (127.0.0.1, i.e.,
                localhost), but are accessed through different ports. Each node type links to additional
-               information in <a class="link" href="https://katzenpost.network/docs/admin_guide/components.html" target="_top">Components and configuration of the Katzenpost mixnet</a>.</p>
-            <div class="table"><a name="d58e501"></a><p class="title"><b>Table&nbsp;2.&nbsp;Table 2: Test mixnet hosts</b></p>
+               information in <a class="link" href="https://katzenpost.network/docs/admin_guide/components.html" target="_top">Components
+                  and configuration of the Katzenpost
+                  mixnet</a>.</p>
+            <div class="table"><a name="d58e678"></a><p class="title"><b>Table&nbsp;2.&nbsp;Table 2: Test mixnet hosts</b></p>
                <div class="table-contents">
                   <table class="table" border="1">
                      <colgroup>
@@ -627,11 +756,12 @@ author: ["David Robinson", "David Stainton"]
                      <tbody>
                         <tr>
                            <td rowspan="3">
-                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-dirauth" target="_top">Directory authority</a></p>
+                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-dirauth" target="_top">Directory
+                                    authority</a></p>
                            </td>
                            <td>auth1</td>
                            <td>Dirauth1</td>
-                           <td rowspan="8">
+                           <td rowspan="15">
                               <p>127.0.0.1 (localhost)</p>
                            </td>
                            <td>
@@ -657,26 +787,47 @@ author: ["David Robinson", "David Stainton"]
                            </td>
                         </tr>
                         <tr>
-                           <td><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-gateway" target="_top">Gateway node</a></td>
+                           <td><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-gateway" target="_top">Gateway
+                                 node</a></td>
                            <td>gateway1</td>
                            <td>Gateway node</td>
                            <td>30004</td>
                         </tr>
                         <tr>
-                           <td>
-                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-service" target="_top">Service node</a></p>
+                           <td rowspan="3">
+                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-service" target="_top">Service
+                                    node</a></p>
                            </td>
                            <td>
                               <p>servicenode1</p>
                            </td>
-                           <td>Service node</td>
+                           <td>Service
+                              node
+                              1</td>
                            <td>
                               <p>30006 </p>
                            </td>
                         </tr>
                         <tr>
+                           <td>
+                              <p>servicenode2</p>
+                           </td>
+                           <td>Service
+                              node 2</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                           <td>
+                              <p>servicenode3</p>
+                           </td>
+                           <td>Service
+                              node 3</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
                            <td rowspan="3">
-                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-mix" target="_top">Mix node</a></p>
+                              <p><a class="link" href="https://katzenpost.network/docs/admin_guide/components.html#intro-mix" target="_top">Mix
+                                    node</a></p>
                            </td>
                            <td>
                               <p>mix1</p>
@@ -704,6 +855,32 @@ author: ["David Robinson", "David Stainton"]
                               <p>30012</p>
                            </td>
                         </tr>
+                        <tr>
+                           <td rowspan="5">Replica</td>
+                           <td>replica1</td>
+                           <td>Replica 1</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                           <td>replica2</td>
+                           <td>Replica 2</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                           <td>replica3</td>
+                           <td>Replica 3</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                           <td>replica4</td>
+                           <td>Replica 4</td>
+                           <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                           <td>replica5</td>
+                           <td>Replica 5</td>
+                           <td>&nbsp;</td>
+                        </tr>
                      </tbody>
                   </table>
                </div>
@@ -711,107 +888,265 @@ author: ["David Robinson", "David Stainton"]
                <div class="titlepage">
                   <div>
                      <div>
-                        <h3 class="title"><a name="d58e584"></a>The Docker file tree</h3>
+                        <h3 class="title"><a name="d58e830"></a>The test network file tree</h3>
                      </div>
                   </div>
                </div>
-               <p>The following <a class="link" href="https://manpages.debian.org/bookworm/tree/tree.1.en.html" target="_top">tree</a>
-                  output shows the location, relative to the <code class="filename">katzenpost</code>
-                  repository root, of the files created by the Docker build. During testing and use,
-                  you would normally touch only the TOML configuration file associated with each node,
-                  as highlighted in the listing. For help in understanding these files and a complete
-                  list of configuration options, follow the links in <span class="guilabel">Table 2: Test mixnet
-                     hosts</span>.</p>
-               <pre class="programlisting">katzenpost/docker/voting_mixnet/
-|---<span class="bold"><strong>auth1</strong></span>
-|&nbsp;&nbsp; |---<span class="bold"><strong>authority.toml</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|&nbsp;&nbsp; |---persistence.db
-|---<span class="bold"><strong>auth2</strong></span>
-|&nbsp;&nbsp; |---<span class="bold"><strong>authority.toml</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|&nbsp;&nbsp; |---persistence.db
-|---<span class="bold"><strong>auth3</strong></span>
-|&nbsp;&nbsp; |---<span class="bold"><strong>authority.toml</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|&nbsp;&nbsp; |---persistence.db
-|---client
-|&nbsp;&nbsp; |---client.toml
-|---client2
-|&nbsp;&nbsp; |---client.toml
-|---dirauth.alpine
-|---docker-compose.yml
-|---echo_server.alpine
-|---fetch.alpine
-|---<span class="bold"><strong>gateway1</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---<span class="bold"><strong>katzenpost.toml</strong></span>
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|&nbsp;&nbsp; |---management_sock
-|&nbsp;&nbsp; |---spool.db
-|&nbsp;&nbsp; |---users.db
-|---memspool.alpine
-|---<span class="bold"><strong>mix1</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---<span class="bold"><strong>katzenpost.toml</strong></span>
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|---<span class="bold"><strong>mix2</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---<span class="bold"><strong>katzenpost.toml</strong></span>
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|---<span class="bold"><strong>mix3</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---<span class="bold"><strong>katzenpost.toml</strong></span>
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|---panda_server.alpine
-|---pigeonhole.alpine
-|---ping.alpine
-|---prometheus.yml
-|---proxy_client.alpine
-|---proxy_server.alpine
-|---running.stamp
-|---server.alpine
-|---<span class="bold"><strong>servicenode1</strong></span>
-|&nbsp;&nbsp; |---identity.private.pem
-|&nbsp;&nbsp; |---identity.public.pem
-|&nbsp;&nbsp; |---katzenpost.log
-|&nbsp;&nbsp; |---<span class="bold"><strong>katzenpost.toml</strong></span>
-|&nbsp;&nbsp; |---link.private.pem
-|&nbsp;&nbsp; |---link.public.pem
-|&nbsp;&nbsp; |---management_sock
-|&nbsp;&nbsp; |---map.storage
-|&nbsp;&nbsp; |---memspool.13.log
-|&nbsp;&nbsp; |---memspool.storage
-|&nbsp;&nbsp; |---panda.25.log
-|&nbsp;&nbsp; |---panda.storage
-|&nbsp;&nbsp; |---pigeonHole.19.log
-|&nbsp;&nbsp; |---proxy.31.log
-|---voting_mixnet</pre>
-               <p>Examples of complete TOML configuration files are provided in <a class="link" href="https://katzenpost.network/docs/admin_guide/docker-config-appendix.html" target="_top">Appendix: Configuration files from the Docker test mixnet</a>.</p>
+               <p>The following <a class="link" href="https://manpages.debian.org/bookworm/tree/tree.1.en.html" target="_top">tree</a> output shows the location, relative to the
+                  <code class="filename">katzenpost</code> repository root, of the files created by the
+                  Docker build. During testing and use, you would normally touch only the TOML
+                  configuration file associated with each node, as highlighted in the listing. For
+                  help in understanding these files and a complete list of configuration options,
+                  follow the links in <span class="guilabel">Table 2: Test mixnet hosts</span>.</p>
+               <pre class="programlisting">katzenpost/docker/voting_mixnet/ (running)
+
+&#x2502;
+&#x251c;&#x2500;&#x2500; auth1
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; authority.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; persistence.db
+&#x251c;&#x2500;&#x2500; auth2
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; authority.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; persistence.db
+&#x251c;&#x2500;&#x2500; auth3
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; authority.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; persistence.db
+&#x251c;&#x2500;&#x2500; client
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; client.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; thinclient.toml
+&#x251c;&#x2500;&#x2500; courier.alpine
+&#x251c;&#x2500;&#x2500; dirauth.alpine
+&#x251c;&#x2500;&#x2500; docker-compose.yml
+&#x251c;&#x2500;&#x2500; echo_server.alpine
+&#x251c;&#x2500;&#x2500; fetch.alpine
+&#x251c;&#x2500;&#x2500; gateway1
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; management_sock
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; selfcheck.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; spool.db
+&#x251c;&#x2500;&#x2500; kpclientd.alpine
+&#x251c;&#x2500;&#x2500; mix1
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; mix2
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; mix3
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; mixnet-alpine
+&#x251c;&#x2500;&#x2500; proxy_client.alpine
+&#x251c;&#x2500;&#x2500; proxy_server.alpine
+&#x251c;&#x2500;&#x2500; replica1
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-boxes.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-metadata.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; replica2
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-boxes.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-metadata.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; replica3
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-boxes.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-metadata.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; replica4
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-boxes.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-metadata.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; replica5
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.483.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.484.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-boxes.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica-metadata.db
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 000002.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; CURRENT
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; LOCK
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; MANIFEST-000001
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; OPTIONS-000003
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; replica.toml
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; replica.alpine
+&#x251c;&#x2500;&#x2500; running.stamp
+&#x251c;&#x2500;&#x2500; server.alpine
+&#x251c;&#x2500;&#x2500; servicenode1
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 23.courier.socket
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.toml
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; management_sock
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; proxy.30.log
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; servicenode2
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 23.courier.socket
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.toml
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; management_sock
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; proxy.31.log
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x251c;&#x2500;&#x2500; servicenode3
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; 23.courier.socket
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.log
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; courier.toml
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; identity.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.log
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; katzenpost.toml
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.private.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; link.public.pem
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; management_sock
+&#x2502;&nbsp;&nbsp; &#x251c;&#x2500;&#x2500; proxy.30.log
+&#x2502;&nbsp;&nbsp; &#x2514;&#x2500;&#x2500; selfcheck.toml
+&#x2514;&#x2500;&#x2500; thinclient
+</pre>
+               <p>Examples of complete TOML configuration files are provided in <a class="link" href="https://katzenpost.network/docs/admin_guide/docker-config-appendix.html" target="_top">Appendix:
+                     Configuration files from the Docker test
+                     mixnet</a>.</p>
             </div>
          </div>
       </div>

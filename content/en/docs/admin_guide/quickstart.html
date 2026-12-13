@@ -2,14 +2,15 @@
 title: 
 linkTitle: "Quickstart" 
 description: "" 
+author:  
 url: "docs/admin_guide/quickstart.html" 
-date: "2025-03-05T16:03:14.469151661-08:00"
+date: "2026-12-09T12:34:35.483145785-08:00"
 draft: false 
 slug: "" 
 layout: "" 
 type: "" 
-weight: 1
-author: ["David Robinson", "David Stainton"]
+weight: 1 
+version: 
 ---
 <!DOCTYPE HTML>
 <html xmlns:ng="http://docbook.org/docbook-ng">
@@ -58,8 +59,8 @@ author: ["David Robinson", "David Stainton"]
                   <div class="table-contents">
                      <table class="table" summary="Systemd control commands for Katzenpost" border="1">
                         <colgroup>
-                           <col width="272.25pt" class="c1">
-                           <col width="378pt" class="c2">
+                           <col class="c1">
+                           <col class="c2">
                         </colgroup>
                         <thead>
                            <tr>
@@ -142,8 +143,8 @@ author: ["David Robinson", "David Stainton"]
                   <div class="table-contents">
                      <table class="table" summary="Command options for the Katzenpost server binaries" border="1">
                         <colgroup>
-                           <col width="153.75pt" class="c1">
-                           <col width="514.5pt" class="c2">
+                           <col class="c1">
+                           <col class="c2">
                         </colgroup>
                         <thead>
                            <tr>
@@ -164,10 +165,11 @@ author: ["David Robinson", "David Stainton"]
                                  <p>Run <span class="command"><strong>katzenpost-mixserver -h</strong></span> for options.</p>
                                  <pre class="programlisting"><code class="prompt">$ </code>katzenpost-mixserver -h
 Usage of katzenpost-mixserver:
-  -f string
-    	Path to the authority config file. (default "katzenpost.toml")
-  -g	Generate the keys and exit immediately.
-  -v	Get version info.</pre>
+   -f   string
+        Path to the authority config file. 
+        (default "katzenpost.toml")
+   -g   Generate the keys and exit immediately.
+   -v   Get version info.</pre>
                                  <p>The <code class="code"><span class="bold"><strong>-f</strong></span></code> parameter can
                                     be used to specify a customized path and filename for the server
                                     configuration file, which is typically
@@ -187,10 +189,11 @@ Usage of katzenpost-mixserver:
                                  <p>Run <span class="command"><strong>katzenpost-authority -h</strong></span> for options.</p>
                                  <pre class="programlisting"><code class="prompt">$ </code>katzenpost-authority -h
 Usage of katzenpost-authority:
-  -f string
-    	Path to the authority config file. (default "authority.toml")
-  -g	Generate the keys and exit immediately.
-  -v	Get version info.</pre>
+   -f   string
+        Path to the authority config file. 
+        (default "authority.toml")
+   -g   Generate the keys and exit immediately.
+   -v   Get version info.</pre>
                                  <p>The <code class="code"><span class="bold"><strong>-f</strong></span></code> parameter can
                                     be used to specify a customized path and filename for the server
                                     configuration file, which is typically

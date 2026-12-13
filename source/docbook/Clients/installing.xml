@@ -72,8 +72,8 @@
                 </listitem>
             </itemizedlist></para>
     </section>
-    <section>
-        <title>Getting ready: The &program_name; client daemon</title>
+    <section xml:id="install-kpclientd">
+        <title xml:id="install-kpclientd.title">Getting ready: The &program_name; client daemon</title>
         <para>All &program_name; chat clients require a local daemon to be running,
                 <filename>kpclientd</filename>. The daemon acts as a bridge between clients and the
             mixnet, handling network connections, performing encryption and decryption, and
@@ -92,10 +92,10 @@
                 <step>
                     <para>Download the latest <filename>&kpclientd_binary;</filename>
                         APK file. On the <link xlink:href="&baseURL;"
-                            >&program_name; website homepage</link>, choose <guilabel>Download a
-                            client</guilabel>, find the <guilabel>Android</guilabel> section, find
-                        the <guilabel>kpclientd-android </guilabel>section, and then choose
-                            <guilabel>Phone APK</guilabel>.</para>
+                            >&program_name; website homepage</link>, choose <emphasis role="bold">Download a
+                            client</emphasis>, find the <emphasis role="bold">Android</emphasis> section, find
+                        the <emphasis role="bold">kpclientd-android </emphasis>section, and then choose
+                            <emphasis role="bold">Phone APK</emphasis>.</para>
                 </step>
                 <step>
                     <para>Locate the downloaded file in <filename>Downloads</filename> and tap on it
@@ -106,7 +106,7 @@
                         permissions as needed.</para>
                 </step>
                 <step>
-                    <para>The app initially displays <guilabel>Daemon is stopped</guilabel>. Tap on
+                    <para>The app initially displays <emphasis role="bold">Daemon is stopped</emphasis>. Tap on
                         the white triangle to start the daemon.</para>
                 </step>
             </procedure></para>
@@ -118,9 +118,9 @@
                 <step>
                     <para>Download the latest <filename>&kpclientd_binary;</filename> DEB file. On
                         the <link xlink:href="&baseURL;">&program_name; website homepage</link>,
-                        choose <guilabel>Download a client</guilabel>, find the <guilabel>Linux
-                            desktop</guilabel> section, find the <guilabel>kpclientd</guilabel>
-                        section, and then choose <guilabel>.deb</guilabel>.</para>
+                        choose <emphasis role="bold">Download a client</emphasis>, find the <emphasis role="bold">Linux
+                            desktop</emphasis> section, find the <emphasis role="bold">kpclientd</emphasis>
+                        section, and then choose <emphasis role="bold">.deb</emphasis>.</para>
                 </step>
                 <step>
                     <para>With root permissions, install the downloaded daemon
@@ -175,10 +175,10 @@ Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connecte
                 <step>
                     <para>Download the latest <filename>&desktop_chat_client_binary;</filename> APK
                         file. On the <link xlink:href="&baseURL;">&program_name;
-                            website homepage</link>, choose <guilabel>Download a client</guilabel>,
-                        find the <guilabel>Android</guilabel> section, find the <emphasis
+                            website homepage</link>, choose <emphasis role="bold">Download a client</emphasis>,
+                        find the <emphasis role="bold">Android</emphasis> section, find the <emphasis
                             role="bold">hushphone</emphasis> section, and then choose
-                            <guilabel>Phone APK</guilabel>.</para>
+                            <emphasis role="bold">Phone APK</emphasis>.</para>
                 </step>
                 <step>
                     <para>Locate the downloaded file in <filename>Downloads</filename> and tap on it
@@ -193,10 +193,10 @@ Nov 22 16:26:35 xxxx kpclientd[2227868]: 16:26:35.148 NOTI client/conn: Connecte
                     <para>Download the latest <filename>&desktop_chat_client_binary;</filename> DEB
                         file for your Linux distribution. On the <link
                             xlink:href="&baseURL;">&program_name; website
-                            homepage</link>, choose <guilabel>Download a client</guilabel>, find the
-                            <guilabel>Linux desktop</guilabel> section, find the
-                            <guilabel>&desktop_chat_client_binary;</guilabel> section, and then
-                        choose the appropriate <guilabel>.deb</guilabel>. button for your
+                            homepage</link>, choose <emphasis role="bold">Download a client</emphasis>, find the
+                            <emphasis role="bold">Linux desktop</emphasis> section, find the
+                            <emphasis role="bold">&desktop_chat_client_binary;</emphasis> section, and then
+                        choose the appropriate <emphasis role="bold">.deb</emphasis>. button for your
                         system.</para>
                 </step>
                 <step>

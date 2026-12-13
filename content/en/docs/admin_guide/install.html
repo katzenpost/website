@@ -2,14 +2,15 @@
 title: 
 linkTitle: "Installation" 
 description: "" 
+author:  
 url: "docs/admin_guide/install.html" 
-date: "2025-03-05T16:03:38.40182947-08:00"
+date: "2026-12-09T12:34:31.199964363-08:00"
 draft: "false" 
 slug: "" 
 layout: "" 
 type: "" 
-weight: 5
-author: ["David Robinson", "David Stainton"]
+weight: 5 
+version: 
 ---
 <!DOCTYPE HTML>
 <html xmlns:ng="http://docbook.org/docbook-ng">
@@ -95,7 +96,7 @@ author: ["David Robinson", "David Stainton"]
                            </p>
                         </li>
                         <li class="step">
-                           <p>Get the latest tagged commit of the Katzenpost with the following
+                           <p>Get the latest tagged commit of the Katzenpostwith the following
                               commands.</p>
                            <pre class="programlisting"><code class="prompt">$ </code><span class="command"><strong>git fetch --tags</strong></span><code class="prompt">$ </code><span class="command"><strong>tag=$(git describe --tags `git rev-list --tags --max-count=1`)</strong></span><code class="prompt">$ </code><span class="command"><strong>git checkout $tag</strong></span></pre>
                         </li>
@@ -122,7 +123,7 @@ author: ["David Robinson", "David Stainton"]
                   <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                      <table border="0" summary="Note">
                         <tr>
-                           <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                           <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                            <th align="left">Note</th>
                         </tr>
                         <tr>
@@ -195,7 +196,7 @@ author: ["David Robinson", "David Stainton"]
             <div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
                <table border="0" summary="Note">
                   <tr>
-                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen%20XML%20Editor%2027/frameworks/docbook/css/img/note.png"></td>
+                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="file:/home/usr/local/Oxygen_XML_Editor_28/frameworks/docbook/css/img/note.png"></td>
                      <th align="left">Note</th>
                   </tr>
                   <tr>
@@ -342,7 +343,8 @@ IPAccounting=yes
 Type=simple
 User=katzenpost-mixserver
 WorkingDirectory=/var/lib/katzenpost-mixserver
-ExecStart=/usr/local/bin/katzenpost-mixserver -f /etc/katzenpost-mixserver/katzenpost.toml
+ExecStart=/usr/local/bin/katzenpost-mixserver  \
+   -f /etc/katzenpost-mixserver/katzenpost.toml
 PrivateTmp=yes
 NoNewPrivileges=yes
 # RestartSec=5
@@ -364,7 +366,8 @@ Type=simple
 IPAccounting=yes
 User=katzenpost-authority
 WorkingDirectory=/var/lib/katzenpost-authority
-ExecStart=/usr/local/bin/katzenpost-authority -f /etc/katzenpost-authority/authority.toml
+ExecStart=/usr/local/bin/katzenpost-authority \
+   -f /etc/katzenpost-authority/authority.toml
 PrivateTmp=yes
 NoNewPrivileges=yes
 Restart=on-failure

@@ -35,10 +35,10 @@
 -->
    
     <xi:include href="quickstart.xml"></xi:include> 
-    <xi:include href="install.xml"></xi:include>
-    <xi:include href="components.xml"></xi:include>    
-    <xi:include href="docker.xml"></xi:include>
+    <xi:include href="install.xml"/>
+    <xi:include href="components.xml"/>    
+    <xi:include href="docker.xml"/>
     <xi:include href="nat.xml"></xi:include>    
-    <xi:include href="docker-config-appendix.xml"></xi:include>
+    <xi:include href="docker-config-appendix.xml"/>
 
 </book> 

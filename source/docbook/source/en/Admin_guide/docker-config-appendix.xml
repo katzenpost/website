@@ -41,221 +41,341 @@
                 <title xml:id="dirauth-config.title">Directory authority</title>
             </info>
             
-            <para>Source: <filename>../katzenpost/docker/voting_mixnet/auth1/authority.toml</filename></para>
+            <para>Source:
+    <filename>../katzenpost/docker/mixnet-alpine/auth1/authority.toml</filename></para>
     
             <programlisting>[Server]
- Identifier = "auth1"
- WireKEMScheme = "xwing"
- PKISignatureScheme = "Ed448-Dilithium3"
- Addresses = ["tcp://127.0.0.1:30001"]
- DataDir = "/voting_mixnet/auth1"
+  Identifier = "auth1"
+  WireKEMScheme = "KYBER768-X25519"
+  PKISignatureScheme = "Ed25519"
+  EpochDuration = "2m0s"
+  Addresses = ["tcp://auth1:1000"]
+  DataDir = "/mixnet-alpine/auth1"
+  DialTimeoutSec = 0
+  HandshakeTimeoutSec = 0
+  ResponseTimeoutSec = 0
+  KeepaliveTimeoutSec = 0
+  MaxConsensusSize = 0
+  MaxConcurrentConns = 0
+  MaxConnsPerPeer = 0
+  PersistentPeerConns = false
+  AcceptDescriptorMetadata = false
+  PeerRetryMaxAttempts = 0
+  PeerRetryBaseDelay = "0s"
+  PeerRetryMaxDelay = "0s"
+  PeerRetryJitter = 0.0
+  DisableIPv4 = false
+  DisableIPv6 = false
+  MetricsAddress = "auth1:1001"
+  AllowHostnameAddresses = true
 
 [[Authorities]]
- Identifier = "auth1"
- IdentityPublicKey = \
-   "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nfvcvAfUpeu7lMHjQBw [...] \
-   Gpi8ovBXl9ENIHLwA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
- PKISignatureScheme = "Ed448-Dilithium3"
- LinkPublicKey = "-----BEGIN XWING PUBLIC KEY-----\nsxxS04mftoEmwjxE/w [...] \
-   expP2fbERpGQwVNg==\n-----END XWING PUBLIC KEY-----\n"
- WireKEMScheme = "xwing"
- Addresses = ["tcp://127.0.0.1:30001"]
+  Identifier = "auth1"
+  IdentityPublicKey = \
+    "-----BEGIN ED25519 PUBLIC KEY-----\ns+EtX+j/81Fsv0XK4m [...] \
+    +wpg0Lt3pcPXOqDYLgCmkcxuI=\n-----END ED25519 PUBLIC KEY-----\n"
+  PKISignatureScheme = "Ed25519"
+  LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nq4Y/5D1OSJORM [...] \
+    vNFKVMkGs89d7Tenw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+  WireKEMScheme = "KYBER768-X25519"
+  Addresses = ["tcp://auth1:1000"]
 
 [[Authorities]]
- Identifier = "auth2"
- IdentityPublicKey = \
-   "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\n5nsy6uFQ1782fZ+iYn [...] \
-   Sdr2xoinylYJr/3AA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
- PKISignatureScheme = "Ed448-Dilithium3"
- LinkPublicKey = "-----BEGIN XWING PUBLIC KEY-----\nkQzCJvaS6jg06szLea [...] \
-  PG1Bzx1JwHGFxRBQ==\n-----END XWING PUBLIC KEY-----\n"
- WireKEMScheme = "xwing"
- Addresses = ["tcp://127.0.0.1:30002"]
+  Identifier = "auth2"
+  IdentityPublicKey = \
+    "-----BEGIN ED25519 PUBLIC KEY-----\n8obH9Nxhq [...] \
+    vxp0n0kCxw=\n-----END ED25519 PUBLIC KEY-----\n"
+  PKISignatureScheme = "Ed25519"
+  LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nFMA9h0+hHf9+AHknYg [...] \
+    F1JIqfd3IrgBw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+  WireKEMScheme = "KYBER768-X25519"
+  Addresses = ["tcp://auth2:1002"]
+
+[etc.]
 
 [[Authorities]]
- Identifier = "auth3"
- IdentityPublicKey = \
-   "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nJzkFpS035de1PmA2MM [...] \
-   jo6Z7is9GLs0YxVQA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
- PKISignatureScheme = "Ed448-Dilithium3"
- LinkPublicKey = "-----BEGIN XWING PUBLIC KEY-----\n+pIUsgEGwHa8k4GZcb [...] \
-   1mxoc+4kcgZWuOAg==\n-----END XWING PUBLIC KEY-----\n"
- WireKEMScheme = "xwing"
- Addresses = ["tcp://127.0.0.1:30003"]
+  Identifier = "auth6"
+  IdentityPublicKey = \
+    "-----BEGIN ED25519 PUBLIC KEY-----\nY8ZBiItzQHKbAXj4FfipbaQ8 [...] \
+    jD1OcEkeYC4LEovOQm8=\n-----END ED25519 PUBLIC KEY-----\n"
+  PKISignatureScheme = "Ed25519"
+  LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n4CJDc4q5rKKrt+D [...] \
+    y1jYh2shbcK/7Hwg==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+  WireKEMScheme = "KYBER768-X25519"
+  Addresses = ["tcp://auth6:1010"]
 
 [Logging]
- Disable = false
- File = "katzenpost.log"
- Level = "INFO"
+  Disable = false
+  File = "katzenpost.log"
+  Level = "DEBUG"
 
 [Parameters]
- SendRatePerMinute = 0
- Mu = 0.005
- MuMaxDelay = 1000
- LambdaP = 0.001
- LambdaPMaxDelay = 1000
- LambdaL = 0.0005
- LambdaLMaxDelay = 1000
- LambdaD = 0.0005
- LambdaDMaxDelay = 3000
- LambdaM = 0.0005
- LambdaG = 0.0
- LambdaMMaxDelay = 100
- LambdaGMaxDelay = 100
+  Mu = 0.005
+  LambdaP = 0.001
+  LambdaL = 0.0005
+  LambdaM = 0.0005
+  LambdaR = 0.005
 
 [Debug]
- Layers = 3
- MinNodesPerLayer = 1
- GenerateOnly = false
+  Layers = 3
+  MinNodesPerLayer = 1
+  GenerateOnly = false
+
+[Notice]
+  MinClientVersion = ""
+  ClientNotice = ""
 
 [[Mixes]]
- Identifier = "mix1"
- IdentityPublicKeyPem = "../mix1/identity.public.pem"
+  Identifier = "mix1"
+  IdentityPublicKeyFile = "../mix1/identity.public.pem"
+  IdentityPublicKeyPem = "../mix1/identity.public.pem"
+
 [[Mixes]]
- Identifier = "mix2"
- IdentityPublicKeyPem = "../mix2/identity.public.pem"
+  Identifier = "mix2"
+  IdentityPublicKeyFile = "../mix2/identity.public.pem"
+  IdentityPublicKeyPem = "../mix2/identity.public.pem"
+
+[etc.]
+
 [[Mixes]]
- Identifier = "mix3"
- IdentityPublicKeyPem = "../mix3/identity.public.pem"
+  Identifier = "mix7"
+  IdentityPublicKeyFile = "../mix7/identity.public.pem"
+  IdentityPublicKeyPem = "../mix7/identity.public.pem"
 
 [[GatewayNodes]]
   Identifier = "gateway1"
+  IdentityPublicKeyFile = "../gateway1/identity.public.pem"
   IdentityPublicKeyPem = "../gateway1/identity.public.pem"
+
+[[GatewayNodes]]
+  Identifier = "gateway2"
+  IdentityPublicKeyFile = "../gateway2/identity.public.pem"
+  IdentityPublicKeyPem = "../gateway2/identity.public.pem"
+
+[etc.]
+
+[[GatewayNodes]]
+  Identifier = "gateway5"
+  IdentityPublicKeyFile = "../gateway5/identity.public.pem"
+  IdentityPublicKeyPem = "../gateway5/identity.public.pem"
 
 [[ServiceNodes]]
   Identifier = "servicenode1"
+  IdentityPublicKeyFile = "../servicenode1/identity.public.pem"
   IdentityPublicKeyPem = "../servicenode1/identity.public.pem"
 
+[[ServiceNodes]]
+  Identifier = "servicenode2"
+  IdentityPublicKeyFile = "../servicenode2/identity.public.pem"
+  IdentityPublicKeyPem = "../servicenode2/identity.public.pem"
+
+[[ServiceNodes]]
+  Identifier = "servicenode3"
+  IdentityPublicKeyFile = "../servicenode3/identity.public.pem"
+  IdentityPublicKeyPem = "../servicenode3/identity.public.pem"
+
+[[ServiceNodes]]
+  Identifier = "servicenode4"
+  IdentityPublicKeyFile = "../servicenode4/identity.public.pem"
+  IdentityPublicKeyPem = "../servicenode4/identity.public.pem"
+
+[[StorageReplicas]]
+  Identifier = "replica1"
+  IdentityPublicKeyFile = "../replica1/identity.public.pem"
+  IdentityPublicKeyPem = "../replica1/identity.public.pem"
+  ReplicaID = 0
+
+[[StorageReplicas]]
+  Identifier = "replica2"
+  IdentityPublicKeyFile = "../replica2/identity.public.pem"
+  IdentityPublicKeyPem = "../replica2/identity.public.pem"
+  ReplicaID = 1
+
+[[StorageReplicas]]
+  Identifier = "replica3"
+  IdentityPublicKeyFile = "../replica3/identity.public.pem"
+  IdentityPublicKeyPem = "../replica3/identity.public.pem"
+  ReplicaID = 2
+
+[[StorageReplicas]]
+  Identifier = "replica4"
+  IdentityPublicKeyFile = "../replica4/identity.public.pem"
+  IdentityPublicKeyPem = "../replica4/identity.public.pem"
+  ReplicaID = 3
+
 [Topology]
- [[Topology.Layers]]
-   [[Topology.Layers.Nodes]]
-     Identifier = "mix1"
-     IdentityPublicKeyPem = "../mix1/identity.public.pem"
- [[Topology.Layers]]
-   [[Topology.Layers.Nodes]]
-     Identifier = "mix2"
-     IdentityPublicKeyPem = "../mix2/identity.public.pem"
- [[Topology.Layers]]
-   [[Topology.Layers.Nodes]]
-     Identifier = "mix3"
-     IdentityPublicKeyPem = "../mix3/identity.public.pem"
+
+  [[Topology.Layers]]
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix1"
+      IdentityPublicKeyFile = "../mix1/identity.public.pem"
+      IdentityPublicKeyPem = "../mix1/identity.public.pem"
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix4"
+      IdentityPublicKeyFile = "../mix4/identity.public.pem"
+      IdentityPublicKeyPem = "../mix4/identity.public.pem"
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix7"
+      IdentityPublicKeyFile = "../mix7/identity.public.pem"
+      IdentityPublicKeyPem = "../mix7/identity.public.pem"
+
+  [[Topology.Layers]]
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix2"
+      IdentityPublicKeyFile = "../mix2/identity.public.pem"
+      IdentityPublicKeyPem = "../mix2/identity.public.pem"
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix5"
+      IdentityPublicKeyFile = "../mix5/identity.public.pem"
+      IdentityPublicKeyPem = "../mix5/identity.public.pem"
+
+  [[Topology.Layers]]
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix3"
+      IdentityPublicKeyFile = "../mix3/identity.public.pem"
+      IdentityPublicKeyPem = "../mix3/identity.public.pem"
+
+    [[Topology.Layers.Nodes]]
+      Identifier = "mix6"
+      IdentityPublicKeyFile = "../mix6/identity.public.pem"
+      IdentityPublicKeyPem = "../mix6/identity.public.pem"
 
 [SphinxGeometry]
- PacketLength = 3082
- NrHops = 5
- HeaderLength = 476
- RoutingInfoLength = 410
- PerHopRoutingInfoLength = 82
- SURBLength = 572
- SphinxPlaintextHeaderLength = 2
- PayloadTagLength = 32
- ForwardPayloadLength = 2574
- UserForwardPayloadLength = 2000
- NextNodeHopLength = 65
- SPRPKeyMaterialLength = 64
- NIKEName = "x25519"
- KEMName = ""</programlisting>
+  PacketLength = 3082
+  NrHops = 5
+  HeaderLength = 476
+  RoutingInfoLength = 410
+  PerHopRoutingInfoLength = 82
+  SURBLength = 572
+  SphinxPlaintextHeaderLength = 2
+  PayloadTagLength = 32
+  ForwardPayloadLength = 2574
+  UserForwardPayloadLength = 2000
+  NextNodeHopLength = 65
+  SPRPKeyMaterialLength = 64
+  NIKEName = "x25519"
+  KEMName = ""</programlisting>
 </section>
 <section xml:id="mix-node-config">
     <info>
         <title xml:id="mix-node-config.title">Mix node</title>
     </info>      
-    <para>Source: <filename>../katzenpost/docker/voting_mixnet/mix1/katzenpost.toml</filename></para>
+    <para>Source:
+   <filename>../katzenpost/docker/mixnet-alpine/mix1/katzenpost.toml</filename></para>
     <programlisting>[Server]
- Identifier = "mix1"
- WireKEM = "xwing"
- PKISignatureScheme = "Ed448-Dilithium3"
- Addresses = ["tcp://127.0.0.1:30010", "quic://[::1]:30011"]
- MetricsAddress = "127.0.0.1:30012"
- DataDir = "/voting_mixnet/mix1"
- IsGatewayNode = false
- IsServiceNode = false
+  Identifier = "mix1"
+  WireKEM = "KYBER768-X25519"
+  PKISignatureScheme = "Ed25519"
+  EpochDuration = "2m0s"
+  Addresses = ["tcp://mix1:1043"]
+  BindAddresses = ["tcp://mix1:1043"]
+  MetricsAddress = "mix1:1045"
+  DataDir = "/mixnet-alpine/mix1"
+  IsGatewayNode = false
+  IsServiceNode = false
+  AllowHostnameAddresses = true
+  WaitForConsensusExitOnShutdown = false
+  PersistMixKeysOnShutdown = true
+  PersistMixKeysOnShutdownDir = "/mixnet-alpine/mix1/mixkeys"
 
 [Logging]
- Disable = false
- File = "katzenpost.log"
- Level = "INFO"
+  Disable = false
+  File = "katzenpost.log"
+  Level = "DEBUG"
 
 [PKI]
- [PKI.Voting]
+  [PKI.Voting]
+    MaxConsensusSize = 0
+
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth1"
+      IdentityPublicKey = \
+        "-----BEGIN ED25519 PUBLIC KEY-----\ns+EtX+j/81Fsv0XK4m+wpg0L [...] \
+        t3pcPXOqDYLgCmkcxuI=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nq4Y/5D1OSJ [...] \
+        VYWiuh0PtfgMkGs89d7Tenw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth1:1000"]
+
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth2"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\n8obH9NxhqHk4/1KN/sfYWiu [...] \
+         h0PtfgI4qZvxp0n0kCxw=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nFMA9h0+hHf9+AHknYg [...] \
+        nZz8tuBKtnF1JIqfd3IrgBw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth2:1002"]
+
+[etc.]
 
    [[PKI.Voting.Authorities]]
-     Identifier = "auth1"
-     IdentityPublicKey = \
-      "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nfvcvAfUpeu7lMHjQBw [...] \
-      Gpi8ovBXl9ENIHLwA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-     PKISignatureScheme = "Ed448-Dilithium3"
-     LinkPublicKey = \
-      "-----BEGIN XWING PUBLIC KEY-----\nsxxS04mftoEmwjxE/w [...] \
-      expP2fbERpGQwVNg==\n-----END XWING PUBLIC KEY-----\n"
-     WireKEMScheme = "xwing"
-     Addresses = ["tcp://127.0.0.1:30001"]
-
-    [[PKI.Voting.Authorities]]
-     Identifier = "auth2"
-     IdentityPublicKey = \
-      "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\n5nsy6uFQ1782fZ+iYn [...] \
-      Sdr2xoinylYJr/3AA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-     PKISignatureScheme = "Ed448-Dilithium3"
-     LinkPublicKey = \
-      "-----BEGIN XWING PUBLIC KEY-----\nkQzCJvaS6jg06szLea [...] \
-      PG1Bzx1JwHGFxRBQ==\n-----END XWING PUBLIC KEY-----\n"
-     WireKEMScheme = "xwing"
-     Addresses = ["tcp://127.0.0.1:30002"]
-
-    [[PKI.Voting.Authorities]]
-     Identifier = "auth3"
-     IdentityPublicKey = \
-      "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nJzkFpS035de1PmA2M [...] \
-      jo6Z7is9GLs0YxVQA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-      PKISignatureScheme = "Ed448-Dilithium3"
-     LinkPublicKey = \
-      "-----BEGIN XWING PUBLIC KEY-----\n+pIUsgEGwHa8k4GZcb [...] \
-      1mxoc+4kcgZWuOAg==\n-----END XWING PUBLIC KEY-----\n"
-     WireKEMScheme = "xwing"
-     Addresses = ["tcp://127.0.0.1:30003"]
+      Identifier = "auth6"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\nY8ZBiItzQHKbAXj4Ffipb [...] \
+        aQ8jD1OcEkeYC4LEovOQm8=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n4CJDc4q5rKKrt+DJzb [...] \
+        MgpoWoP7\nkOtZOay1jYh2shbcK/7Hwg==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth6:1010"]
 
 [Management]
- Enable = false
- Path = "/voting_mixnet/mix1/management_sock"
+  Enable = false
+  Path = "/mixnet-alpine/mix1/management_sock"
 
 [SphinxGeometry]
- PacketLength = 3082
- NrHops = 5
- HeaderLength = 476
- RoutingInfoLength = 410
- PerHopRoutingInfoLength = 82
- SURBLength = 572
- SphinxPlaintextHeaderLength = 2
- PayloadTagLength = 32
- ForwardPayloadLength = 2574
- UserForwardPayloadLength = 2000
- NextNodeHopLength = 65
- SPRPKeyMaterialLength = 64
- NIKEName = "x25519"
- KEMName = ""
+  PacketLength = 3082
+  NrHops = 5
+  HeaderLength = 476
+  RoutingInfoLength = 410
+  PerHopRoutingInfoLength = 82
+  SURBLength = 572
+  SphinxPlaintextHeaderLength = 2
+  PayloadTagLength = 32
+  ForwardPayloadLength = 2574
+  UserForwardPayloadLength = 2000
+  NextNodeHopLength = 65
+  SPRPKeyMaterialLength = 64
+  NIKEName = "x25519"
+  KEMName = ""
 
 [Debug]
- NumSphinxWorkers = 16
- NumServiceWorkers = 3
- NumGatewayWorkers = 3
- NumKaetzchenWorkers = 3
- SchedulerExternalMemoryQueue = false
- SchedulerQueueSize = 0
- SchedulerMaxBurst = 16
- UnwrapDelay = 250
- GatewayDelay = 500
- ServiceDelay = 500
- KaetzchenDelay = 750
- SchedulerSlack = 150
- SendSlack = 50
- DecoySlack = 15000
- ConnectTimeout = 60000
- HandshakeTimeout = 30000
- ReauthInterval = 30000
- SendDecoyTraffic = false
- DisableRateLimit = false
- GenerateOnly = false</programlisting>
+  NumSphinxWorkers = 0
+  NumServiceWorkers = 0
+  NumGatewayWorkers = 0
+  NumKaetzchenWorkers = 0
+  SchedulerExternalMemoryQueue = false
+  SchedulerQueueSize = 0
+  MixMaxDelayFallback = 27632
+  SchedulerMaxBurst = 0
+  UnwrapDelay = 250
+  GatewayDelay = 500
+  ServiceDelay = 500
+  KaetzchenDelay = 750
+  SchedulerSlack = 450
+  SendSlack = 50
+  DecoySlack = 15000
+  ConnectTimeout = 60000
+  HandshakeTimeout = 3000
+  ReauthInterval = 30000
+  SendDecoyTraffic = false
+  DisableRateLimit = false
+  DisableServicePreDelay = false
+  ServicePreDelayQueueSize = 0
+  MaxClientConns = 1024
+  MaxPeerConns = 1024
+  MaxConnsPerIP = 64
+  MaxLoopbackConns = 1024
+  GenerateOnly = false</programlisting>
     </section>
     <section xml:id="gateway-node-config">
         <info>
@@ -263,271 +383,383 @@
         </info>       
         <para>Source: <filename>../katzenpost/docker/voting_mixnet/gateway1/katzenpost.toml</filename></para>
         <programlisting>[Server]
- Identifier = "gateway1"
- WireKEM = "xwing"
- PKISignatureScheme = "Ed448-Dilithium3"
- Addresses = ["tcp://127.0.0.1:30004", "quic://[::1]:30005", \
-  "onion://thisisjustatestoniontoverifythatconfigandpkiwork.onion:4242"]
- BindAddresses = ["tcp://127.0.0.1:30004", "quic://[::1]:30005"]
- MetricsAddress = "127.0.0.1:30006"
- DataDir = "/voting_mixnet/gateway1"
- IsGatewayNode = true
- IsServiceNode = false
+  Identifier = "gateway1"
+  WireKEM = "KYBER768-X25519"
+  PKISignatureScheme = "Ed25519"
+  EpochDuration = "2m0s"
+  Addresses = ["tcp://gateway1:1012"]
+  BindAddresses = ["tcp://gateway1:1012"]
+  MetricsAddress = "gateway1:1014"
+  DataDir = "/mixnet-alpine/gateway1"
+  IsGatewayNode = true
+  IsServiceNode = false
+  AllowHostnameAddresses = true
+  WaitForConsensusExitOnShutdown = false
+  PersistMixKeysOnShutdown = true
+  PersistMixKeysOnShutdownDir = "/mixnet-alpine/gateway1/mixkeys"
 
 [Logging]
- Disable = false
- File = "katzenpost.log"
- Level = "INFO"
+  Disable = false
+  File = "katzenpost.log"
+  Level = "DEBUG"
 
 [Gateway]
- [Gateway.UserDB]
-  Backend = "bolt"
-  [Gateway.UserDB.Bolt]
-   UserDB = "/voting_mixnet/gateway1/users.db"
- [Gateway.SpoolDB]
-  Backend = "bolt"
- [Gateway.SpoolDB.Bolt]
-  SpoolDB = "/voting_mixnet/gateway1/spool.db"
+  SpoolMaxRecipientBytes = 16777216
+  SpoolMaxBytes = 536870912
 
 [PKI]
- [PKI.Voting]
+  [PKI.Voting]
+    MaxConsensusSize = 0
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth1"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nfvcvAfUpeu7lMHjQBw [...] \
-    Gpi8ovBXl9ENIHLwA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-   PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\nsxxS04mftoEmwjxE/w [...] \
-    expP2fbERpGQwVNg==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30001"]
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth1"
+      IdentityPublicKey = \
+        "-----BEGIN ED25519 PUBLIC KEY-----\ns+EtX+j/81Fsv0XK4m+wpg0L [...] \
+        t3pcPXOqDYLgCmkcxuI=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nq4Y/5D1OSJ [...] \
+        VYWiuh0PtfgMkGs89d7Tenw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth1:1000"]
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth2"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\n5nsy6uFQ1782fZ+iYn [...] \
-    Sdr2xoinylYJr/3AA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-    PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\nkQzCJvaS6jg06szLea [...] \
-    PG1Bzx1JwHGFxRBQ==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30002"]
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth2"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\n8obH9NxhqHk4/1KN/sfYWiu [...] \
+         h0PtfgI4qZvxp0n0kCxw=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nFMA9h0+hHf9+AHknYg [...] \
+        nZz8tuBKtnF1JIqfd3IrgBw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth2:1002"]
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth3"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nJzkFpS035de1PmA2MM [...] \
-    jo6Z7is9GLs0YxVQA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-   PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\n+pIUsgEGwHa8k4GZcb [...] \
-    1mxoc+4kcgZWuOAg==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30003"]
+[etc.]
+
+   [[PKI.Voting.Authorities]]
+      Identifier = "auth6"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\nY8ZBiItzQHKbAXj4Ffipb [...] \
+        aQ8jD1OcEkeYC4LEovOQm8=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n4CJDc4q5rKKrt+DJzb [...] \
+        MgpoWoP7\nkOtZOay1jYh2shbcK/7Hwg==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth6:1010"]
 
 [Management]
- Enable = true
- Path = "/voting_mixnet/gateway1/management_sock"
+  Enable = true
+  Path = "/mixnet-alpine/gateway1/management_sock"
 
 [SphinxGeometry]
- PacketLength = 3082
- NrHops = 5
- HeaderLength = 476
- RoutingInfoLength = 410
- PerHopRoutingInfoLength = 82
- SURBLength = 572
- SphinxPlaintextHeaderLength = 2
- PayloadTagLength = 32
- ForwardPayloadLength = 2574
- UserForwardPayloadLength = 2000
- NextNodeHopLength = 65
- SPRPKeyMaterialLength = 64
- NIKEName = "x25519"
- KEMName = ""
+  PacketLength = 3082
+  NrHops = 5
+  HeaderLength = 476
+  RoutingInfoLength = 410
+  PerHopRoutingInfoLength = 82
+  SURBLength = 572
+  SphinxPlaintextHeaderLength = 2
+  PayloadTagLength = 32
+  ForwardPayloadLength = 2574
+  UserForwardPayloadLength = 2000
+  NextNodeHopLength = 65
+  SPRPKeyMaterialLength = 64
+  NIKEName = "x25519"
+  KEMName = ""
 
 [Debug]
- NumSphinxWorkers = 16
- NumServiceWorkers = 3
- NumGatewayWorkers = 3
- NumKaetzchenWorkers = 3
- SchedulerExternalMemoryQueue = false
- SchedulerQueueSize = 0
- SchedulerMaxBurst = 16
- UnwrapDelay = 250
- GatewayDelay = 500
- ServiceDelay = 500
- KaetzchenDelay = 750
- SchedulerSlack = 150
- SendSlack = 50
- DecoySlack = 15000
- ConnectTimeout = 60000
- HandshakeTimeout = 30000
- ReauthInterval = 30000
- SendDecoyTraffic = false
- DisableRateLimit = false
- GenerateOnly = false</programlisting>
+  NumSphinxWorkers = 0
+  NumServiceWorkers = 0
+  NumGatewayWorkers = 0
+  NumKaetzchenWorkers = 0
+  SchedulerExternalMemoryQueue = false
+  SchedulerQueueSize = 0
+  MixMaxDelayFallback = 27632
+  SchedulerMaxBurst = 0
+  UnwrapDelay = 250
+  GatewayDelay = 500
+  ServiceDelay = 500
+  KaetzchenDelay = 750
+  SchedulerSlack = 450
+  SendSlack = 50
+  DecoySlack = 15000
+  ConnectTimeout = 60000
+  HandshakeTimeout = 3000
+  ReauthInterval = 30000
+  SendDecoyTraffic = false
+  DisableRateLimit = false
+  DisableServicePreDelay = false
+  ServicePreDelayQueueSize = 0
+  MaxClientConns = 1024
+  MaxPeerConns = 1024
+  MaxConnsPerIP = 64
+  MaxLoopbackConns = 1024
+  GenerateOnly = false</programlisting>
     </section>
     <section xml:id="service-node-config">
         <info>
             <title xml:id="service-node-config.title">Service node</title></info>        
         <para>Source:
-                <filename>../katzenpost/docker/voting_mixnet/servicenode1/katzenpost.toml</filename></para>
+    <filename>../katzenpost/docker/mixnet-alpine/servicenode1/katzenpost.toml</filename></para>
         <programlisting>[Server]
- Identifier = "servicenode1"
- WireKEM = "xwing"
- PKISignatureScheme = "Ed448-Dilithium3"
- Addresses = ["tcp://127.0.0.1:30007", "quic://[::1]:30008"]
- MetricsAddress = "127.0.0.1:30009"
- DataDir = "/voting_mixnet/servicenode1"
- IsGatewayNode = false
- IsServiceNode = true
+  Identifier = "servicenode1"
+  WireKEM = "KYBER768-X25519"
+  PKISignatureScheme = "Ed25519"
+  EpochDuration = "2m0s"
+  Addresses = ["tcp://servicenode1:1027"]
+  BindAddresses = ["tcp://servicenode1:1027"]
+  MetricsAddress = "servicenode1:1029"
+  DataDir = "/mixnet-alpine/servicenode1"
+  IsGatewayNode = false
+  IsServiceNode = true
+  AllowHostnameAddresses = true
+  WaitForConsensusExitOnShutdown = false
+  PersistMixKeysOnShutdown = true
+  PersistMixKeysOnShutdownDir = "/mixnet-alpine/servicenode1/mixkeys"
 
 [Logging]
- Disable = false
- File = "katzenpost.log"
- Level = "INFO"
+  Disable = false
+  File = "katzenpost.log"
+  Level = "DEBUG"
 
 [ServiceNode]
 
- [[ServiceNode.Kaetzchen]]
-  Capability = "echo"
-  Endpoint = "+echo"
-  Disable = false
+  [[ServiceNode.Kaetzchen]]
+    Capability = "echo"
+    Endpoint = "+echo"
+    Disable = false
 
- [[ServiceNode.Kaetzchen]]
-  Capability = "testdest"
-  Endpoint = "+testdest"
-  Disable = false
+  [[ServiceNode.Kaetzchen]]
+    Capability = "testdest"
+    Endpoint = "+testdest"
+    Disable = false
 
- [[ServiceNode.CBORPluginKaetzchen]]
-  Capability = "spool"
-  Endpoint = "+spool"
-  Command = "/voting_mixnet/memspool.alpine"
-  MaxConcurrency = 1
-  Disable = false
+  [[ServiceNode.CBORPluginKaetzchen]]
+    Capability = "courier"
+    Endpoint = "courier"
+    Command = "/mixnet-alpine/courier.alpine"
+    MaxConcurrency = 1
+    Disable = false
+    [ServiceNode.CBORPluginKaetzchen.PKIAdvertizedData]
+      [ServiceNode.CBORPluginKaetzchen.PKIAdvertizedData.courier]
+        linkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n/1ptvMO3mBd8HU6+UP3Dpz [...] \
+          nk4QzcWsiA6um5GoCZFJMtQ==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+    [ServiceNode.CBORPluginKaetzchen.Config]
+      c = "/mixnet-alpine/servicenode1/courier/courier.toml"
 
- [ServiceNode.CBORPluginKaetzchen.Config]
-   data_store = "/voting_mixnet/servicenode1/memspool.storage"
-   log_dir = "/voting_mixnet/servicenode1"
+  [[ServiceNode.CBORPluginKaetzchen]]
+    Capability = "http"
+    Endpoint = "+http"
+    Command = "/mixnet-alpine/proxy_server.alpine"
+    MaxConcurrency = 1
+    Disable = false
+    [ServiceNode.CBORPluginKaetzchen.Config]
+      host = "localhost:4242"
+      log_dir = "/mixnet-alpine/servicenode1"
+      log_level = "DEBUG"
 
- [[ServiceNode.CBORPluginKaetzchen]]
-  Capability = "pigeonhole"
-  Endpoint = "+pigeonhole"
-  Command = "/voting_mixnet/pigeonhole.alpine"
-  MaxConcurrency = 1
-  Disable = false
+  [[ServiceNode.CBORPluginKaetzchen]]
+    Capability = "voucher_router"
+    Endpoint = "voucher_router"
+    Command = "/mixnet-alpine/voucher_router.alpine"
+    MaxConcurrency = 1
+    Disable = false
+    [ServiceNode.CBORPluginKaetzchen.Config]
+      data_dir = "/mixnet-alpine/servicenode1/voucher_router"
+      log_dir = "/mixnet-alpine/servicenode1"
+      log_level = "DEBUG"
+      thin_config = "/mixnet-alpine/pigeonservice/thinclient.toml"
 
- [ServiceNode.CBORPluginKaetzchen.Config]
-  db = "/voting_mixnet/servicenode1/map.storage"
-  log_dir = "/voting_mixnet/servicenode1"
-
- [[ServiceNode.CBORPluginKaetzchen]]
-   Capability = "panda"
-   Endpoint = "+panda"
-   Command = "/voting_mixnet/panda_server.alpine"
-   MaxConcurrency = 1
-   Disable = false
-
- [ServiceNode.CBORPluginKaetzchen.Config]
-  fileStore = "/voting_mixnet/servicenode1/panda.storage"
-  log_dir = "/voting_mixnet/servicenode1"
-  log_level = "INFO"
-
- [[ServiceNode.CBORPluginKaetzchen]]
-  Capability = "http"
-  Endpoint = "+http"
-  Command = "/voting_mixnet/proxy_server.alpine"
-  MaxConcurrency = 1
-  Disable = false
-
- [ServiceNode.CBORPluginKaetzchen.Config]
-  host = "localhost:4242"
-  log_dir = "/voting_mixnet/servicenode1"
-  log_level = "DEBUG"
+  [[ServiceNode.CBORPluginKaetzchen]]
+    Capability = "service_directory"
+    Endpoint = "service_directory"
+    Command = "/mixnet-alpine/service_directory.alpine"
+    MaxConcurrency = 1
+    Disable = false
+    [ServiceNode.CBORPluginKaetzchen.Config]
+      data_dir = "/mixnet-alpine/servicenode1/service_directory"
+      log_dir = "/mixnet-alpine/servicenode1"
+      log_level = "DEBUG"
+      thin_config = "/mixnet-alpine/pigeonservice/thinclient.toml"
 
 [PKI]
- [PKI.Voting]
+  [PKI.Voting]
+    MaxConsensusSize = 0
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth1"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nfvcvAfUpeu7lMHjQBw [...] \
-    Gpi8ovBXl9ENIHLwA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-   PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\nsxxS04mftoEmwjxE/w [...] \
-    expP2fbERpGQwVNg==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30001"]
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth1"
+      IdentityPublicKey = \
+        "-----BEGIN ED25519 PUBLIC KEY-----\ns+EtX+j/81Fsv0XK4m+wpg0L [...] \
+        t3pcPXOqDYLgCmkcxuI=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nq4Y/5D1OSJ [...] \
+        VYWiuh0PtfgMkGs89d7Tenw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth1:1000"]
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth2"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\n5nsy6uFQ1782fZ+iYn [...] \
-    Sdr2xoinylYJr/3AA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-   PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\nkQzCJvaS6jg06szLea [...] \
-    PG1Bzx1JwHGFxRBQ==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30002"]
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth2"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\n8obH9NxhqHk4/1KN/sfYWiu [...] \
+         h0PtfgI4qZvxp0n0kCxw=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nFMA9h0+hHf9+AHknYg [...] \
+        nZz8tuBKtnF1JIqfd3IrgBw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth2:1002"]
 
-  [[PKI.Voting.Authorities]]
-   Identifier = "auth3"
-   IdentityPublicKey = \
-    "-----BEGIN ED448-DILITHIUM3 PUBLIC KEY-----\nJzkFpS035de1PmA2MM [...] \
-    jo6Z7is9GLs0YxVQA=\n-----END ED448-DILITHIUM3 PUBLIC KEY-----\n"
-   PKISignatureScheme = "Ed448-Dilithium3"
-   LinkPublicKey = \
-    "-----BEGIN XWING PUBLIC KEY-----\n+pIUsgEGwHa8k4GZcb [...] \
-    1mxoc+4kcgZWuOAg==\n-----END XWING PUBLIC KEY-----\n"
-   WireKEMScheme = "xwing"
-   Addresses = ["tcp://127.0.0.1:30003"]
+[etc.]
+
+   [[PKI.Voting.Authorities]]
+      Identifier = "auth6"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\nY8ZBiItzQHKbAXj4Ffipb [...] \
+        aQ8jD1OcEkeYC4LEovOQm8=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n4CJDc4q5rKKrt+DJzb [...] \
+        MgpoWoP7\nkOtZOay1jYh2shbcK/7Hwg==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth6:1010"]
 
 [Management]
- Enable = true
- Path = "/voting_mixnet/servicenode1/management_sock"
+  Enable = true
+  Path = "/mixnet-alpine/servicenode1/management_sock"
 
 [SphinxGeometry]
- PacketLength = 3082
- NrHops = 5
- HeaderLength = 476
- RoutingInfoLength = 410
- PerHopRoutingInfoLength = 82
- SURBLength = 572
- SphinxPlaintextHeaderLength = 2
- PayloadTagLength = 32
- ForwardPayloadLength = 2574
- UserForwardPayloadLength = 2000
- NextNodeHopLength = 65
- SPRPKeyMaterialLength = 64
- NIKEName = "x25519"
- KEMName = ""
+  PacketLength = 3082
+  NrHops = 5
+  HeaderLength = 476
+  RoutingInfoLength = 410
+  PerHopRoutingInfoLength = 82
+  SURBLength = 572
+  SphinxPlaintextHeaderLength = 2
+  PayloadTagLength = 32
+  ForwardPayloadLength = 2574
+  UserForwardPayloadLength = 2000
+  NextNodeHopLength = 65
+  SPRPKeyMaterialLength = 64
+  NIKEName = "x25519"
+  KEMName = ""
 
 [Debug]
- NumSphinxWorkers = 16
- NumServiceWorkers = 3
- NumGatewayWorkers = 3
- NumKaetzchenWorkers = 4
- SchedulerExternalMemoryQueue = false
- SchedulerQueueSize = 0
- SchedulerMaxBurst = 16
- UnwrapDelay = 250
- GatewayDelay = 500
- ServiceDelay = 500
- KaetzchenDelay = 750
- SchedulerSlack = 150
- SendSlack = 50
- DecoySlack = 15000
- ConnectTimeout = 60000
- HandshakeTimeout = 30000
- ReauthInterval = 30000
- SendDecoyTraffic = false
- DisableRateLimit = false
- GenerateOnly = false</programlisting>
+  NumSphinxWorkers = 0
+  NumServiceWorkers = 0
+  NumGatewayWorkers = 0
+  NumKaetzchenWorkers = 4
+  SchedulerExternalMemoryQueue = false
+  SchedulerQueueSize = 0
+  MixMaxDelayFallback = 27632
+  SchedulerMaxBurst = 0
+  UnwrapDelay = 250
+  GatewayDelay = 500
+  ServiceDelay = 500
+  KaetzchenDelay = 750
+  SchedulerSlack = 450
+  SendSlack = 50
+  DecoySlack = 15000
+  ConnectTimeout = 60000
+  HandshakeTimeout = 3000
+  ReauthInterval = 30000
+  SendDecoyTraffic = false
+  DisableRateLimit = false
+  DisableServicePreDelay = false
+  ServicePreDelayQueueSize = 0
+  MaxClientConns = 1024
+  MaxPeerConns = 1024
+  MaxConnsPerIP = 64
+  MaxLoopbackConns = 1024
+  GenerateOnly = false</programlisting>
 
-    </section>    
+    </section>
+ <section>
+  <title>Storage replica</title>
+  <para>Source:
+   <filename>../katzenpost/docker/mixnet-alpine/replica1/replica.toml</filename><programlisting>DataDir = "/mixnet-alpine/replica1"
+Identifier = "replica1"
+ReplicaID = 0
+WireKEMScheme = "KYBER768-X25519"
+PKISignatureScheme = "Ed25519"
+EpochDuration = "2m0s"
+ReplicaNIKEScheme = "CTIDH1024-X25519"
+Addresses = ["tcp://replica1:1064"]
+BridgeSocket = "/mixnet-alpine/replica1/bridge.sock"
+ConnectTimeout = 60000
+HandshakeTimeout = 3000
+ReplyHandoffTimeout = 60000
+ReauthInterval = 300000
+OutgoingQueueSize = 64
+IncomingQueueSize = 0
+KeepAliveInterval = 180000
+MaxClientConns = 1024
+MaxPeerConns = 1024
+MaxConnsPerIP = 64
+MaxLoopbackConns = 1024
+ProxyRequestTimeout = 0
+ProxyWorkerCount = 0
+MetricsAddress = "replica1:1065"
+DisableDecoyTraffic = true
+GenerateOnly = false
+MaxStorageMiB = 0
+MinFreeStorageMiB = 500
+AllowHostnameAddresses = true
+
+[PKI]
+  [PKI.Voting]
+    MaxConsensusSize = 0
+
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth1"
+      IdentityPublicKey = \
+        "-----BEGIN ED25519 PUBLIC KEY-----\ns+EtX+j/81Fsv0XK4m+wpg0L [...] \
+        t3pcPXOqDYLgCmkcxuI=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nq4Y/5D1OSJ [...] \
+        VYWiuh0PtfgMkGs89d7Tenw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth1:1000"]
+
+    [[PKI.Voting.Authorities]]
+      Identifier = "auth2"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\n8obH9NxhqHk4/1KN/sfYWiu [...] \
+         h0PtfgI4qZvxp0n0kCxw=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\nFMA9h0+hHf9+AHknYg [...] \
+        nZz8tuBKtnF1JIqfd3IrgBw==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth2:1002"]
+
+[etc.]
+
+   [[PKI.Voting.Authorities]]
+      Identifier = "auth6"
+      IdentityPublicKey = {
+        "-----BEGIN ED25519 PUBLIC KEY-----\nY8ZBiItzQHKbAXj4Ffipb [...] \
+        aQ8jD1OcEkeYC4LEovOQm8=\n-----END ED25519 PUBLIC KEY-----\n"
+      PKISignatureScheme = "Ed25519"
+      LinkPublicKey = "-----BEGIN KYBER768-X25519 PUBLIC KEY-----\n4CJDc4q5rKKrt+DJzb [...] \
+        MgpoWoP7\nkOtZOay1jYh2shbcK/7Hwg==\n-----END KYBER768-X25519 PUBLIC KEY-----\n"
+      WireKEMScheme = "KYBER768-X25519"
+      Addresses = ["tcp://auth6:1010"]
+
+[Logging]
+  Disable = false
+  File = "katzenpost.log"
+  Level = "DEBUG"
+
+[SphinxGeometry]
+  PacketLength = 3082
+  NrHops = 5
+  HeaderLength = 476
+  RoutingInfoLength = 410
+  PerHopRoutingInfoLength = 82
+  SURBLength = 572
+  SphinxPlaintextHeaderLength = 2
+  PayloadTagLength = 32
+  ForwardPayloadLength = 2574
+  UserForwardPayloadLength = 2000
+  NextNodeHopLength = 65
+  SPRPKeyMaterialLength = 64
+  NIKEName = "x25519"
+  KEMName = ""</programlisting></para>
+ </section>    
 </article>

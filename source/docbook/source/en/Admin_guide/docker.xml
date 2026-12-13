@@ -37,24 +37,32 @@
     <para>The test mix network includes the following components:</para>
     <itemizedlist>
         <listitem>
-            <para>Three directory authority (<link xmlns:xlink="http://www.w3.org/1999/xlink"
+            <para>Six directory authority (<link xmlns:xlink="http://www.w3.org/1999/xlink"
                     xlink:href="https://katzenpost.network/docs/specs/pki.html">PKI</link>)
                 nodes<?oxy_insert_start author="dwrob" timestamp="20260902T191458-0700"?>.<?oxy_insert_end?></para>
         </listitem>
         <listitem>
-            <para>Six <link xmlns:xlink="http://www.w3.org/1999/xlink"
-                    xlink:href="https://katzenpost.network/docs/specs/mixnet/">mix</link> nodes,
-                including one node serving also as both gateway and service
-                provider<?oxy_insert_start author="dwrob" timestamp="20260902T191501-0700"?>.<?oxy_insert_end?></para>
+            <para>Seven <link xmlns:xlink="http://www.w3.org/1999/xlink"
+                    xlink:href="https://katzenpost.network/docs/specs/mixnet/">mix</link>
+                nodes.<?oxy_insert_start author="dwrob" timestamp="20260902T191501-0700"?>.<?oxy_insert_end?></para>
+        </listitem>
+        <listitem>
+            <para>Five gateway nodes.</para>
+        </listitem>
+        <listitem>
+            <para>Four service nodes </para>
         </listitem>
         <?oxy_insert_start author="dwrob" timestamp="20260902T190132-0700"?>
         <listitem>
-            <para>Five <link xlink:href="xxxx">replica</link> nodes for storage.</para>
+            <para>Five <link xlink:href="xxxx"
+                    >replica<?oxy_insert_end?>s<?oxy_insert_start author="dwrob" timestamp="20260902T190132-0700"?></link>
+                for storage.</para>
         </listitem>
         <listitem>
-            <para>The &program_name; <link xlink:href="xxxx">client</link>, which (despite the name)
-                is a daemon that runs on machines that host a client application, such as a chat
-                client.</para>
+            <para>The &program_name; <link xlink:href="xxxx">client<?oxy_insert_end?>
+                    daemon<?oxy_insert_start author="dwrob" timestamp="20260902T190132-0700"?></link>,
+                which (despite the name) is a daemon that runs on machines that host a client
+                application, such as a chat client.</para>
         </listitem>
         <listitem>
             <para>The &program_name;<link xlink:href="xxxx"> thin-client</link>, a network shim that
@@ -801,10 +809,10 @@
                 Docker build. During testing and use, you would normally touch only the TOML
                 configuration file associated with each node, as highlighted in the listing. For
                 help in understanding these files and a complete list of configuration options,
-                follow the links in <guilabel>Table 2: Test mixnet hosts</guilabel>.</para>
-            <programlisting>katzenpost/docker/voting_mixnet/ (running)
+                follow the links in <emphasis role="bold">Table 2: Test mixnet
+                hosts</emphasis>.</para>
+            <programlisting>katzenpost/docker/mixnet-alpine/ (running)
 
-│
 ├── auth1
 │   ├── authority.toml
 │   ├── identity.private.pem
@@ -829,8 +837,33 @@
 │   ├── link.private.pem
 │   ├── link.public.pem
 │   └── persistence.db
+├── auth4
+│   ├── authority.toml
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── persistence.db
+├── auth5
+│   ├── authority.toml
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── persistence.db
+├── auth6
+│   ├── authority.toml
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── persistence.db
 ├── client
 │   ├── client.toml
+│   ├── kpclientd.log
 │   └── thinclient.toml
 ├── courier.alpine
 ├── dirauth.alpine
@@ -845,8 +878,43 @@
 │   ├── link.private.pem
 │   ├── link.public.pem
 │   ├── management_sock
-│   ├── selfcheck.toml
-│   └── spool.db
+│   └── selfcheck.toml
+├── gateway2
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   ├── management_sock
+│   └── selfcheck.toml
+├── gateway3
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   ├── management_sock
+│   └── selfcheck.toml
+├── gateway4
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   ├── management_sock
+│   └── selfcheck.toml
+├── gateway5
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   ├── management_sock
+│   └── selfcheck.toml
 ├── kpclientd.alpine
 ├── mix1
 │   ├── identity.private.pem
@@ -872,19 +940,54 @@
 │   ├── link.private.pem
 │   ├── link.public.pem
 │   └── selfcheck.toml
+├── mix4
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── selfcheck.toml
+├── mix5
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── selfcheck.toml
+├── mix6
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── selfcheck.toml
+├── mix7
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   └── selfcheck.toml
 ├── mixnet-alpine
+├── pigeonservice
+│   └── thinclient.toml
 ├── proxy_client.alpine
 ├── proxy_server.alpine
 ├── replica1
+│   ├── bridge.sock
 │   ├── identity.private.pem
 │   ├── identity.public.pem
 │   ├── katzenpost.log
 │   ├── link.private.pem
 │   ├── link.public.pem
-│   ├── replica.483.private.pem
-│   ├── replica.483.public.pem
-│   ├── replica.484.private.pem
-│   ├── replica.484.public.pem
+│   ├── replica.497.private.pem
+│   ├── replica.497.public.pem
+│   ├── replica.498.private.pem
+│   ├── replica.498.public.pem
 │   ├── replica-boxes.db
 │   │   ├── 000002.log
 │   │   ├── CURRENT
@@ -905,10 +1008,10 @@
 │   ├── katzenpost.log
 │   ├── link.private.pem
 │   ├── link.public.pem
-│   ├── replica.483.private.pem
-│   ├── replica.483.public.pem
-│   ├── replica.484.private.pem
-│   ├── replica.484.public.pem
+│   ├── replica.497.private.pem
+│   ├── replica.497.public.pem
+│   ├── replica.498.private.pem
+│   ├── replica.498.public.pem
 │   ├── replica-boxes.db
 │   │   ├── 000002.log
 │   │   ├── CURRENT
@@ -929,10 +1032,10 @@
 │   ├── katzenpost.log
 │   ├── link.private.pem
 │   ├── link.public.pem
-│   ├── replica.483.private.pem
-│   ├── replica.483.public.pem
-│   ├── replica.484.private.pem
-│   ├── replica.484.public.pem
+│   ├── replica.497.private.pem
+│   ├── replica.497.public.pem
+│   ├── replica.498.private.pem
+│   ├── replica.498.public.pem
 │   ├── replica-boxes.db
 │   │   ├── 000002.log
 │   │   ├── CURRENT
@@ -953,34 +1056,10 @@
 │   ├── katzenpost.log
 │   ├── link.private.pem
 │   ├── link.public.pem
-│   ├── replica.483.private.pem
-│   ├── replica.483.public.pem
-│   ├── replica.484.private.pem
-│   ├── replica.484.public.pem
-│   ├── replica-boxes.db
-│   │   ├── 000002.log
-│   │   ├── CURRENT
-│   │   ├── LOCK
-│   │   ├── MANIFEST-000001
-│   │   └── OPTIONS-000003
-│   ├── replica-metadata.db
-│   │   ├── 000002.log
-│   │   ├── CURRENT
-│   │   ├── LOCK
-│   │   ├── MANIFEST-000001
-│   │   └── OPTIONS-000003
-│   ├── replica.toml
-│   └── selfcheck.toml
-├── replica5
-│   ├── identity.private.pem
-│   ├── identity.public.pem
-│   ├── katzenpost.log
-│   ├── link.private.pem
-│   ├── link.public.pem
-│   ├── replica.483.private.pem
-│   ├── replica.483.public.pem
-│   ├── replica.484.private.pem
-│   ├── replica.484.public.pem
+│   ├── replica.497.private.pem
+│   ├── replica.497.public.pem
+│   ├── replica.498.private.pem
+│   ├── replica.498.public.pem
 │   ├── replica-boxes.db
 │   │   ├── 000002.log
 │   │   ├── CURRENT
@@ -998,9 +1077,9 @@
 ├── replica.alpine
 ├── running.stamp
 ├── server.alpine
+├── service_directory.alpine
 ├── servicenode1
 │   ├── courier
-│   │   ├── 23.courier.socket
 │   │   ├── courier.log
 │   │   ├── courier.toml
 │   │   ├── link.private.pem
@@ -1013,10 +1092,21 @@
 │   ├── link.public.pem
 │   ├── management_sock
 │   ├── proxy.30.log
-│   └── selfcheck.toml
+│   ├── selfcheck.toml
+│   ├── service_directory
+│   │   ├── service_directory.db
+│   │   ├── service_directory.private.pem
+│   │   └── service_directory.public.pem
+│   ├── service_directory.43.log
+│   ├── service_directory.thin.43.log
+│   ├── voucher_router
+│   │   ├── voucher_router.db
+│   │   ├── voucher_router.private.pem
+│   │   └── voucher_router.public.pem
+│   ├── voucher_router.36.log
+│   └── voucher_router.thin.36.log
 ├── servicenode2
 │   ├── courier
-│   │   ├── 23.courier.socket
 │   │   ├── courier.log
 │   │   ├── courier.toml
 │   │   ├── link.private.pem
@@ -1028,11 +1118,22 @@
 │   ├── link.private.pem
 │   ├── link.public.pem
 │   ├── management_sock
-│   ├── proxy.31.log
-│   └── selfcheck.toml
+│   ├── proxy.26.log
+│   ├── selfcheck.toml
+│   ├── service_directory
+│   │   ├── service_directory.db
+│   │   ├── service_directory.private.pem
+│   │   └── service_directory.public.pem
+│   ├── service_directory.38.log
+│   ├── service_directory.thin.38.log
+│   ├── voucher_router
+│   │   ├── voucher_router.db
+│   │   ├── voucher_router.private.pem
+│   │   └── voucher_router.public.pem
+│   ├── voucher_router.32.log
+│   └── voucher_router.thin.32.log
 ├── servicenode3
 │   ├── courier
-│   │   ├── 23.courier.socket
 │   │   ├── courier.log
 │   │   ├── courier.toml
 │   │   ├── link.private.pem
@@ -1045,9 +1146,49 @@
 │   ├── link.public.pem
 │   ├── management_sock
 │   ├── proxy.30.log
-│   └── selfcheck.toml
-└── thinclient
-</programlisting>
+│   ├── selfcheck.toml
+│   ├── service_directory
+│   │   ├── service_directory.db
+│   │   ├── service_directory.private.pem
+│   │   └── service_directory.public.pem
+│   ├── service_directory.43.log
+│   ├── service_directory.thin.43.log
+│   ├── voucher_router
+│   │   ├── voucher_router.db
+│   │   ├── voucher_router.private.pem
+│   │   └── voucher_router.public.pem
+│   ├── voucher_router.36.log
+│   └── voucher_router.thin.36.log
+├── servicenode4
+│   ├── courier
+│   │   ├── courier.log
+│   │   ├── courier.toml
+│   │   ├── link.private.pem
+│   │   └── link.public.pem
+│   ├── identity.private.pem
+│   ├── identity.public.pem
+│   ├── katzenpost.log
+│   ├── katzenpost.toml
+│   ├── link.private.pem
+│   ├── link.public.pem
+│   ├── management_sock
+│   ├── proxy.30.log
+│   ├── selfcheck.toml
+│   ├── service_directory
+│   │   ├── service_directory.db
+│   │   ├── service_directory.private.pem
+│   │   └── service_directory.public.pem
+│   ├── service_directory.43.log
+│   ├── service_directory.thin.43.log
+│   ├── voucher_router
+│   │   ├── voucher_router.db
+│   │   ├── voucher_router.private.pem
+│   │   └── voucher_router.public.pem
+│   ├── voucher_router.36.log
+│   └── voucher_router.thin.36.log
+├── thinclient
+├── transport
+└── voucher_router.alpine</programlisting>
             <para>Examples of complete TOML configuration files are provided in <link
                     xlink:href="&baseURL;docs/admin_guide/docker-config-appendix.html">Appendix:
                     Configuration files from the Docker test
@@ -1056,4 +1197,4 @@
     </section>
 </article>
 
-<?oxy_options track_changes="on"?>
+
