@@ -791,8 +791,10 @@ ldMtDsvvc9KUfE4I0+c+XQ==
             </section>
             <section xml:id="auth-notice">
                 <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>
-                <title xml:id="auth-notice.title">Dirauth: Notice section</title>
-                <para>The <code>Notice</code> configuration section ???????.</para>
+                <title xml:id="auth-notice.title"
+                    ><?oxy_comment_start author="dwrob" timestamp="20261212T174701-0800" comment="New API"?>Dirauth:
+                    Notice section<?oxy_comment_end?></title>
+                <para>The <code>Notice</code> configuration section ...</para>
                 <para>
                     <programlisting>[Notice]
   MinClientVersion = ""
@@ -832,8 +834,9 @@ ldMtDsvvc9KUfE4I0+c+XQ==
                         <para>Required: Yes</para>
                     </listitem>
                     <listitem>
-                        <para><emphasis role="bold"
-                                ><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>IdentityPublicKeyFile</emphasis></para>
+                        <para><?oxy_comment_start author="dwrob" timestamp="20261212T174731-0800" comment="New API, recurring, I only need it defined once."?><emphasis
+                                role="bold"
+                                ><?oxy_custom_start type="oxy_content_highlight" color="255,255,0" mid="4"?>IdentityPublicKeyFile</emphasis><?oxy_comment_end?></para>
                         <para/>
                         <para/>
                         <para/>
@@ -1098,13 +1101,15 @@ ldMtDsvvc9KUfE4I0+c+XQ==
             </para>
             <section xml:id="mix-server-section-config">
                 <info>
-                    <title xml:id="mix-server-section-config.title">Mix node: Server section</title>
+                    <title xml:id="mix-server-section-config.title">Mix node:
+                        <?oxy_comment_start author="dwrob" timestamp="20261212T175223-0800" comment="Recurring new APIs, definitons needed just once."?>Server
+                        section<?oxy_comment_end?></title>
                 </info>
                 <para>The <code>Server</code> section configures mandatory basic parameters for each
                     server node.</para>
                 <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>
                 <para>
-                    <programlisting>[Server]
+                    <programlisting><?oxy_custom_end?>[Server]
   Identifier = "mix1"
   WireKEM = "KYBER768-X25519"
   PKISignatureScheme = "Ed25519"
@@ -1119,6 +1124,7 @@ ldMtDsvvc9KUfE4I0+c+XQ==
   WaitForConsensusExitOnShutdown = false
   PersistMixKeysOnShutdown = true
   PersistMixKeysOnShutdownDir = "/mixnet-alpine/mix1/mixkeys"</programlisting>
+                    <?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>
                 </para><?oxy_custom_end?>
                 <!--See comment in includes/xincludes.xml for an explanation of the cursed DocBook addressing scheme used here. -->
                 <!--serverconfig (/1/2)-->
@@ -1161,7 +1167,9 @@ ldMtDsvvc9KUfE4I0+c+XQ==
                     xmlns:xi="http://www.w3.org/2001/XInclude"/> 
  
             </section>
-            <section xml:id="mix-debug-config"><info><title xml:id="mix-debug-config.title">Mix node: Debug section</title></info>
+            <section xml:id="mix-debug-config"><info><title xml:id="mix-debug-config.title">Mix node:
+                        <?oxy_comment_start author="dwrob" timestamp="20261212T175304-0800" comment="Recurring new APIs, definitons needed just once."?>Debug
+                        section<?oxy_comment_end?></title></info>
                 
                 <!--See includes/xincludes.xml for an explanation of the cursed DocBook addressing scheme used here. -->
                 <!--Configuration section: serverdebug (/1/7)-->
@@ -1260,8 +1268,9 @@ ldMtDsvvc9KUfE4I0+c+XQ==
             </section>
             <section xml:id="gateway-gateway-section-config">
                 <info>
-                    <title xml:id="gateway-gateway-section-config.title">Gateway node: Gateway
-                        section</title>
+                    <title xml:id="gateway-gateway-section-config.title">Gateway node:
+                        <?oxy_comment_start author="dwrob" timestamp="20261212T175423-0800" comment="New vs. Old … Bolt is gone? Replaced by replicas?"?>Gateway
+                        section<?oxy_comment_end?></title>
                 </info>
                 <para/>
                 <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>The
@@ -1276,7 +1285,6 @@ ldMtDsvvc9KUfE4I0+c+XQ==
                     probably be deprecated in favour of in-memory concurrency structures. In the
                     meantime, it remains necessary to configure a Gateway node as shown below, only
                     changing the file paths as needed: <?oxy_custom_end?></para>
-                <para>New vs. Old … Bolt is gone? Replaced by replicas?</para>
                 <para>
                     <programlisting><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>[Gateway]
   SpoolMaxRecipientBytes = 16777216
@@ -1631,17 +1639,16 @@ ldMtDsvvc9KUfE4I0+c+XQ==
             <info>
                 <title xml:id="replica-config.title">Configuring storage replicas</title>
             </info>
-            <para><?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?>The following
-                configuration is drawn from the reference implementation in
+            <para>The following configuration is drawn from the reference implementation in
                     <filename>katzenpost/docker/mixnet-alpine/replica1/replica.toml</filename>. For
                 more information about the test mixnet, see <link
                     xlink:href="&baseURL;docs/admin_guide/docker.html">Using the &program_name;
-                    Docker test network</link>.</para><?oxy_custom_end?>
+                    Docker test
+                network</link>.<?oxy_custom_start type="oxy_content_highlight" color="255,255,0"?></para><?oxy_custom_end?>
             <para>
                 <table frame="all">
                     <info>
-                        <title><?oxy_comment_start author="dwrob" timestamp="20261212T133126-0800" comment="Why is there a Sphinx section? Is this for communicating with the service nodes?"?>Replica
-                            configuration sections<?oxy_comment_end?></title>
+                        <title>Replica configuration sections</title>
                     </info>
                     <tgroup cols="1">
                         <colspec colname="c1" colnum="1" colwidth="1*"/>

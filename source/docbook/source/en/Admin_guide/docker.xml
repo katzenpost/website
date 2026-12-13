@@ -175,7 +175,7 @@
             pattern:</para>
         <programlisting> <prompt>~/katzenpost/docker$ </prompt><command>make<replaceable> target</replaceable></command></programlisting>
         <para> These make targets allow you to control the test network:</para>
-        <table>
+        <table frame="all">
             <info>
                 <title>Table 1: Makefile targets</title>
             </info>
@@ -183,150 +183,320 @@
                 <tbody>
                     <row>
                         <entry>
-                            <para>[none]</para>
+                            <para><emphasis role="bold">help</emphasis></para>
                         </entry>
                         <entry>
                             <para>Display this list of targets.</para>
                         </entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">config-only</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">config-only</emphasis></para>
+                        </entry>
                         <entry>generate configuration files only (no docker containers)</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">start</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">start</emphasis></para>
+                        </entry>
                         <entry>Run the test network in the background.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">stop</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">stop</emphasis></para>
+                        </entry>
                         <entry>Stop the test network.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">client-restart</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">client-restart</emphasis></para>
+                        </entry>
                         <entry>restart just the kpclientd daemon</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">client-logs</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">client-logs</emphasis></para>
+                        </entry>
                         <entry>view kpclientd daemon logs</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">courier-restart</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">courier-restart</emphasis></para>
+                        </entry>
                         <entry>restart courier plugin via thwack interface</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">servicenode-restart</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">servicenode1-restart</emphasis></para>
+                        </entry>
                         <entry>restart servicenode container (heavier)</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">replica-restart</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">replica-restart</emphasis></para>
+                        </entry>
                         <entry>rebuild replica binary and restart all replica containers</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">wait</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">wait</emphasis></para>
+                        </entry>
                         <entry>Wait for testnet to have consensus and at least 2 storage
                             replicas.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch</emphasis></para>
+                        </entry>
                         <entry>Display all log entries in real time until Ctrl-C.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-replicas</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-replicas</emphasis></para>
+                        </entry>
                         <entry>Display only replica logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-auth</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-auth</emphasis></para>
+                        </entry>
                         <entry>Display only directory authority logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-mixes</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-mixes</emphasis></para>
+                        </entry>
                         <entry>Display ony mix-node logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-courier</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-courier</emphasis></para>
+                        </entry>
                         <entry>Display courier-service logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-serrvicenode</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-serrvicenode</emphasis></para>
+                        </entry>
                         <entry>Display service-node logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-gateway</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-gateway</emphasis></para>
+                        </entry>
                         <entry>Display gateway logs.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">watch-all-separate</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">watch-all-separate</emphasis></para>
+                        </entry>
                         <entry>Display all logs with component label.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">start-with-client-metrics</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">start-with-client-metrics</emphasis></para>
+                        </entry>
                         <entry>Start with prometheus + grafana and kpclientd metrics.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">print-url-grafana</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">print-url-grafana</emphasis></para>
+                        </entry>
                         <entry>Print the Grafana URL.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">print-url-prometheus</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">print-url-prometheus</emphasis></para>
+                        </entry>
                         <entry>Print the Prometheus URL.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-latency</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-latency</emphasis></para>
+                        </entry>
                         <entry>
                             <para>Induce network delay/jitter on mixnet containers (see pumba_*
                                 vars).</para>
                         </entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-loss</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-loss</emphasis></para>
+                        </entry>
                         <entry>Induce packet loss on mixnet containers (see pumba_* vars).</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-corrupt</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-corrupt</emphasis></para>
+                        </entry>
                         <entry>Induce single-bit packet corruption (see pumba_corrupt_pct).</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-pause</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-pause</emphasis></para>
+                        </entry>
                         <entry>Freeze a single container for pumba_pause_duration.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-status</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-status</emphasis></para>
+                        </entry>
                         <entry>
                             <para>Show all running pumba chaos containers.</para>
                         </entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">pumba-stop</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">pumba-stop</emphasis></para>
+                        </entry>
                         <entry>Stop every katzenpost_pumba_* chaos container.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">status</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">status</emphasis></para>
+                        </entry>
                         <entry>Show testnet consensus status.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">show-latest-vote</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">show-latest-vote</emphasis></para>
+                        </entry>
                         <entry>Does what it says.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">run-ping</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">thin-client-sync</emphasis></para>
+                        </entry>
+                        <entry>clone/update docker/thin_client at thin_client_ref</entry>
+                    </row>
+                    <row>
+                              <entry><para><emphasis role="bold">pigeonhole-cp-genkey</emphasis></para></entry>
+                        <entry>print a fresh pigeonhole channel keypair</entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">pigeonhole-cp-roundtrip</emphasis></para>
+                        </entry>
+                        <entry>round-trip a file through a pigeonhole channel</entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">run-ping</emphasis></para>
+                        </entry>
                         <entry>Send a ping over the testnet.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">clean-bin</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">test</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>run every component's docker integration tests (requires the
+                                testnet to be up)</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">check-transport</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>check that each TRANSPORT value maps to the right genconfig
+                                --transport, without docker</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">check-running-transport</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>check that the running testnet's nodes listen on, and its links
+                                run over, the transports TRANSPORT asks for</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">perf-compare</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>run the namenlos-parameter network over TCP then QUIC: cpu, mem,
+                                net, pigeonhole latency, link metrics into perf_dir/report.md
+                                (mixnet-alpine only)</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">interop-gate</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>bring HEAD up with release binaries on interop_swap_groups
+                                (release_refs), require 6/6 signatures and every node listed, verify
+                                revisions, ping</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">interop-combo
+                                combo=&lt;name></emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>one upgrade combination:
+                                authorities-mixed|authorities-old|authorities-old-n1|nodes-mixed|nodes-old|nodes-old-n1|everything-mixed|everything-mixed-n1</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">interop-matrix</emphasis></para>
+                        </entry>
+                        <entry>
+                            <para>per-service table of version and signed/listed from the last
+                                interop-gate</para>
+                        </entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">interop-report</emphasis></para>
+                        </entry>
+                        <entry>per-service table of version and signed/listed from the last
+                            interop-gate</entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">clean-bin</emphasis></para>
+                        </entry>
                         <entry>Stop the test network and delete compiled binaries.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">clean-local</emphasis></entry>
-                        <entry>Stop test network and delete data and binaries.</entry>
+                        <entry>
+                            <para><emphasis role="bold">clean-local</emphasis></para>
+                        </entry>
+                        <entry>stop the current network, and wipe its state (keeps the build
+                            cache)</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">clean-local-dryrun</emphasis></entry>
+                        <entry>
+                            <para><emphasis role="bold">clean-local-dryrun</emphasis></para>
+                        </entry>
                         <entry>Show what <emphasis role="bold">clean-local</emphasis> would
                             delete.</entry>
                     </row>
                     <row>
-                        <entry><emphasis role="bold">clean</emphasis></entry>
-                        <entry>Delete all of the above, as well as go_deps images.</entry>
+                        <entry>
+                            <para><emphasis role="bold">stop-all</emphasis></para>
+                        </entry>
+                        <entry>stop every network, one per distro inferred from build stamps</entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">clean</emphasis></para>
+                        </entry>
+                        <entry>stop all networks, wipe all state, plus base images and the build
+                            cache</entry>
+                    </row>
+                    <row>
+                        <entry>
+                            <para><emphasis role="bold">test-distros</emphasis></para>
+                        </entry>
+                        <entry>bring up and ping the testnet on every DISTRO, leaving them running
+                            (serial, or parallel with make -j)</entry>
                     </row>
                 </tbody>
             </tgroup>
@@ -1196,5 +1366,4 @@
         </section>
     </section>
 </article>
-
 
